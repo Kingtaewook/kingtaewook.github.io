@@ -498,7 +498,7 @@ body{
 
   function fitView() {
     const pad = isMobile()
-      ? { l: 12, r: 12, t: 74, b: 176 }
+      ? { l: 10, r: 10, t: 70, b: 168 }
       : { l: 300, r: 344, t: 96, b: 176 };
     const pts = [[0, 0], [MAP.w, 0], [0, MAP.d], [MAP.w, MAP.d]].map(function (c) { return P(c[0], c[1], 0); });
     const xs = pts.map(function (p) { return p.x; });
@@ -508,7 +508,7 @@ body{
     const minY = Math.min.apply(null, ys) - 100; // 벽 높이 여유
     const availW = Math.max(200, VW - pad.l - pad.r);
     const availH = Math.max(180, VH - pad.t - pad.b);
-    cam.zoom = clamp(Math.min(availW / (maxX - minX), availH / (maxY - minY)), 0.34, 1.7);
+    cam.zoom = clamp(Math.min(availW / (maxX - minX), availH / (maxY - minY)), 0.2, 1.7);
     const cx = (minX + maxX) / 2, cy = (minY + maxY) / 2;
     const targetX = pad.l + availW / 2, targetY = pad.t + availH / 2;
     cam.x = cx - (targetX - VW * 0.5) / cam.zoom;
@@ -2079,10 +2079,10 @@ body{
 
     // 줌 버튼
     document.getElementById('zoomIn').addEventListener('click', function () {
-      cam.zoom = clamp(cam.zoom * 1.18, 0.34, 2.2);
+      cam.zoom = clamp(cam.zoom * 1.18, 0.2, 2.2);
     });
     document.getElementById('zoomOut').addEventListener('click', function () {
-      cam.zoom = clamp(cam.zoom / 1.18, 0.34, 2.2);
+      cam.zoom = clamp(cam.zoom / 1.18, 0.2, 2.2);
     });
     document.getElementById('zoomReset').addEventListener('click', function () { fitView(); });
 
@@ -2129,7 +2129,7 @@ body{
         const pts = Array.from(pointers.values());
         const d = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
         if (pinchStart > 10) {
-          cam.zoom = clamp(pinchZoom * (d / pinchStart), 0.34, 2.2);
+          cam.zoom = clamp(pinchZoom * (d / pinchStart), 0.2, 2.2);
         }
         return;
       }
@@ -2163,7 +2163,7 @@ body{
         y: (my - VH * FLOOR_ANCHOR) / cam.zoom + cam.y
       };
       const factor = Math.exp(-e.deltaY * 0.0016);
-      cam.zoom = clamp(cam.zoom * factor, 0.34, 2.2);
+      cam.zoom = clamp(cam.zoom * factor, 0.2, 2.2);
       cam.x = before.x - (mx - VW * 0.5) / cam.zoom;
       cam.y = before.y - (my - VH * FLOOR_ANCHOR) / cam.zoom;
     }, { passive: false });
