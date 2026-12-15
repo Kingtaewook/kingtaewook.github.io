@@ -2044,6 +2044,7 @@ function startMission(text) {
 
   pushChat('user', raw, false, true);
   uiChatScrollSoon();
+  if (chatFilter !== 'all') setFilter('all');
 
   db.applyRemote = false;
   schedule(0.1, function () { dbStartMission(title); });
