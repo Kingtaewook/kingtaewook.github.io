@@ -72,6 +72,23 @@ body{
   box-shadow:0 12px 24px -14px rgba(239,68,68,.95), inset 0 1px 0 rgba(255,255,255,.35);
 }
 .live-dot{width:7px;height:7px;border-radius:50%;background:#fff;box-shadow:0 0 0 0 rgba(255,255,255,.9);animation:pulse 1.8s infinite}
+.db-badge{
+  display:flex;align-items:center;gap:6px;white-space:nowrap;
+  padding:9px 12px;border-radius:14px;font-size:11px;font-weight:700;letter-spacing:-.1px;
+  color:#0f766e;background:rgba(236,253,245,.92);border:1px solid rgba(16,185,129,.35);
+  box-shadow:var(--shadow-sm);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  transition:color .25s,background .25s,border-color .25s;
+}
+.db-badge .db-dot{width:7px;height:7px;border-radius:50%;background:#10b981;box-shadow:0 0 0 0 rgba(16,185,129,.55);animation:pulse2 2s infinite}
+.db-badge.wait{color:#b45309;background:rgba(255,251,235,.94);border-color:rgba(245,158,11,.4)}
+.db-badge.wait .db-dot{background:#f59e0b;animation:pulse2 1.4s infinite}
+.db-badge.off{color:#64748b;background:rgba(248,250,252,.94);border-color:rgba(148,163,184,.45)}
+.db-badge.off .db-dot{background:#94a3b8;animation:none}
+@keyframes pulse2{
+  0%{box-shadow:0 0 0 0 rgba(16,185,129,.5)}
+  70%{box-shadow:0 0 0 7px rgba(16,185,129,0)}
+  100%{box-shadow:0 0 0 0 rgba(16,185,129,0)}
+}
 @keyframes pulse{
   0%{box-shadow:0 0 0 0 rgba(255,255,255,.85)}
   70%{box-shadow:0 0 0 8px rgba(255,255,255,0)}
@@ -238,6 +255,7 @@ body{
   .topbar{padding:10px 12px;gap:8px}
   .clock{display:none}
   .live-badge{padding:7px 11px;font-size:10px;border-radius:12px}
+  .db-badge{padding:7px 10px;font-size:10px;border-radius:12px}
   .zoom-group button{width:27px;height:26px}
 }
 @media (max-width:520px){
@@ -260,6 +278,7 @@ body{
     </div>
   </div>
   <div class="topbar-right">
+    <div class="db-badge wait" id="dbBadge" title="Supabase 실시간 DB"><span class="db-dot"></span><span id="dbBadgeText">DB 연결 중…</span></div>
     <div class="live-badge"><span class="live-dot"></span>LIVE</div>
     <div class="clock" id="clock">00:00:00</div>
     <div class="zoom-group" role="group" aria-label="화면 확대 축소">
@@ -1438,6 +1457,227 @@ body{
   }
 
   /* =====================================================================
+     8.5 Supabase 실시간 DB (ondal_missions · ondal_logs)
+     ===================================================================== */
+  const SB = {
+    url: 'https://eulqtoxtpvgvlniesvyy.supabase.co',
+    key: 'sb_publishable_msuUn2FWR0NgPwQ0I5l3Wg_9UWhGPJj'
+  };
+  SB.rest = SB.url + '/rest/v1';
+
+  const db = {
+    ok: false,
+    applyRemote: true,     // 로컬 미션을 시작하기 전까지만 DB 상태를 화면에 반영
+    missionId: null,       // 이 브라우저가 만든 미션 행 id
+    starting: false,       // 미션 INSERT 진행 중 (그 사이 로그는 큐에 둠)
+    lastLogId: 0,          // 마지막으로 확인한 로그 id (폴링 커서)
+    shownIds: {},          // 이미 화면에 올린 로그 id
+    queue: [],
+    lastPush: 0,
+    fails: 0,
+    pollTimer: null
+  };
+
+  function dbBadge(state, note) {
+    const el = document.getElementById('dbBadge');
+    const tx = document.getElementById('dbBadgeText');
+    if (!el || !tx) return;
+    el.className = 'db-badge' + (state ? ' ' + state : '');
+    tx.textContent = state === 'on' ? 'DB 연결됨' : (state === 'off' ? 'DB 연결 안 됨' : 'DB 연결 중…');
+    el.title = 'Supabase 실시간 DB · ' + SB.url + (note ? ' · ' + note : '');
+  }
+
+  function dbFetch(path, opts) {
+    opts = opts || {};
+    const headers = Object.assign({ apikey: SB.key }, opts.headers || {});
+    return fetch(SB.rest + path, {
+      method: opts.method || 'GET',
+      headers: headers,
+      body: opts.body,
+      cache: 'no-store'
+    }).then(function (res) {
+      return res.text().then(function (txt) {
+        if (!res.ok) throw new Error('HTTP ' + res.status + ' ' + txt.slice(0, 140));
+        return txt ? JSON.parse(txt) : null;
+      });
+    });
+  }
+
+  function dbOk() { db.ok = true; db.fails = 0; dbBadge('on'); }
+  function dbFail(e) {
+    db.ok = false;
+    db.fails++;
+    dbBadge('off', e && e.message ? String(e.message) : '요청 실패');
+  }
+
+  function fmtDBTime(iso) {
+    const d = new Date(iso);
+    if (!iso || isNaN(d.getTime())) return stamp();
+    return pad2(d.getHours()) + ':' + pad2(d.getMinutes()) + ':' + pad2(d.getSeconds());
+  }
+
+  function dbInsertLog(dept, text, isDone) {
+    const body = { dept: dept, message: text, is_done: !!isDone };
+    if (db.starting) { db.queue.push(body); return; }
+    dbSendLog(body);
+  }
+
+  function dbSendLog(body) {
+    const payload = Object.assign({}, body);
+    if (db.missionId) payload.mission_id = db.missionId;
+    dbFetch('/ondal_logs', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Prefer: 'return=representation' },
+      body: JSON.stringify(payload)
+    }).then(function (rows) {
+      dbOk();
+      const row = rows && rows[0];
+      if (row && row.id) {
+        db.shownIds[row.id] = 1;
+        if (row.id > db.lastLogId) db.lastLogId = row.id;
+      }
+    }).catch(dbFail);
+  }
+
+  function dbFlushQueue() {
+    const q = db.queue.slice();
+    db.queue.length = 0;
+    q.forEach(dbSendLog);
+  }
+
+  function dbStartMission(title) {
+    db.missionId = null;
+    db.starting = true;
+    dbFetch('/ondal_missions', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Prefer: 'return=representation' },
+      body: JSON.stringify({ title: title, status: 'running', current_dept: 1, progress: 0 })
+    }).then(function (rows) {
+      const row = rows && rows[0];
+      if (row && row.id) db.missionId = row.id;
+      db.starting = false;
+      dbOk();
+      dbFlushQueue();
+    }).catch(function (e) {
+      db.starting = false;
+      dbFail(e);
+      dbFlushQueue();
+    });
+  }
+
+  function dbUpdateMission(patch) {
+    if (!db.missionId) return;
+    const now = Date.now();
+    const force = !!patch.force;
+    if (!force && now - db.lastPush < 1200) return;
+    db.lastPush = now;
+    const body = Object.assign({}, patch);
+    delete body.force;
+    body.updated_at = new Date().toISOString();
+    dbFetch('/ondal_missions?id=eq.' + db.missionId, {
+      method: 'PATCH',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(body)
+    }).then(dbOk).catch(dbFail);
+  }
+
+  /* DB에서 가져온 로그를 화면 맨 위에 차례로 붙인다 (오래된 것 → 최신 순서로 호출) */
+  function dbShowLogs(rows) {
+    (rows || []).forEach(function (r) {
+      if (!r || db.shownIds[r.id]) return;
+      db.shownIds[r.id] = 1;
+      if (r.id > db.lastLogId) db.lastLogId = r.id;
+      appendLogEl(r.dept, r.message, fmtDBTime(r.created_at), !!r.is_done);
+    });
+  }
+
+  function dbLoadRecent() {
+    return dbFetch('/ondal_logs?select=id,dept,message,is_done,created_at&order=id.desc&limit=30')
+      .then(function (rows) {
+        dbOk();
+        const arr = (rows || []).slice().reverse();
+        dbShowLogs(arr);
+        return (rows || []).length;
+      });
+  }
+
+  const DEPT_ORDER = ['mkt', 'dev', 'ship', 'craft', 'sns'];
+
+  function dbMirrorMission(m) {
+    if (!m || mission.active || !db.applyRemote) return;
+    const stampMs = Date.parse(m.updated_at || m.created_at || '');
+    if (!stampMs || Date.now() - stampMs > 1000 * 60 * 60) return;
+    const pct = clamp(Number(m.progress) || 0, 0, 100);
+    const cur = clamp(Number(m.current_dept) || 1, 1, 5);
+    const done = m.status === 'done';
+    DEPT_ORDER.forEach(function (id, i) {
+      if (done || i + 1 < cur) { setDeptStatus(id, '완료'); setDeptProgress(id, 1); }
+      else if (i + 1 === cur) { setDeptStatus(id, '작업 중'); setDeptProgress(id, pct >= 100 ? 1 : 0.35); }
+      else { setDeptStatus(id, '대기'); setDeptProgress(id, 0); }
+    });
+    const when = fmtDBTime(m.updated_at || m.created_at);
+    if (done) {
+      ui.state.textContent = '완료';
+      ui.state.className = 'state-pill done';
+      ui.title.textContent = '✓ ' + m.title + ' — 완료';
+      ui.bar.style.width = '100%';
+      ui.pct.textContent = '100%';
+      ui.step.textContent = '5개 부서 보고 완료';
+      ui.foot.textContent = 'DB 최신 미션 · ' + when;
+    } else {
+      const d = DEPT_BY_ID[DEPT_ORDER[cur - 1]] || { no: '', name: '진행 중' };
+      ui.state.textContent = '작업 중';
+      ui.state.className = 'state-pill live';
+      ui.title.textContent = m.title;
+      ui.bar.style.width = pct.toFixed(1) + '%';
+      ui.pct.textContent = Math.round(pct) + '%';
+      ui.step.textContent = (d.no ? d.no + ' ' + d.name + ' · ' : '') + 'DB에서 불러온 미션';
+      ui.foot.textContent = 'DB에서 불러온 진행 중 미션 · ' + when;
+    }
+  }
+
+  function dbLoadMission() {
+    return dbFetch('/ondal_missions?select=id,title,status,current_dept,progress,created_at,updated_at&order=created_at.desc&limit=1')
+      .then(function (rows) {
+        dbOk();
+        dbMirrorMission(rows && rows[0]);
+      }).catch(dbFail);
+  }
+
+  /* 4초마다 새 로그(외부 PC·피클이 쏜 로그 포함)를 확인 */
+  function dbPoll() {
+    if (document.hidden) return;
+    dbFetch('/ondal_logs?select=id,dept,message,is_done,created_at&id=gt.' + db.lastLogId + '&order=id.asc&limit=50')
+      .then(function (rows) {
+        dbOk();
+        dbShowLogs(rows);
+        dbLoadMission();
+      }).catch(dbFail);
+  }
+
+  function seedLogs() {
+    pushLog('ceo', '바보온달 앱공방 오픈 — 5개 부서가 자율 근무 중입니다', true);
+    pushLog('mkt', '수익성·단가 보드 초기화 완료');
+    pushLog('dev', 'Excalidraw · v0 · Supabase 랙 연결됨');
+    pushLog('ship', 'Play Console 대기 — .aab 빌드 데스크 준비 완료');
+    pushLog('craft', 'Meshy 3D 프린터 예열 완료 · Higgsfield 대기');
+    pushLog('sns', '@ondal.ai · 말씀묵상365 피드 보드 활성화');
+  }
+
+  function dbInit() {
+    dbBadge('wait');
+    dbLoadRecent().then(function (n) {
+      if (!n) seedLogs();
+      dbLoadMission();
+    }).catch(function (e) {
+      dbFail(e);
+      seedLogs();
+    }).then(function () {
+      if (!db.pollTimer) db.pollTimer = setInterval(dbPoll, 4000);
+    });
+  }
+
+  /* =====================================================================
      9. 미션 엔진
      ===================================================================== */
   const mission = { active: null };
@@ -1460,7 +1700,7 @@ body{
     return pad2(d.getHours()) + ':' + pad2(d.getMinutes()) + ':' + pad2(d.getSeconds());
   }
 
-  function pushLog(deptId, text, head) {
+  function appendLogEl(deptId, text, timeStr, head, atBottom) {
     const d = DEPT_BY_ID[deptId] || { color: '#64748b', no: '·' };
     const li = document.createElement('li');
     li.className = 'log-item' + (head ? ' head' : '');
@@ -1468,7 +1708,7 @@ body{
 
     const t = document.createElement('span');
     t.className = 'log-time';
-    t.textContent = stamp();
+    t.textContent = timeStr || stamp();
 
     const tag = document.createElement('span');
     tag.className = 'log-tag';
@@ -1482,9 +1722,16 @@ body{
     li.appendChild(tag);
     li.appendChild(p);
 
-    ui.logList.insertBefore(li, ui.logList.firstChild);
+    if (atBottom) ui.logList.appendChild(li);
+    else ui.logList.insertBefore(li, ui.logList.firstChild);
     while (ui.logList.children.length > 60) ui.logList.removeChild(ui.logList.lastChild);
     ui.logCount.textContent = ui.logList.children.length;
+  }
+
+  /* 화면에 남기고 Supabase ondal_logs 에도 쌓는다 */
+  function pushLog(deptId, text, head) {
+    appendLogEl(deptId, text, stamp(), head);
+    dbInsertLog(deptId, text, head);
   }
 
   function findAgent(id) {
@@ -1542,6 +1789,8 @@ body{
     ui.bar.style.width = '0%';
     ui.foot.textContent = '엘리베이터 도착 · 5명 출근 중';
 
+    db.applyRemote = false;
+    dbStartMission(m.title);
     pushLog('ceo', '사장님 지시 — 「' + m.title + '」', true);
     pushLog('ceo', '5개 부서에 미션을 배포했습니다. 엘리베이터로 출근합니다.');
     bubble(boss, '좋아, 「' + m.title + '」 바로 가자!', 4.6);
@@ -1614,6 +1863,7 @@ body{
     ui.step.textContent = '5개 부서 보고 완료';
     ui.foot.textContent = '5명 자율 근무로 복귀';
     setDeptStatus('ceo', '대기');
+    dbUpdateMission({ status: 'done', progress: 100, current_dept: 5, force: true });
     pushLog('ceo', '미션 완료 — 「' + (m ? m.title : '') + '」 5개 부서 보고를 마쳤습니다', true);
     setTimeout(function () {
       if (!mission.active) {
@@ -1678,6 +1928,7 @@ body{
       ui.bar.style.width = (total * 100).toFixed(1) + '%';
       ui.pct.textContent = Math.round(total * 100) + '%';
       setDeptProgress('ceo', total);
+      dbUpdateMission({ status: 'running', current_dept: m.step + 1, progress: Math.round(total * 100) });
       if (m.t >= WORK_TIME) {
         finishWork(m.step);
         m.step++;
@@ -2224,14 +2475,10 @@ body{
     tickClock();
     setInterval(tickClock, 1000);
 
-    pushLog('ceo', '바보온달 앱공방 오픈 — 5개 부서가 자율 근무 중입니다', true);
-    pushLog('mkt', '수익성·단가 보드 초기화 완료');
-    pushLog('dev', 'Excalidraw · v0 · Supabase 랙 연결됨');
-    pushLog('ship', 'Play Console 대기 — .aab 빌드 데스크 준비 완료');
-    pushLog('craft', 'Meshy 3D 프린터 예열 완료 · Higgsfield 대기');
-    pushLog('sns', '@ondal.ai · 말씀묵상365 피드 보드 활성화');
+    dbInit();
 
     window.__ondal = { agents: agents, boss: boss, mission: mission, deptState: deptState, elev: elev, cam: cam };
+    window.__ondalDB = db;
     requestAnimationFrame(loop);
   }
 
