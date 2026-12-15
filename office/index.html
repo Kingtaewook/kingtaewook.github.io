@@ -148,6 +148,7 @@ body{
 .chat-head-title p{margin:2px 0 0;font-size:10.5px;font-weight:600;color:#b5857a}
 .chat-head-dots{display:flex;align-items:center;gap:3px}
 .chat-head-dots i{width:6px;height:6px;border-radius:50%;display:block}
+.chat-close{display:none}
 
 .chat-list{
   list-style:none;margin:0;padding:12px 12px 6px 12px;flex:1;min-height:0;
@@ -257,6 +258,12 @@ body{
   .chat-toggle i{width:7px;height:7px;border-radius:50%;background:#fff;opacity:.55;display:none}
   .chat-toggle.unread i{display:block;animation:pulse 1.6s infinite}
   .chat-toggle.on{background:rgba(255,252,247,.96);color:#7a6656;box-shadow:var(--shadow-sm)}
+  .chat-close{
+    display:grid;place-items:center;margin-left:auto;width:30px;height:30px;border-radius:50%;
+    border:1px solid rgba(242,131,107,.25);background:rgba(255,255,255,.9);color:#b5604a;
+    font-size:13px;font-weight:800;cursor:pointer;line-height:1;flex:0 0 auto;
+  }
+  .chat-head-dots{display:none}
   .brand{padding:8px 14px 8px 9px;border-radius:16px}
   .brand-mark{width:34px;height:34px;font-size:15px;border-radius:11px}
   .brand-text h1{font-size:13.5px}
@@ -314,6 +321,7 @@ body{
       <p><span id="chatCount">8</span>명이 함께 있어요</p>
     </div>
     <div class="chat-head-dots" id="chatDots"></div>
+    <button type="button" class="chat-close" id="chatClose" aria-label="채팅방 닫기">✕</button>
   </div>
   <ul class="chat-list" id="chatList"></ul>
   <div class="chat-presets" id="presets"></div>
@@ -2902,6 +2910,14 @@ function bindUI() {
       uiChat.toggle.classList.toggle('on', open);
       uiChat.toggle.classList.remove('unread');
       if (open) scrollChat(true);
+    });
+  }
+
+  const chatClose = document.getElementById('chatClose');
+  if (chatClose) {
+    chatClose.addEventListener('click', function () {
+      uiChat.panel.classList.remove('open');
+      uiChat.toggle.classList.remove('on');
     });
   }
 
