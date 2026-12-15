@@ -119,7 +119,7 @@ header>*{position:relative;pointer-events:auto}
 .brand:active{transform:translateY(1px)}
 .brandIcon{font-size:19px;line-height:1}
 .brandText{display:flex;flex-direction:column;line-height:1.15}
-.brandText b{font-size:14px;letter-spacing:-.4px}
+.brandText b{font-size:14px;letter-spacing:-.4px;white-space:nowrap}
 .brandText i{font-style:normal;font-size:8.5px;letter-spacing:1.6px;color:#789088;font-weight:700}
 
 .level{
@@ -362,8 +362,8 @@ footer>*{pointer-events:auto}
 .belt{
   display:flex;
   gap:4px;
-  width:100%;
-  max-width:432px;
+  width:fit-content;
+  max-width:calc(100vw - 12px);
   padding:5px;
   border-radius:18px;
   background:#fffdf7f0;
@@ -374,8 +374,8 @@ footer>*{pointer-events:auto}
 }
 .belt button{
   position:relative;
-  flex:1 1 0;
-  min-width:0;
+  flex:1 1 auto;
+  min-width:60px;
   min-height:48px;
   display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;
   padding:5px 2px;
@@ -500,7 +500,7 @@ input[type=range]{width:100%;accent-color:var(--green)}
   footer{padding:0 22px calc(var(--bb) + 12px);gap:6px}
   .hand{font-size:12.5px;padding:3px 12px;border-radius:12px}
   .belt{max-width:520px;padding:7px;gap:6px;border-radius:22px}
-  .belt button{min-height:62px;padding:7px 4px}
+  .belt button{min-height:62px;min-width:82px;padding:7px 4px}
   .belt button:hover{transform:translateY(-1px)}
   .belt span{font-size:25px}
   .belt em{font-size:11.5px}
@@ -539,6 +539,23 @@ input[type=range]{width:100%;accent-color:var(--green)}
   #camToggle{width:46px;height:40px}
   #toast{top:calc(var(--tb) + 82px)}
   dialog{max-height:92dvh;padding:16px}
+}
+
+/* 좁은 화면: 헤더를 한 줄로 압축 */
+@media (max-width:600px){
+  .brandText i{display:none}
+  .brandText b{font-size:13px}
+  .level .track{display:none}
+  .controls{display:none}
+}
+@media (max-width:430px){
+  header{gap:6px;padding-left:8px;padding-right:8px}
+  .brand{padding:6px 10px 6px 7px;gap:6px}
+  .brandText b{font-size:12.5px}
+  .level{padding:5px 9px}
+  .level b{font-size:11px}
+  .level span{font-size:9.5px}
+  .iconBtn{width:40px;height:40px}
 }
 
 /* 모바일에서 좁은 화면 미세 조정 */
@@ -81548,7 +81565,7 @@ function pointerUp(e){
 }
 function tapHit(hit){const id=hit.object.userData.pick;if(id==='pad'&&tool==='iron'&&(exam||step>=5&&step<=7)){if(joint.contact){latch=false;stopContact()}else{contact();latch=joint.contact}return}act(id)}
 function hoverAt(e){const hit=hitAt(e);hovered=hit?.object||null;renderer.domElement.style.cursor=hovered?'pointer':'default';if(tool==='iron'&&!joint.contact){const p=new T.Vector3();if(ray.ray.intersectPlane(new T.Plane(new T.Vector3(0,1,0),-.45),p))ironHeld.position.copy(p)}const el=$('targetLabel');if(hovered){el.hidden=false;el.textContent=hovered.userData.name;el.style.left=e.clientX+'px';el.style.top=e.clientY+'px'}else el.hidden=true}
-function focus(which){resetView();if(which==='board'){targetCam.set(-.5+Math.sin(angle)*2.7,4.2,.5+Math.cos(angle)*3.2);targetLook.set(-.45,.1,.5)}else if(which==='pc'){targetCam.set(2.9,3.5,4.7);targetLook.set(1.1,.9,-1.2)}else{targetCam.set(0,6.4,8.8);targetLook.set(0,.45,0)}}
+function focus(which){resetView();if(which==='board'){targetCam.set(-.5+Math.sin(angle)*2.7,4.2,.5+Math.cos(angle)*3.2);targetLook.set(-.45,.1,.5)}else if(which==='pc'){targetCam.set(2.9,3.5,4.7);targetLook.set(1.1,.9,-1.2)}else{targetCam.set(0,6.4,8.8);targetLook.set(0,.45,0);if(innerWidth/Math.max(1,innerHeight)<1)zoomK=1.28}}
 function act(id){if(id==='board'){focus('board');if(!exam&&step===0){award('look');advance()};return}if(id==='goggles'){joint.safe=true;toast('안경 착용! 환기도 확인했어요.');if(!exam&&step===1){award('safe');advance()}return}if(id==='wire'||id==='iron'){selectTool(id);return}if(id==='station'){togglePower();return}if(id==='sponge'){if(tool!=='iron')return toast('먼저 인두를 집으세요.');if(!joint.power)return toast('인두 전원을 먼저 켜세요.');joint.clean=true;toast('인두 끝을 닦았어요.');if(!exam&&step===4)advance();return}if(id==='pad'){if(tool!=='wire')return toast('전선을 선택해서 이 자리에 놓아보세요.');if(joint.power)return toast('전원을 끄고 전선을 준비해요.');if(!joint.safe)return toast('보호 안경부터 착용해요.');if(joint.wire){joint.moveWire();wireMesh.visible=false;toast('전선을 들어냈어요.');return}joint.wire=true;wireMesh.visible=true;toast('전선을 고정했어요!');if(!exam&&step===2){award('wire');advance()}return}if(id==='sensor'||id==='boardSensor'){connect('sensor',id,'sensor','boardSensor','cable');return}if(id==='boardUSB'||id==='pcUSB'){connect('usb',id,'boardUSB','pcUSB','usb');return}if(id==='pc'){focus('pc');if(!exam&&step===12)advance();showPC()}}
 function connect(flag,id,start,end,needed){if(tool!==needed)return toast(needed==='usb'?'USB 선을 선택하세요.':'센서선을 선택하세요.');if(joint.power||motorOn)return toast('인두와 모터 전원을 끈 다음 연결하세요.');if(!exam&&step<(flag==='sensor'?10:11))return toast('지금 의뢰를 마친 다음 연결해봐요.');if(flags[flag])return toast('이미 연결되어 있어요.');if(id===start){connectionStart=start;toast('한쪽 연결! 이제 '+(flag==='sensor'?'기판의 노란 단자':'컴퓨터의 USB 단자')+'를 누르세요.');focus(flag==='sensor'?'board':'wide');return}if(connectionStart!==start)return toast('먼저 '+(flag==='sensor'?'센서의 노란 단자':'기판의 은색 USB 단자')+'를 누르세요.');flags[flag]=true;connectionStart=null;sensorLine.visible=!!flags.sensor;usbLine.visible=!!flags.usb;toast('연결 완료!');if(!exam){award(flag);if(step===(flag==='sensor'?10:11))advance()}refresh()}
 function togglePower(){if(!joint.power){if(!joint.safe)return toast('보호 안경을 먼저 써요.');if(!joint.wire)return toast('전선을 먼저 고정해요.');joint.power=true;if(!exam&&step===3)advance()}else{joint.power=false;latch=false;stopContact();if(!exam&&step===8){award('solder');advance()}}refresh()}
