@@ -127,7 +127,7 @@ body{
   border:1px solid rgba(255,255,255,.95);box-shadow:var(--shadow);border-radius:var(--r-lg);
 }
 .panel-left{left:18px;top:88px;width:258px;max-height:calc(100vh - 330px);padding:14px 14px 10px}
-.panel-right{right:18px;top:88px;width:304px;max-height:calc(100vh - 210px);padding:14px 8px 10px 14px}
+.panel-right{right:18px;top:88px;width:304px;max-height:calc(100vh - 210px);min-height:220px;padding:14px 8px 10px 14px}
 .panel-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0 2px 10px}
 .panel-head h2{margin:0;font-size:13px;font-weight:800;letter-spacing:-.3px;color:#54443c}
 .state-pill{
@@ -174,7 +174,7 @@ body{
 
 /* ---------- log ---------- */
 .log-count{font-family:var(--mono);font-size:10px;font-weight:700;color:#d2694f;background:rgba(242,131,107,.14);padding:3px 8px;border-radius:99px}
-.log-list{list-style:none;margin:0;padding:0 8px 0 0;overflow-y:auto;flex:1;min-height:0;display:flex;flex-direction:column;gap:6px;scrollbar-width:thin}
+.log-list{list-style:none;margin:0;padding:0 8px 0 0;overflow-y:auto;flex:1;min-height:140px;display:flex;flex-direction:column;gap:6px;scrollbar-width:thin}
 .log-list::-webkit-scrollbar{width:5px}
 .log-list::-webkit-scrollbar-thumb{background:rgba(176,152,130,.4);border-radius:99px}
 .log-item{
@@ -347,7 +347,7 @@ body{
     <h2>실시간 활동 로그</h2>
     <span class="log-count" id="logCount">0</span>
   </div>
-  <ul class="log-list" id="logList"></ul>
+  <ul class="log-list" id="logList"><li class="empty-log">아직 기록이 없어요.<br />아래에서 업무를 맡겨 보세요.</li></ul>
 </aside>
 
 <div class="mobile-tabs" id="mobileTabs">
@@ -387,7 +387,7 @@ body{
   const ISO_W = 34;      // 아이소 타일 가로 반폭
   const ISO_Z = 30;      // 높이 1유닛의 화면 픽셀
   const MAP = { w: 22, d: 17.5 };
-  const WORK_TIME = 4.2; // 부서당 작업 시간(초)
+  const WORK_TIME = 3.6; // 부서당 작업 시간(초)
 
   const DEPTS = [
     { id: 'mkt',   no: '01', name: '마케팅 전략실', nick: '마코', role: '마케팅',  color: '#f2836b', soft: '#ffe4db' },
@@ -1780,7 +1780,7 @@ body{
     return {
       id: id, name: d.nick, color: d.color,
       home: h, x: h[0], y: h[1],
-      path: [], speed: 1.75 + Math.random() * 0.25,
+      path: [], speed: 3.0 + Math.random() * 0.35,
       phase: Math.random() * 6.28, visible: true,
       bubble: null, working: false, idleT: 2 + Math.random() * 5,
       scale: 1.55, inElevator: false
@@ -2094,6 +2094,8 @@ body{
   }
 
   function appendLogEl(deptId, text, timeStr, head, atBottom) {
+    const empt = ui.logList.querySelector('.empty-log');
+    if (empt) empt.remove();
     const d = DEPT_BY_ID[deptId] || { color: '#c9a98a', nick: '오피스' };
     const li = document.createElement('li');
     li.className = 'log-item' + (head ? ' head' : '');
@@ -2193,8 +2195,9 @@ body{
     agents.forEach(function (a, idx) {
       a.inElevator = false;
       const spot = ROOMS[step.dept].spot;
-      const offX = (idx - 2) * 0.55;
-      const offY = (idx % 2 === 0 ? -0.04 : 0.26);
+      const ang = (idx / 5) * Math.PI * 2 + 0.6;
+      const offX = Math.cos(ang) * 1.15;
+      const offY = Math.sin(ang) * 0.5 - 0.2;
       const pts = base.map(function (p) { return [p[0], p[1]]; });
       pts.push([spot[0] + offX, spot[1] + offY]);
       setPath(a, pts);
