@@ -435,18 +435,18 @@ body{
 
   /* 목재 바닥 · 러그 · 그림자 (프리렌더) */
   const RUGS = [
-    [1.45, 2.25, 5.75, 3.55, '#ffd9c7', '#ffeadf', 0.55],   // mkt
-    [14.95, 2.25, 5.85, 3.55, '#cfe7f9', '#e6f3fd', 0.55],  // dev
-    [1.45, 12.25, 5.75, 3.55, '#c9f0de', '#e2f8ee', 0.55],  // ship
-    [8.85, 12.45, 5.2, 3.4, '#fbe7b4', '#fdf4d6', 0.55],    // sns
-    [14.95, 12.25, 5.85, 3.55, '#dfd3f8', '#efe9fd', 0.55], // craft
-    [8.95, 1.05, 5.0, 3.4, '#ffdcd2', '#ffece6', 0.62],     // lounge
+    [1.45, 2.25, 5.75, 3.55, '#ffc9b0', '#ffe2d4', 0.55],   // mkt
+    [14.95, 2.25, 5.85, 3.55, '#b9dcf6', '#d9edfc', 0.55],  // dev
+    [1.45, 12.25, 5.75, 3.55, '#b2e9d2', '#d8f6e9', 0.55],  // ship
+    [8.85, 12.45, 5.2, 3.4, '#f8dd94', '#fdf0c6', 0.55],    // sns
+    [14.95, 12.25, 5.85, 3.55, '#d2c2f4', '#e9e1fc', 0.55], // craft
+    [8.95, 1.05, 5.0, 3.4, '#ffcbbd', '#ffe6dd', 0.62],     // lounge
     [12.95, 1.02, 1.28, 0.6, '#e9d5ba', '#dcc4a4', 0.4],    // doormat
     [2.05, 7.75, 3.15, 1.85, '#efe6d8', '#f8f2e8', 0.5],    // corridor lounge
     [18.7, 7.85, 2.2, 1.5, '#f6e0d2', '#fdf0e6', 0.5]       // coffee bar
   ];
   const SHADOWS = [];
-  function sh(x, y, w, d, a) { SHADOWS.push([x, y, w, d, a === undefined ? 0.16 : a]); }
+  function sh(x, y, w, d, a) { SHADOWS.push([x, y, w, d, a === undefined ? 0.2 : a]); }
 
   /* =====================================================================
      2. 미션 시나리오
@@ -758,13 +758,13 @@ body{
     // 나무 바닥 판재
     const rowH = 0.7;
     const rows = Math.ceil(MAP.d / rowH);
-    const tones = ['#f7e0c1', '#f2d5b2', '#f9e6ca', '#efcfa9', '#f5dbba'];
+    const tones = ['#f1d2a7', '#ecc999', '#f6dcb6', '#e8c191', '#f3d5ab'];
     for (let i = 0; i < rows; i++) {
       const y0 = i * rowH, y1 = Math.min(y0 + rowH, MAP.d);
       const tone = tones[(i * 3 + 1) % tones.length];
       fillPoly(g, [P(0, y0, 0), P(MAP.w, y0, 0), P(MAP.w, y1, 0), P(0, y1, 0)], tone);
       // 판재 사이 이음선
-      g.strokeStyle = 'rgba(196,155,112,.42)';
+      g.strokeStyle = 'rgba(178,132,88,.5)';
       g.lineWidth = 0.9;
       g.beginPath();
       const a = P(0, y1, 0), b = P(MAP.w, y1, 0);
@@ -795,6 +795,16 @@ body{
     fillPoly(g, [P(0.42, 0.42, 0.01), P(MAP.w, 0.42, 0.01), P(MAP.w, 1.25, 0.01), P(0.42, 1.25, 0.01)], 'rgba(140,104,74,.16)');
     fillPoly(g, [P(0.42, 0.42, 0.01), P(1.25, 0.42, 0.01), P(1.25, MAP.d, 0.01), P(0.42, MAP.d, 0.01)], 'rgba(140,104,74,.14)');
     g.restore();
+
+    // 따뜻한 빛 풀
+    (function () {
+      const c = P(10.6, 7.4, 0);
+      const rg = g.createRadialGradient(c.x, c.y, 20, c.x, c.y, 430);
+      rg.addColorStop(0, 'rgba(255,244,222,.55)');
+      rg.addColorStop(1, 'rgba(255,244,222,0)');
+      g.fillStyle = rg;
+      g.fillRect(minX, minY, maxX - minX, maxY - minY);
+    })();
 
     // 부서 러그
     RUGS.forEach(function (r) {
@@ -840,11 +850,11 @@ body{
     add(-900, function (g) {
       // 벽 A (y = 최소) : 화면 오른쪽으로
       drawBox(g, 0.42, 0.42, MAP.w - 0.2, 0.24, WALL_H, '#fff3e6', {
-        front: '#fff8ef', right: '#f1ddc7', top: '#fffdf8', edge: 'rgba(206,174,140,.35)'
+        front: '#fff0e0', right: '#efd8c0', top: '#fffcf6', edge: 'rgba(206,174,140,.35)'
       });
       // 벽 B (x = 최소) : 화면 왼쪽으로
       drawBox(g, 0.42, 0.42, 0.24, MAP.d - 0.2, WALL_H, '#fff3e6', {
-        right: '#fffaf3', front: '#efdcc7', top: '#fffdf8', edge: 'rgba(206,174,140,.35)'
+        right: '#fff6ea', front: '#ecd6bf', top: '#fffcf6', edge: 'rgba(206,174,140,.35)'
       });
     });
 
@@ -1067,14 +1077,16 @@ body{
   function addRugShadow(x, y, w, d, a) { sh(x, y, w, d, a); }
 
   function addDesk(x, y, w, d, color) {
-    color = color || '#f3d9b8';
-    const legC = '#d9b48a';
+    color = color || '#eecfa4';
+    const legC = '#c79767';
     addBox(x + 0.12, y + 0.12, 0.14, 0.14, 0.58, legC);
     addBox(x + w - 0.26, y + 0.12, 0.14, 0.14, 0.58, legC);
     addBox(x + 0.12, y + d - 0.26, 0.14, 0.14, 0.58, legC);
     addBox(x + w - 0.26, y + d - 0.26, 0.14, 0.14, 0.58, legC);
-    addBox(x, y, w, d, 0.13, color, { z0: 0.58, edge: 'rgba(180,140,100,.28)', top: shade(color, 0.24) });
-    sh(x - 0.05, y - 0.05, w + 0.1, d + 0.1, 0.2);
+    addBox(x, y, w, d, 0.13, color, { z0: 0.58, edge: 'rgba(170,126,84,.32)', top: shade(color, 0.26) });
+    // 서랍장
+    addBox(x + w - 0.36, y + d - 0.5, 0.3, 0.34, 0.44, '#fdf4e8', { z0: 0.14, edge: 'rgba(170,126,84,.3)' });
+    sh(x - 0.05, y - 0.05, w + 0.1, d + 0.1, 0.24);
     return deskK(x, y, w, d) + 0.01;
   }
 
@@ -1182,7 +1194,7 @@ body{
   }
 
   function addBookshelf(x, y, w, d, h, tone) {
-    tone = tone || '#f0d9bd';
+    tone = tone || '#e6c9a3';
     addBox(x, y, w, d, h, tone, { edge: 'rgba(180,140,100,.35)', top: shade(tone, 0.2) });
     add(x + w * 0.5 + y + d * 0.5 + 0.02, function (g) {
       const shelves = 3;
@@ -1266,7 +1278,7 @@ body{
       g.beginPath(); g.arc(p.x, p.y, 3.4, 0, Math.PI * 2); g.fill();
     });
     // 원형 커피 테이블
-    addRoundTable(10.75, 3.55, 0.72, 0.52, '#f3d9b8');
+    addRoundTable(10.75, 3.55, 0.72, 0.52, '#eecfa4');
     add(14.4, function (g) {
       // 테이블 위 화분 + 책
       const p = P(10.75, 3.55, 0.65);
@@ -1301,7 +1313,7 @@ body{
 
   function buildMeeting() {
     // 중앙 원형 회의 테이블
-    addRoundTable(TABLE.x, TABLE.y, TABLE.r, 0.58, '#f2d6b4');
+    addRoundTable(TABLE.x, TABLE.y, TABLE.r, 0.58, '#e8c89b');
     add(TABLE.x + TABLE.y + 0.1, function (g) {
       const c = P(TABLE.x, TABLE.y, 0.72);
       g.fillStyle = '#f2a98f';
@@ -1319,7 +1331,7 @@ body{
   }
 
   function buildMkt() {
-    const dk = addDesk(2.15, 3.55, 3.0, 1.1, '#f3d9b8');
+    const dk = addDesk(2.15, 3.55, 3.0, 1.1, '#eecfa4');
     addDeskMat(2.3, 3.72, 1.2, 0.7, '#ffe4db', dk + 0.02);
     addScreen(2.45, 3.7, '#f2836b', 0.72, false, dk + 0.04);
     addLaptop(3.55, 3.72, '#f2836b', 0.72, dk + 0.05);
@@ -1345,7 +1357,7 @@ body{
   }
 
   function buildDev() {
-    const dk = addDesk(16.15, 3.55, 3.3, 1.1, '#f3d9b8');
+    const dk = addDesk(16.15, 3.55, 3.3, 1.1, '#eecfa4');
     addDeskMat(16.3, 3.72, 1.3, 0.7, '#dff0fc', dk + 0.02);
     addScreen(16.5, 3.7, '#5ea9de', 0.72, true, dk + 0.04);
     addScreen(17.65, 3.7, '#7fbde8', 0.72, false, dk + 0.05);
@@ -1366,7 +1378,7 @@ body{
   }
 
   function buildShip() {
-    const dk = addDesk(2.05, 13.85, 2.95, 1.1, '#f3d9b8');
+    const dk = addDesk(2.05, 13.85, 2.95, 1.1, '#eecfa4');
     addDeskMat(2.2, 14.0, 1.1, 0.7, '#dcf6ea', dk + 0.02);
     addLaptop(2.35, 14.02, '#41b98d', 0.72, dk + 0.04);
     addScreen(3.4, 14.0, '#41b98d', 0.72, false, dk + 0.05);
@@ -1399,7 +1411,7 @@ body{
   }
 
   function buildCraft() {
-    const dk = addDesk(17.0, 13.85, 2.6, 1.1, '#f3d9b8');
+    const dk = addDesk(17.0, 13.85, 2.6, 1.1, '#eecfa4');
     addDeskMat(17.15, 14.0, 1.0, 0.7, '#eae3fb', dk + 0.02);
     addScreen(17.3, 14.0, '#9b7fe0', 0.72, true, dk + 0.04);
     addBox(18.55, 14.1, 0.6, 0.45, 0.04, '#efe7fb', { z0: 0.73, edge: 'rgba(155,127,224,.4)', k: dk + 0.05 });
@@ -1418,7 +1430,7 @@ body{
   }
 
   function buildSns() {
-    const dk = addDesk(9.65, 13.95, 2.55, 1.1, '#f3d9b8');
+    const dk = addDesk(9.65, 13.95, 2.55, 1.1, '#eecfa4');
     addDeskMat(9.8, 14.1, 1.0, 0.7, '#fcf0cf', dk + 0.02);
     addScreen(9.9, 14.1, '#e8b62e', 0.72, false, dk + 0.04);
     add(dk + 0.06, function (g) {
@@ -1461,7 +1473,7 @@ body{
   }
 
   function buildLibrary() {
-    addBookshelf(0.75, 7.15, 0.55, 2.2, 1.7, '#f0d9bd');
+    addBookshelf(0.75, 7.15, 0.55, 2.2, 1.7, '#e6c9a3');
     add(1.05 + 8.25, function (g) {
       const p = P(1.0, 8.25, 1.85);
       g.fillStyle = 'rgba(255,253,248,.95)';
@@ -1487,7 +1499,7 @@ body{
   function buildCorridor() {
     // 왼쪽 미니 라운지
     addSofa(2.3, 7.95, 1.7, 0.8, '#cfe7f9');
-    addRoundTable(4.45, 8.4, 0.42, 0.48, '#f2d6b4');
+    addRoundTable(4.45, 8.4, 0.42, 0.48, '#e8c89b');
     add(4.95, function (g) {
       const p = P(4.45, 8.4, 0.6);
       g.fillStyle = '#fff4ea';
@@ -1500,13 +1512,13 @@ body{
     addPlant(5.4, 7.9, 0.8);
 
     // 커피 바 (오른쪽 복도)
-    addBox(18.85, 7.9, 1.75, 0.75, 0.92, '#f0d9bd', { edge: 'rgba(180,140,100,.4)' });
+    addBox(18.85, 7.9, 1.75, 0.75, 0.92, '#e6c9a3', { edge: 'rgba(180,140,100,.4)' });
     addBox(18.85, 7.9, 1.75, 0.75, 0.06, '#fbeedd', { z0: 1.32, k: 20.3 });
     add(20.0, function (g) {
       const p = P(19.3, 8.15, 1.42);
       g.fillStyle = '#5c4a44';
       g.beginPath(); g.roundRect(p.x - 9, p.y - 13, 18, 15, 3); g.fill();
-      g.fillStyle = '#f3d9b8';
+      g.fillStyle = '#eecfa4';
       g.beginPath(); g.roundRect(p.x - 6, p.y - 10, 12, 5, 1.5); g.fill();
       // 컵
       const c2 = P(20.0, 8.2, 1.4);
