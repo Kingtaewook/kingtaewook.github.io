@@ -881,6 +881,8 @@ body{
     addBox(6.4, 0.98, 0.5, 1.5, 1.05, '#dfe7f1', { edge: 'rgba(148,163,184,.4)' });
     // 미팅 테이블
     addBox(4.9, 5.0, 1.5, 0.9, 0.08, '#e6d3b8', { z0: 0.44 });
+    addChair(5.15, 4.55, '#e4b363');
+    addChair(5.95, 4.55, '#e4b363');
     addBox(5.0, 5.1, 0.1, 0.1, 0.44, '#c9bca9');
     addBox(6.24, 5.1, 0.1, 0.1, 0.44, '#c9bca9');
   }
@@ -1210,15 +1212,6 @@ body{
       g.font = '800 7.5px ui-monospace,monospace';
       g.textAlign = 'center'; g.textBaseline = 'middle';
       g.fillText(elev.light > 0.5 ? '▲ 5F' : '5F', ip.x, ip.y);
-      g.textAlign = 'left';
-      // 상단 라벨 플레이트
-      const tlp = P(E.x + E.w / 2, E.y + E.d - 0.04, E.h + 0.16);
-      g.fillStyle = 'rgba(255,255,255,.9)';
-      g.beginPath(); g.roundRect(tlp.x - 26, tlp.y - 8, 52, 16, 5); g.fill();
-      g.fillStyle = '#5a6b82';
-      g.font = '800 8px "Malgun Gothic",sans-serif';
-      g.textAlign = 'center'; g.textBaseline = 'middle';
-      g.fillText('중앙 EV', tlp.x, tlp.y);
       g.textAlign = 'left';
     });
 
@@ -1846,7 +1839,7 @@ body{
     const list = DEPTS.filter(function (d) { return d.id !== 'ceo'; });
     list.forEach(function (d) {
       const r = ROOMS[d.id];
-      const p = w2s(r.cx, r.cy, 3.35);
+      const p = w2s(r.cx, r.cy, 2.92);
       const st = deptState[d.id];
       const working = st && st.active;
       g.save();
@@ -1881,7 +1874,7 @@ body{
 
     // 사장실 라벨
     const rc = ROOMS.ceo;
-    const pc = w2s(rc.cx, rc.cy, 3.55);
+    const pc = w2s(rc.cx, rc.cy, 3.12);
     g.save();
     g.font = '800 10.5px "Malgun Gothic","Apple SD Gothic Neo",sans-serif';
     const lc = '사장실 · 바보온달';
