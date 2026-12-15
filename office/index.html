@@ -520,7 +520,7 @@ function fitView() {
   const zW = availW / (maxX - minX);
   const zH = availH / (maxY - minY);
   // 모바일은 방이 너무 작아지지 않게 가로를 조금 넘겨서 보여준다(드래그로 이동)
-  cam.zoom = clamp(isMobile() ? Math.min(zH, zW * 1.38) : Math.min(zW, zH), 0.2, 1.8);
+  cam.zoom = clamp(isMobile() ? Math.min(zH, zW * 1.18) : Math.min(zW, zH), 0.2, 1.8);
   const cx = (minX + maxX) / 2, cy = (minY + maxY) / 2;
   const targetX = pad.l + availW / 2, targetY = pad.t + availH / 2;
   cam.x = cx - (targetX - VW * 0.5) / cam.zoom;
@@ -2589,14 +2589,16 @@ function wrapText(g, text, maxW) {
 }
 
 function drawBubbleAt(g, sx, sy, text, alpha, color) {
+  const mob = isMobile();
   g.save();
   g.globalAlpha = alpha;
-  g.font = '700 11px "Malgun Gothic","Apple SD Gothic Neo",sans-serif';
-  const lines = wrapText(g, text, 148);
+  g.font = '700 ' + (mob ? 10 : 11) + 'px "Malgun Gothic","Apple SD Gothic Neo",sans-serif';
+  const lines = wrapText(g, text, mob ? 116 : 148);
   let maxW = 0;
   lines.forEach(function (l) { maxW = Math.max(maxW, g.measureText(l).width); });
   const w = maxW + 20;
-  const h = lines.length * 14 + 13;
+  const lh = mob ? 13 : 14;
+  const h = lines.length * lh + 13;
   const x = clamp(sx - w / 2, 8, VW - w - 8);
   const y = sy - h - 10;
 
@@ -2632,7 +2634,7 @@ function drawBubbleAt(g, sx, sy, text, alpha, color) {
   g.fillStyle = '#4a3730';
   g.textBaseline = 'middle';
   lines.forEach(function (l, i) {
-    g.fillText(l, x + 15, y + 10 + i * 14);
+    g.fillText(l, x + 15, y + 10 + i * lh);
   });
   g.restore();
 }
@@ -2645,13 +2647,15 @@ function drawBubbles(g) {
     if (age > a.bubble.dur) { a.bubble = null; return; }
     live.push(a);
   });
-  // 가장 최근 말풍선만 진하게, 겹치면 살짝 위로
+  // 가장 최근 말풍선만 진하게, 겹치면 살짝 위로 (모바일은 최신 1개만)
   live.sort(function (a, b) { return a.bubble.t0 - b.bubble.t0; });
-  live.forEach(function (a, i) {
+  const maxBubbles = isMobile() ? 1 : 3;
+  const shown = live.slice(Math.max(0, live.length - maxBubbles));
+  shown.forEach(function (a, i) {
     const age = clock - a.bubble.t0;
     const fadeIn = Math.min(1, age / 0.2);
     const fadeOut = Math.min(1, (a.bubble.dur - age) / 0.32);
-    const back = live.length - 1 - i;
+    const back = shown.length - 1 - i;
     const alpha = Math.max(0, Math.min(fadeIn, fadeOut)) * (back > 1 ? 0.55 : 1);
     const p = w2s(a.x, a.y, 2.3);
     drawBubbleAt(g, p.x, p.y - back * 26, a.bubble.text, alpha, (CREW_BY_ID[a.id] || {}).color || '#c9a98a');
