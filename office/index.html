@@ -603,7 +603,7 @@ body{
 
   function addBox(x, y, w, d, h, color, o) {
     o = o || {};
-    add((x + w) + (y + d) + (o.z0 || 0) * 0.6, function (g) { drawBox(g, x, y, w, d, h, color, o); });
+    add(x + w * 0.5 + y + d * 0.5, function (g) { drawBox(g, x, y, w, d, h, color, o); });
   }
 
   /* =====================================================================
@@ -727,7 +727,7 @@ body{
       addBox(s[0], r.y, w, t, H, fill, { edge: edge, top: topCol, front: glass ? 'rgba(199,221,255,.42)' : shade(wallColor, -0.06), right: glass ? 'rgba(215,232,255,.55)' : shade(wallColor, 0.04) });
       if (glass) {
         // 유리 프레임
-        add((s[0] + w) + r.y + t + 0.2, function (g) {
+        add((r.x + r.w * 0.5) + r.y + t + 0.03, function (g) {
           fillPoly(g, [P(s[0], r.y + t, 0.72), P(s[1], r.y + t, 0.72), P(s[1], r.y + t, 0.76), P(s[0], r.y + t, 0.76)], 'rgba(148,180,220,.7)');
           fillPoly(g, [P(s[0], r.y + t, 1.62), P(s[1], r.y + t, 1.62), P(s[1], r.y + t, 1.66), P(s[0], r.y + t, 1.66)], 'rgba(148,180,220,.7)');
         });
@@ -738,7 +738,7 @@ body{
     addBox(r.x, r.y, t, r.d, H, fill, { edge: edge, top: topCol, front: glass ? 'rgba(199,221,255,.42)' : shade(wallColor, -0.06), right: glass ? 'rgba(206,225,255,.5)' : shade(wallColor, 0.02) });
 
     // 벽 상단 몰딩 라인
-    add((r.x + r.w) + (r.y + t) + 0.4, function (g) {
+    add((r.x + r.w * 0.5) + r.y + t + 0.05, function (g) {
       fillPoly(g, [P(r.x, r.y + t, H - 0.1), P(r.x + r.w, r.y + t, H - 0.1), P(r.x + r.w, r.y + t, H), P(r.x, r.y + t, H)], rgba(r.wall, glass ? 0.3 : 0.55));
     });
   }
@@ -756,7 +756,7 @@ body{
     z0 = z0 === undefined ? 0.74 : z0;
     const w = big ? 0.9 : 0.66, d = 0.12, h = big ? 0.62 : 0.48;
     addBox(x, y, w, d, h, '#2b3648', { z0: z0, edge: 'rgba(15,23,42,.3)' });
-    add((x + w) + y + 0.5, function (g) {
+    add(x + w * 0.5 + y + 0.03, function (g) {
       const p1 = P(x + 0.05, y - 0.01, z0 + h * 0.2);
       const p2 = P(x + w - 0.05, y - 0.01, z0 + h * 0.2);
       const p3 = P(x + w - 0.05, y - 0.01, z0 + h * 0.92);
@@ -785,7 +785,7 @@ body{
     drawCylOrBox(x, y, pot, scale);
   }
   function drawCylOrBox(x, y, potColor, s) {
-    add((x + 0.5) + (y + 0.5) + 0.4, function (g) {
+    add(x + y + 0.02, function (g) {
       const c = P(x, y, 0);
       // 화분
       fillPoly(g, [
@@ -813,7 +813,7 @@ body{
   function addBookshelf(x, y, w, d, h, tone) {
     tone = tone || '#cbd8e6';
     addBox(x, y, w, d, h, tone, { edge: 'rgba(100,116,139,.28)' });
-    add((x + w) + (y + d) + 0.4, function (g) {
+    add(x + w * 0.5 + y + d * 0.5 + 0.02, function (g) {
       const shelves = 4;
       for (let i = 1; i < shelves; i++) {
         const z = (h / shelves) * i;
@@ -831,7 +831,7 @@ body{
 
   function addServerRack(x, y, w, d, h, seed) {
     addBox(x, y, w, d, h, '#334155', { edge: 'rgba(15,23,42,.35)', top: '#3f4d63', front: '#2b3648', right: '#26303f' });
-    add((x + w) + (y + d) + 0.5, function (g) {
+    add(x + w * 0.5 + y + d * 0.5 + 0.02, function (g) {
       for (let i = 0; i < 9; i++) {
         const z = 0.22 + i * (h - 0.4) / 9;
         fillPoly(g, [P(x + 0.03, y + d, z), P(x + w - 0.03, y + d, z), P(x + w - 0.03, y + d, z + 0.02), P(x + 0.03, y + d, z + 0.02)], 'rgba(148,163,184,.28)');
@@ -848,7 +848,7 @@ body{
     const wall = mixHex('#f59e0b', '#ffffff', 0.85);
     buildWalls(r, wall, { h: 2.35 });
     // 수익성·단가 보드
-    add((r.x + r.w) + (r.y + 0.2) + 0.6, function (g) {
+    add((r.x + r.w * 0.5) + r.y + 0.19, function (g) {
       planeY(g, 1.7, 4.5, r.y + 0.17, 0.95, 2.15, '#ffffff', 'rgba(203,175,132,.55)');
       wallText(g, 1.85, r.y + 0.165, 2.02, '수익성 · 단가 보드', 10, '#a1651a', 'y');
       const bars = [0.34, 0.52, 0.43, 0.66, 0.86];
@@ -868,7 +868,7 @@ body{
     // 랩탑
     addBox(4.6, 3.3, 0.52, 0.4, 0.04, '#94a3b8', { z0: 0.74, edge: 'rgba(71,85,105,.3)' });
     // 스탠딩 보드
-    add((6.6) + (2.6) + 0.7, function (g) {
+    add(6.05 + 2.55, function (g) {
       const bx = 6.0, by = 2.0;
       fillPoly(g, [P(bx, by, 0), P(bx + 0.1, by, 0), P(bx + 0.1, by, 1.7), P(bx, by, 1.7)], '#9aa8bb');
       planeX(g, bx, by, by + 1.1, 0.9, 1.7, '#ffffff', 'rgba(148,163,184,.5)');
@@ -892,7 +892,7 @@ body{
     const wall = mixHex('#3b82f6', '#ffffff', 0.85);
     buildWalls(r, wall, { h: 2.35 });
     // Excalidraw 와이어프레임 보드
-    add((r.x + r.w) + r.y + 0.8, function (g) {
+    add((r.x + r.w * 0.5) + r.y + 0.19, function (g) {
       planeY(g, 16.1, 19.9, r.y + 0.17, 0.85, 2.2, '#f8fbff', 'rgba(147,197,253,.6)');
       wallText(g, 16.25, r.y + 0.165, 2.06, 'Excalidraw · v0', 9.5, '#2563eb', 'y');
       // 와이어프레임 박스
@@ -908,7 +908,7 @@ body{
     addChair(18.3, 4.4, '#6d9bd8');
     // Supabase 랙
     addServerRack(16.9, 1.05, 0.85, 0.9, 1.3, 1.4);
-    add((17.75) + (1.95) + 0.9, function (g) {
+    add(17.0 + 1.9, function (g) {
       wallText(g, 16.95, 1.98, 1.42, 'Supabase', 8.5, '#2563eb', 'y');
     });
     // 화이트보드 마커 트레이 + 스탠딩 데스크
@@ -917,7 +917,7 @@ body{
     addPlant(15.75, 5.8, 0.95);
     // 서버 타워
     addBox(15.7, 1.0, 0.55, 0.7, 1.5, '#334155', { edge: 'rgba(15,23,42,.4)' });
-    add((16.25) + 1.7 + 0.4, function (g) {
+    add(15.98 + 1.35, function (g) {
       for (let i = 0; i < 4; i++) {
         const lp = P(15.75, 1.7, 0.5 + i * 0.28);
         g.fillStyle = (Math.sin(clock * 3 + i) > 0) ? '#22d3ee' : 'rgba(34,211,238,.25)';
@@ -931,7 +931,7 @@ body{
     const wall = mixHex('#10b981', '#ffffff', 0.85);
     buildWalls(r, wall, { h: 2.35, gapsY: [] });
     // Play Console 보드
-    add((r.x + r.w) + r.y + 0.8, function (g) {
+    add((r.x + r.w * 0.5) + r.y + 0.19, function (g) {
       planeY(g, 1.6, 4.9, r.y + 0.17, 0.8, 2.1, '#f6fffb', 'rgba(110,231,183,.65)');
       wallText(g, 1.75, r.y + 0.165, 1.96, 'Play Console', 9.5, '#047857', 'y');
       planeY(g, 1.75, 4.75, r.y + 0.16, 1.12, 1.72, '#ffffff', 'rgba(16,185,129,.45)');
@@ -958,7 +958,7 @@ body{
     // 출시 파이프라인 박스들
     addBox(5.9, 12.6, 0.9, 0.9, 0.55, '#a7f3d0', { edge: 'rgba(16,185,129,.35)' });
     addBox(5.9, 13.8, 0.9, 0.9, 0.35, '#d1fae5', { edge: 'rgba(16,185,129,.3)' });
-    add((6.8) + (14.7) + 0.6, function (g) {
+    add(6.35 + 13.65, function (g) {
       wallText(g, 6.02, 13.1, 0.62, 'BUILD', 7.5, '#047857', 'y');
       wallText(g, 6.02, 14.3, 0.42, 'TEST', 7.5, '#059669', 'y');
     });
@@ -974,7 +974,7 @@ body{
     const wall = mixHex('#a855f7', '#ffffff', 0.85);
     buildWalls(r, wall, { h: 2.35, gapsY: [[17.55, 18.75]] });
     // Higgsfield 모니터 (벽면)
-    add((r.x + r.w) + r.y + 0.9, function (g) {
+    add((r.x + r.w * 0.5) + r.y + 0.19, function (g) {
       planeY(g, 19.4, 21.1, r.y + 0.17, 0.95, 2.05, '#0f172a', 'rgba(168,85,247,.5)');
       wallText(g, 19.55, r.y + 0.165, 1.9, 'Higgsfield', 8.5, '#c4b5fd', 'y');
       // 영상 프레임 느낌
@@ -984,7 +984,7 @@ body{
       g.beginPath(); g.moveTo(c.x - 5, c.y - 7); g.lineTo(c.x + 7, c.y); g.lineTo(c.x - 5, c.y + 7); g.closePath(); g.fill();
     });
     // Meshy 3D 프린터
-    add((16.4 + 1.2) + (12.2 + 1.2) + 0.6, function (g) {
+    add(16.82 + 12.8, function (g) {
       const px = 16.2, py = 12.2, pw = 1.25, pd = 1.2;
       // 프레임
       drawBox(g, px, py, pw, pd, 0.1, '#e9e2f7');
@@ -1010,7 +1010,7 @@ body{
     addChair(19.4, 14.05, '#b794f6');
     // 카메라 + 링라이트
     addBox(17.7, 15.4, 0.2, 0.2, 0.9, '#94a3b8');
-    add((17.9) + (15.6) + 0.9, function (g) {
+    add(17.8 + 15.5, function (g) {
       const c = P(17.8, 15.5, 1.25);
       g.strokeStyle = 'rgba(168,85,247,.8)'; g.lineWidth = 3;
       g.beginPath(); g.ellipse(c.x, c.y, 12, 8, 0, 0, Math.PI * 2); g.stroke();
@@ -1019,7 +1019,7 @@ body{
     });
     // 소품 선반
     addBox(15.7, 14.6, 0.4, 1.4, 1.2, '#e2d9f2', { edge: 'rgba(148,123,197,.3)' });
-    add((16.1) + 16.0 + 0.5, function (g) {
+    add(15.9 + 15.3, function (g) {
       const cols = ['#f9a8d4', '#93c5fd', '#fcd34d', '#6ee7b7'];
       for (let i = 0; i < 4; i++) {
         planeY(g, 15.72, 16.08, 16.0 + 0.03, 0.15 + (i % 3) * 0.35, 0.36 + (i % 3) * 0.35, cols[i]);
@@ -1033,7 +1033,7 @@ body{
     const wall = mixHex('#ec4899', '#ffffff', 0.85);
     buildWalls(r, wall, { h: 2.35, gapsY: [[10.75, 11.75]] });
     // @ondal.ai · 말씀묵상365 피드 보드
-    add((r.x + r.w) + r.y + 0.9, function (g) {
+    add((r.x + r.w * 0.5) + r.y + 0.19, function (g) {
       planeY(g, 8.9, 10.6, r.y + 0.17, 0.9, 2.15, '#0f172a', 'rgba(236,72,153,.45)');
       wallText(g, 9.0, r.y + 0.165, 2.0, '@ondal.ai', 9, '#f9a8d4', 'y');
       planeY(g, 9.0, 10.5, r.y + 0.155, 1.1, 1.8, 'rgba(236,72,153,.28)', 'rgba(249,168,212,.5)');
@@ -1053,7 +1053,7 @@ body{
       g.fill();
     });
     // 말씀묵상365 보드
-    add((r.x + r.w) + r.y + 1.0, function (g) {
+    add((r.x + r.w * 0.5) + r.y + 0.2, function (g) {
       planeY(g, 11.3, 13.6, r.y + 0.17, 1.0, 2.1, '#fff7fb', 'rgba(236,72,153,.4)');
       wallText(g, 11.42, r.y + 0.165, 1.95, '말씀묵상365', 8.5, '#be185d', 'y');
       wallText(g, 11.42, r.y + 0.165, 1.72, '릴스 3편 · 4.2K', 7.5, '#9d6b83', 'y');
@@ -1063,7 +1063,7 @@ body{
     addDesk(9.9, 12.9, 2.7, 1.2, '#f6e6ee');
     addMonitor(10.1, 13.05, '#ec4899', 0.74);
     // 폰 목업
-    add((11.0) + 13.15 + 0.75, function (g) {
+    add(11.0 + 13.15, function (g) {
       const p = P(11.0, 13.15, 0.74);
       g.save();
       g.fillStyle = '#1f2937';
@@ -1074,7 +1074,7 @@ body{
     });
     addChair(11.3, 14.4, '#ef9ac0');
     // 링 라이트
-    add((13.4) + (15.0) + 0.8, function (g) {
+    add(13.4 + 15.0, function (g) {
       const c = P(13.4, 15.0, 1.1);
       g.strokeStyle = 'rgba(236,72,153,.55)'; g.lineWidth = 4;
       g.beginPath(); g.ellipse(c.x, c.y, 13, 9, 0, 0, Math.PI * 2); g.stroke();
@@ -1099,7 +1099,7 @@ body{
     // 데스크 모니터
     addMonitor(9.6, 3.32, '#6366f1', 0.86, true);
     // 명패
-    add((10.2) + (4.35) + 0.3, function (g) {
+    add(10.3 + 4.4, function (g) {
       const p = P(10.3, 4.4, 0.9);
       g.save();
       g.fillStyle = '#ffffff';
@@ -1118,14 +1118,14 @@ body{
     addPlant(9.1, 1.4, 1.1);
     addPlant(13.7, 5.0, 1.0);
     // 벽 걸개 그림
-    add((r.x + r.w) + r.y + 0.7, function (g) {
+    add((r.x + r.w * 0.5) + r.y + 0.19, function (g) {
       planeY(g, 12.3, 13.6, r.y + 0.17, 1.25, 2.0, '#eef2ff', 'rgba(129,140,248,.45)');
       planeY(g, 12.5, 13.4, r.y + 0.16, 1.38, 1.87, 'rgba(129,140,248,.35)');
       wallText(g, 12.5, r.y + 0.155, 1.28, 'ON DAL', 7.5, '#6366f1', 'y');
     });
     // 미니 바 + 커피
     addBox(13.2, 1.0, 0.85, 1.1, 0.9, '#efeafd', { edge: 'rgba(129,140,248,.25)' });
-    add((14.05) + 2.1 + 0.4, function (g) {
+    add(13.6 + 1.55, function (g) {
       const p = P(13.45, 2.1, 0.95);
       g.fillStyle = '#4c4f74';
       g.beginPath(); g.roundRect(p.x - 7, p.y - 12, 14, 16, 3); g.fill();
@@ -1137,7 +1137,7 @@ body{
   function buildLibraryAndServer() {
     // 자료실 책장
     addBookshelf(1.0, 8.2, 0.62, 2.3, 1.75, '#d7e3f1');
-    add((1.62) + 10.5 + 0.5, function (g) {
+    add(1.3 + 10.9, function (g) {
       const p = P(1.15, 10.6, 1.9);
       g.fillStyle = 'rgba(255,255,255,.94)';
       g.strokeStyle = 'rgba(148,163,184,.5)';
@@ -1150,7 +1150,7 @@ body{
     // 서버실 랙
     addServerRack(20.3, 8.2, 0.9, 1.05, 1.55, 0.4);
     addServerRack(20.3, 9.5, 0.9, 1.05, 1.55, 2.1);
-    add((21.2) + 10.6 + 0.6, function (g) {
+    add(20.75 + 10.6, function (g) {
       const p = P(20.4, 10.6, 1.78);
       g.fillStyle = 'rgba(255,255,255,.94)';
       g.strokeStyle = 'rgba(148,163,184,.5)';
@@ -1164,7 +1164,7 @@ body{
     addPlant(8.9, 6.85, 0.9);
     addPlant(14.6, 6.9, 0.9);
     addBox(14.2, 9.9, 0.5, 0.5, 1.2, '#eef2f7', { edge: 'rgba(148,163,184,.35)' });
-    add((14.7) + 10.4 + 0.4, function (g) {
+    add(14.45 + 10.15, function (g) {
       const p = P(14.45, 10.15, 0.72);
       g.fillStyle = '#bfdbfe';
       g.beginPath(); g.arc(p.x, p.y, 4, 0, Math.PI * 2); g.fill();
@@ -1175,7 +1175,7 @@ body{
   const elev = { open: 0, target: 0, light: 0 };
   function buildElevator() {
     const E = ELEV;
-    const bodyK = (E.x + E.w) + (E.y + E.d);
+    const bodyK = (E.x + E.w * 0.5) + (E.y + E.d * 0.5);
     add(bodyK, function (g) {
       // 내부 바닥
       fillPoly(g, [P(E.x + 0.14, E.y + 0.14, 0.01), P(E.x + E.w - 0.14, E.y + 0.14, 0.01), P(E.x + E.w - 0.14, E.y + E.d - 0.02, 0.01), P(E.x + 0.14, E.y + E.d - 0.02, 0.01)], '#aebdd0');
@@ -1216,7 +1216,7 @@ body{
     });
 
     // 문 (열림 애니메이션)
-    add(bodyK + 0.45, function (g) {
+    add(bodyK + 0.6, function (g) {
       const o = elev.open;
       const halfW = (E.w - 0.36) / 2;
       const slide = o * (halfW - 0.05);
@@ -1990,9 +1990,10 @@ body{
     const items = props.slice();
     agents.forEach(function (a) {
       if (!a.visible) return;
-      items.push({ k: (a.x + a.y) + (a.inElevator ? 0.2 : 0.6), fn: function (g) { drawChar(g, a); } });
+      const inShaft = (a.x > ELEV.x + 0.1 && a.x < ELEV.x + ELEV.w - 0.1 && a.y > ELEV.y && a.y < ELEV.y + ELEV.d - 0.05);
+      items.push({ k: inShaft ? 20.1 : a.x + a.y + 0.05, fn: function (g) { drawChar(g, a); } });
     });
-    items.push({ k: (boss.x + boss.y) + 0.6, fn: function (g) { drawChar(g, boss); } });
+    items.push({ k: boss.x + boss.y + 0.05, fn: function (g) { drawChar(g, boss); } });
     items.sort(function (a, b) { return a.k - b.k; });
     for (let i = 0; i < items.length; i++) items[i].fn(ctx);
 
