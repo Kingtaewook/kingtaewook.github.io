@@ -387,7 +387,7 @@ body{
   const ISO_W = 34;      // 아이소 타일 가로 반폭
   const ISO_Z = 30;      // 높이 1유닛의 화면 픽셀
   const MAP = { w: 22, d: 17.5 };
-  const WORK_TIME = 3.6; // 부서당 작업 시간(초)
+  const WORK_TIME = 3.2; // 부서당 작업 시간(초)
 
   const DEPTS = [
     { id: 'mkt',   no: '01', name: '마케팅 전략실', nick: '마코', role: '마케팅',  color: '#f2836b', soft: '#ffe4db' },
@@ -1780,7 +1780,7 @@ body{
     return {
       id: id, name: d.nick, color: d.color,
       home: h, x: h[0], y: h[1],
-      path: [], speed: 3.0 + Math.random() * 0.35,
+      path: [], speed: 4.0 + Math.random() * 0.4,
       phase: Math.random() * 6.28, visible: true,
       bubble: null, working: false, idleT: 2 + Math.random() * 5,
       scale: 1.55, inElevator: false
