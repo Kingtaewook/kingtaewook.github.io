@@ -14,8 +14,13 @@
 </head>
 <body>
 <div class="wrap">
-  <div class="dev"><p>390 × 844</p><iframe src="./index.html?m=390" width="390" height="844"></iframe></div>
-  <div class="dev"><p>430 × 932</p><iframe src="./index.html?m=430" width="430" height="932"></iframe></div>
+  <div class="dev"><p>390 × 844</p><iframe id="f1" width="390" height="844"></iframe></div>
+  <div class="dev"><p>430 × 932</p><iframe id="f2" width="430" height="932"></iframe></div>
 </div>
+<script>
+  var t = Date.now();
+  document.getElementById('f1').src = './index.html?w=390&t=' + t;
+  document.getElementById('f2').src = './index.html?w=430&t=' + t;
+</script>
 </body>
 </html>
