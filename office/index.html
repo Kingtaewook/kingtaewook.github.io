@@ -531,7 +531,10 @@ body{
   }
   function mixHex(a, b, t) {
     const A = hexRGB(a), B = hexRGB(b);
-    return 'rgb(' + Math.round(A[0] + (B[0] - A[0]) * t) + ',' + Math.round(A[1] + (B[1] - A[1]) * t) + ',' + Math.round(A[2] + (B[2] - A[2]) * t) + ')';
+    const r = Math.round(A[0] + (B[0] - A[0]) * t);
+    const g = Math.round(A[1] + (B[1] - A[1]) * t);
+    const bl = Math.round(A[2] + (B[2] - A[2]) * t);
+    return '#' + ((1 << 24) + (r << 16) + (g << 8) + bl).toString(16).slice(1);
   }
   function rgba(hex, a) {
     const c = hexRGB(hex);
@@ -650,7 +653,7 @@ body{
     // 부서별 바닥 틴트
     Object.keys(ROOMS).forEach(function (id) {
       const r = ROOMS[id];
-      const tint = id === 'ceo' ? 'rgba(99,102,241,.10)' : rgba(r.wall, 0.10);
+      const tint = id === 'ceo' ? 'rgba(99,102,241,.13)' : rgba(r.wall, 0.13);
       fillPoly(g, [P(r.x + 0.14, r.y + 0.14, 0.005), P(r.x + r.w, r.y + 0.14, 0.005), P(r.x + r.w, r.y + r.d, 0.005), P(r.x + 0.14, r.y + r.d, 0.005)], tint);
       // 바닥 테두리
       fillPoly(g, [P(r.x + 0.14, r.y + r.d - 0.09, 0.008), P(r.x + r.w, r.y + r.d - 0.09, 0.008), P(r.x + r.w, r.y + r.d + 0.06, 0.008), P(r.x + 0.14, r.y + r.d + 0.06, 0.008)], rgba(r.wall, 0.35));
@@ -842,7 +845,7 @@ body{
 
   function buildMarketing() {
     const r = ROOMS.mkt;
-    const wall = mixHex('#f59e0b', '#ffffff', 0.9);
+    const wall = mixHex('#f59e0b', '#ffffff', 0.85);
     buildWalls(r, wall, { h: 2.35 });
     // 수익성·단가 보드
     add((r.x + r.w) + (r.y + 0.2) + 0.6, function (g) {
@@ -854,7 +857,8 @@ body{
         planeY(g, bx, bx + 0.28, r.y + 0.16, 1.08, 1.08 + bh, i === 4 ? '#f59e0b' : 'rgba(251,191,36,.55)');
       });
       planeY(g, 1.85, 4.4, r.y + 0.16, 1.06, 1.09, 'rgba(146,111,53,.4)');
-      wallText(g, 2.0, r.y + 0.15, 1.2, '1,000원 → 9,900원', 8, '#b0803a', 'y');
+      wallText(g, 4.62, r.y + 0.15, 1.72, '1,000원', 8, '#b0803a', 'y');
+      wallText(g, 4.62, r.y + 0.15, 1.5, '9,900원', 8, '#b0803a', 'y');
     });
     // 책상
     addDesk(2.3, 3.0, 2.9, 1.2);
@@ -883,7 +887,7 @@ body{
 
   function buildDev() {
     const r = ROOMS.dev;
-    const wall = mixHex('#3b82f6', '#ffffff', 0.91);
+    const wall = mixHex('#3b82f6', '#ffffff', 0.85);
     buildWalls(r, wall, { h: 2.35 });
     // Excalidraw 와이어프레임 보드
     add((r.x + r.w) + r.y + 0.8, function (g) {
@@ -922,7 +926,7 @@ body{
 
   function buildShip() {
     const r = ROOMS.ship;
-    const wall = mixHex('#10b981', '#ffffff', 0.91);
+    const wall = mixHex('#10b981', '#ffffff', 0.85);
     buildWalls(r, wall, { h: 2.35, gapsY: [] });
     // Play Console 보드
     add((r.x + r.w) + r.y + 0.8, function (g) {
@@ -965,7 +969,7 @@ body{
 
   function buildCraft() {
     const r = ROOMS.craft;
-    const wall = mixHex('#a855f7', '#ffffff', 0.91);
+    const wall = mixHex('#a855f7', '#ffffff', 0.85);
     buildWalls(r, wall, { h: 2.35, gapsY: [[17.55, 18.75]] });
     // Higgsfield 모니터 (벽면)
     add((r.x + r.w) + r.y + 0.9, function (g) {
@@ -997,8 +1001,6 @@ body{
       g.beginPath(); g.ellipse(base.x, base.y, 10, 5, 0, 0, Math.PI * 2); g.fill();
       g.fillStyle = '#a78bfa';
       g.beginPath(); g.ellipse(base.x, base.y - 5, 7, 4, 0, 0, Math.PI * 2); g.fill();
-      // 라벨
-      wallText(g, px + 0.05, py + pd + 0.02, 0.02, 'Meshy', 7.5, 'rgba(124,58,237,.9)', 'y');
     });
     // 책상 + 편집 모니터
     addDesk(18.3, 12.6, 2.3, 1.15, '#eae2f6');
@@ -1026,7 +1028,7 @@ body{
 
   function buildSns() {
     const r = ROOMS.sns;
-    const wall = mixHex('#ec4899', '#ffffff', 0.91);
+    const wall = mixHex('#ec4899', '#ffffff', 0.85);
     buildWalls(r, wall, { h: 2.35, gapsY: [[10.75, 11.75]] });
     // @ondal.ai · 말씀묵상365 피드 보드
     add((r.x + r.w) + r.y + 0.9, function (g) {
@@ -1174,61 +1176,82 @@ body{
     const bodyK = (E.x + E.w) + (E.y + E.d);
     add(bodyK, function (g) {
       // 내부 바닥
-      fillPoly(g, [P(E.x + 0.12, E.y + 0.12, 0.01), P(E.x + E.w - 0.12, E.y + 0.12, 0.01), P(E.x + E.w - 0.12, E.y + E.d, 0.01), P(E.x + 0.12, E.y + E.d, 0.01)], '#dbe3ef');
-      // 뒷벽
-      drawBox(g, E.x, E.y, E.w, 0.14, E.h, '#c9d5e6', { edge: 'rgba(100,116,139,.3)', top: '#e2e9f3' });
-      // 옆벽 좌우
-      drawBox(g, E.x, E.y, 0.14, E.d, E.h, '#c2cfe2', { edge: 'rgba(100,116,139,.3)', top: '#dde5f0' });
-      drawBox(g, E.x + E.w - 0.14, E.y, 0.14, E.d, E.h, '#b6c4d9', { edge: 'rgba(100,116,139,.3)', top: '#d5dfec' });
-      // 천장
-      drawBox(g, E.x, E.y, E.w, E.d, 0.12, '#cfdaea', { z0: E.h - 0.12, edge: 'rgba(100,116,139,.28)' });
-      // 내부 조명
-      const lp = P(E.x + E.w / 2, E.y + E.d / 2, E.h - 0.16);
-      const gr = g.createRadialGradient(lp.x, lp.y, 2, lp.x, lp.y, 42);
-      gr.addColorStop(0, 'rgba(255,255,255,.85)');
+      fillPoly(g, [P(E.x + 0.14, E.y + 0.14, 0.01), P(E.x + E.w - 0.14, E.y + 0.14, 0.01), P(E.x + E.w - 0.14, E.y + E.d - 0.02, 0.01), P(E.x + 0.14, E.y + E.d - 0.02, 0.01)], '#aebdd0');
+      // 뒷벽 (안쪽 면)
+      const bw1 = P(E.x + 0.14, E.y + 0.16, 0), bw2 = P(E.x + E.w - 0.14, E.y + 0.16, 0);
+      const bw3 = P(E.x + E.w - 0.14, E.y + 0.16, E.h - 0.3), bw4 = P(E.x + 0.14, E.y + 0.16, E.h - 0.3);
+      const backGrad = g.createLinearGradient(bw1.x, bw4.y, bw1.x, bw1.y);
+      backGrad.addColorStop(0, '#7f90a8');
+      backGrad.addColorStop(1, '#9cadc3');
+      fillPoly(g, [bw1, bw2, bw3, bw4], backGrad);
+      // 거울 패널
+      fillPoly(g, [P(E.x + 0.3, E.y + 0.17, 0.55), P(E.x + E.w - 0.3, E.y + 0.17, 0.55), P(E.x + E.w - 0.3, E.y + 0.17, 1.9), P(E.x + 0.3, E.y + 0.17, 1.9)], 'rgba(226,238,250,.55)');
+      // 천장 + 조명
+      drawBox(g, E.x, E.y, E.w, E.d, 0.12, '#b4c2d4', { z0: E.h - 0.12, edge: 'rgba(100,116,139,.35)', top: '#c9d5e4' });
+      const lp = P(E.x + E.w / 2, E.y + E.d / 2, E.h - 0.18);
+      const gr = g.createRadialGradient(lp.x, lp.y, 2, lp.x, lp.y, 46);
+      gr.addColorStop(0, 'rgba(255,255,255,.9)');
+      gr.addColorStop(0.5, 'rgba(255,246,214,.35)');
       gr.addColorStop(1, 'rgba(255,255,255,0)');
       g.fillStyle = gr;
-      g.beginPath(); g.ellipse(lp.x, lp.y + 4, 44, 22, 0, 0, Math.PI * 2); g.fill();
-      // 앞 프레임 기둥
-      drawBox(g, E.x, E.y + E.d - 0.12, 0.12, 0.12, E.h, '#aebdd4', { top: '#cfdaea' });
-      drawBox(g, E.x + E.w - 0.12, E.y + E.d - 0.12, 0.12, 0.12, E.h, '#a7b6cd', { top: '#cfdaea' });
-      drawBox(g, E.x, E.y + E.d - 0.14, E.w, 0.14, 0.4, '#b9c7db', { z0: E.h - 0.4, top: '#d6dfec' });
+      g.beginPath(); g.ellipse(lp.x, lp.y + 6, 48, 24, 0, 0, Math.PI * 2); g.fill();
+      // 옆벽
+      drawBox(g, E.x, E.y, 0.14, E.d, E.h, '#b9c7da', { edge: 'rgba(100,116,139,.35)', top: '#cfdae8', front: '#aebdd0', right: '#c4d0e0' });
+      drawBox(g, E.x + E.w - 0.14, E.y, 0.14, E.d, E.h, '#a9b8cd', { edge: 'rgba(100,116,139,.35)', top: '#c7d3e3', front: '#9fb0c6', right: '#bcc9da' });
+      // 앞 프레임 (기둥 + 헤더)
+      drawBox(g, E.x, E.y + E.d - 0.16, 0.16, 0.16, E.h, '#93a4bb', { top: '#b9c6d8', edge: 'rgba(71,85,105,.35)' });
+      drawBox(g, E.x + E.w - 0.16, E.y + E.d - 0.16, 0.16, 0.16, E.h, '#8a9bb2', { top: '#b0bed1', edge: 'rgba(71,85,105,.35)' });
+      drawBox(g, E.x, E.y + E.d - 0.18, E.w, 0.18, 0.52, '#9dafc5', { z0: E.h - 0.52, top: '#c2cedd', edge: 'rgba(71,85,105,.3)' });
       // 층 표시등
-      const ip = P(E.x + E.w / 2, E.y + E.d - 0.1, E.h - 0.22);
-      g.fillStyle = '#0f172a';
-      g.beginPath(); g.roundRect(ip.x - 13, ip.y - 6, 26, 12, 3); g.fill();
-      g.fillStyle = elev.light > 0.5 ? '#fbbf24' : '#64748b';
-      g.font = '800 7px ui-monospace,monospace';
+      const ip = P(E.x + E.w / 2, E.y + E.d - 0.04, E.h - 0.26);
+      g.fillStyle = '#101a2b';
+      g.beginPath(); g.roundRect(ip.x - 15, ip.y - 7, 30, 14, 4); g.fill();
+      g.fillStyle = elev.light > 0.5 ? '#fbbf24' : '#5b6b80';
+      g.font = '800 7.5px ui-monospace,monospace';
       g.textAlign = 'center'; g.textBaseline = 'middle';
       g.fillText(elev.light > 0.5 ? '▲ 5F' : '5F', ip.x, ip.y);
+      g.textAlign = 'left';
+      // 상단 라벨 플레이트
+      const tlp = P(E.x + E.w / 2, E.y + E.d - 0.04, E.h + 0.16);
+      g.fillStyle = 'rgba(255,255,255,.9)';
+      g.beginPath(); g.roundRect(tlp.x - 26, tlp.y - 8, 52, 16, 5); g.fill();
+      g.fillStyle = '#5a6b82';
+      g.font = '800 8px "Malgun Gothic",sans-serif';
+      g.textAlign = 'center'; g.textBaseline = 'middle';
+      g.fillText('중앙 EV', tlp.x, tlp.y);
       g.textAlign = 'left';
     });
 
     // 문 (열림 애니메이션)
     add(bodyK + 0.45, function (g) {
       const o = elev.open;
-      const halfW = (E.w - 0.3) / 2;
-      const slide = o * (halfW - 0.06);
-      const z0 = 0.02, z1 = E.h - 0.45;
-      // 좌측 패널
-      const lx1 = E.x + 0.15, lx2 = E.x + 0.15 + halfW - slide;
-      if (lx2 - lx1 > 0.02) {
-        planeY(g, lx1, lx2, E.y + E.d - 0.02, z0, z1, '#dfe7f2', 'rgba(120,138,163,.55)');
-        planeY(g, lx1 + 0.04, lx2 - 0.04, E.y + E.d - 0.03, z0 + 0.1, z1 - 0.1, 'rgba(255,255,255,.55)');
-      }
-      // 우측 패널
-      const rx2 = E.x + E.w - 0.15, rx1 = E.x + E.w - 0.15 - halfW + slide;
-      if (rx2 - rx1 > 0.02) {
-        planeY(g, rx1, rx2, E.y + E.d - 0.02, z0, z1, '#d5dfec', 'rgba(120,138,163,.55)');
-        planeY(g, rx1 + 0.04, rx2 - 0.04, E.y + E.d - 0.03, z0 + 0.1, z1 - 0.1, 'rgba(255,255,255,.5)');
+      const halfW = (E.w - 0.36) / 2;
+      const slide = o * (halfW - 0.05);
+      const z0 = 0.03, z1 = E.h - 0.5;
+      const drawPanel = function (x1, x2) {
+        if (x2 - x1 < 0.02) return;
+        const grad = g.createLinearGradient(0, P(x1, E.y + E.d, 0).y, 0, P(x1, E.y + E.d, z1).y);
+        grad.addColorStop(0, '#dfe8f3');
+        grad.addColorStop(0.5, '#f2f6fb');
+        grad.addColorStop(1, '#cfdae7');
+        planeY(g, x1, x2, E.y + E.d - 0.02, z0, z1, grad, 'rgba(120,138,163,.55)');
+        // 문 이음새 / 손잡이 라인
+        planeY(g, x1 + 0.05, x2 - 0.05, E.y + E.d - 0.03, z0 + 0.18, z0 + 0.22, 'rgba(148,163,184,.55)');
+        planeY(g, x1 + 0.05, x2 - 0.05, E.y + E.d - 0.03, z1 - 0.26, z1 - 0.22, 'rgba(148,163,184,.5)');
+      };
+      drawPanel(E.x + 0.18, E.x + 0.18 + halfW - slide);
+      drawPanel(E.x + E.w - 0.18 - halfW + slide, E.x + E.w - 0.18);
+      // 중앙 이음새
+      if (o < 0.04) {
+        planeY(g, E.x + E.w / 2 - 0.012, E.x + E.w / 2 + 0.012, E.y + E.d - 0.025, z0, z1, 'rgba(120,138,163,.5)');
       }
       // 호출 버튼
-      const bp = P(E.x + E.w + 0.02, E.y + E.d - 0.1, 1.15);
+      const bp = P(E.x + E.w + 0.02, E.y + E.d - 0.12, 1.15);
       g.fillStyle = '#e2e8f2';
       g.strokeStyle = 'rgba(100,116,139,.4)';
-      g.beginPath(); g.roundRect(bp.x - 4, bp.y - 7, 8, 14, 3); g.fill(); g.stroke();
+      g.beginPath(); g.roundRect(bp.x - 4, bp.y - 8, 9, 16, 3); g.fill(); g.stroke();
       g.fillStyle = elev.light > 0.5 ? '#f59e0b' : '#94a3b8';
-      g.beginPath(); g.arc(bp.x, bp.y - 2, 2, 0, Math.PI * 2); g.fill();
+      g.beginPath(); g.arc(bp.x + 0.5, bp.y - 3, 2, 0, Math.PI * 2); g.fill();
     });
   }
 
@@ -1349,7 +1372,7 @@ body{
       path: [], speed: 1.75 + Math.random() * 0.25,
       phase: Math.random() * 6.28, visible: true,
       bubble: null, working: false, idleT: 2 + Math.random() * 5,
-      scale: 1, inElevator: false
+      scale: 1.12, inElevator: false
     };
   }
   agents.push(makeAgent('mkt', '전략가', '#f59e0b', '#3b2f2f', HOME.mkt));
@@ -1361,7 +1384,7 @@ body{
   const boss = {
     id: 'ceo', name: '바보온달', color: '#6366f1', hair: '#2b2b38', badge: false,
     x: 10.4, y: 2.3, path: [], speed: 1.5, phase: 0, visible: true, bubble: null,
-    working: false, isBoss: true, scale: 1.05
+    working: false, isBoss: true, scale: 1.2
   };
 
   const deptState = {};
@@ -2174,7 +2197,7 @@ body{
     if (!last) last = ts;
     let dt = (ts - last) / 1000;
     last = ts;
-    dt = Math.min(dt, 0.05);
+    dt = Math.min(dt, 0.15);
     clock += dt;
 
     // 엘리베이터 문 애니메이션
@@ -2214,6 +2237,7 @@ body{
     pushLog('craft', 'Meshy 3D 프린터 예열 완료 · Higgsfield 대기');
     pushLog('sns', '@ondal.ai · 말씀묵상365 피드 보드 활성화');
 
+    window.__ondal = { agents: agents, boss: boss, mission: mission, deptState: deptState, elev: elev, cam: cam };
     requestAnimationFrame(loop);
   }
 
