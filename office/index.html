@@ -942,12 +942,12 @@ function buildDoor() {
 function addDesk(x, y, w, d, color) {
   color = color || '#f0cfa6';
   const legC = '#c9975f';
-  addBox(x + 0.12, y + 0.12, 0.14, 0.14, 0.58, legC);
-  addBox(x + w - 0.26, y + 0.12, 0.14, 0.14, 0.58, legC);
-  addBox(x + 0.12, y + d - 0.26, 0.14, 0.14, 0.58, legC);
-  addBox(x + w - 0.26, y + d - 0.26, 0.14, 0.14, 0.58, legC);
-  addBox(x, y, w, d, 0.14, color, { z0: 0.58, edge: 'rgba(170,126,84,.3)', top: shade(color, 0.26) });
-  addBox(x + w - 0.42, y + d - 0.54, 0.34, 0.38, 0.46, '#fdf4e8', { z0: 0.14, edge: 'rgba(170,126,84,.28)' });
+  addBox(x + 0.12, y + 0.12, 0.16, 0.16, 0.56, legC);
+  addBox(x + w - 0.28, y + 0.12, 0.16, 0.16, 0.56, legC);
+  addBox(x + 0.12, y + d - 0.28, 0.16, 0.16, 0.56, legC);
+  addBox(x + w - 0.28, y + d - 0.28, 0.16, 0.16, 0.56, legC);
+  addBox(x, y, w, d, 0.2, color, { z0: 0.56, edge: 'rgba(160,116,78,.3)', top: shade(color, 0.3), front: shade(color, -0.14) });
+  addBox(x + w - 0.42, y + d - 0.56, 0.36, 0.4, 0.46, '#fdf4e8', { z0: 0.12, edge: 'rgba(170,126,84,.28)' });
   sh(x - 0.05, y - 0.05, w + 0.1, d + 0.1, 0.22);
   return deskK(x, y, w, d) + 0.01;
 }
@@ -1108,19 +1108,32 @@ function addRoundTable(x, y, r, h, wood) {
 
 function addBookshelf(x, y, w, d, h, tone) {
   tone = tone || '#e8cba6';
-  addBox(x, y, w, d, h, tone, { edge: 'rgba(180,140,100,.32)', top: shade(tone, 0.2) });
-  add(x + w * 0.5 + y + d * 0.5 + 0.02, function (g) {
+  addBox(x, y, w, d, h, tone, { edge: 'rgba(170,130,95,.3)', top: shade(tone, 0.22) });
+  const k = x + w * 0.5 + y + d * 0.5 + 0.02;
+  add(k, function (g) {
+    const cols = ['#f2836b', '#5ea9de', '#e8b62e', '#41b98d', '#9b7fe0', '#ef6b8d', '#f7dd94'];
     const shelves = 3;
-    for (let i = 1; i < shelves; i++) {
-      const z = (h / shelves) * i;
-      fillPoly(g, [P(x, y + d, z - 0.02), P(x + w, y + d, z - 0.02), P(x + w, y + d, z + 0.02), P(x, y + d, z + 0.02)], 'rgba(176,140,104,.42)');
+    const shH = (h - 0.12) / shelves;
+    for (let s = 0; s < shelves; s++) {
+      const z0 = 0.08 + s * shH;
+      fillPoly(g, [P(x + 0.02, y + d + 0.006, z0 - 0.035), P(x + w - 0.02, y + d + 0.006, z0 - 0.035),
+        P(x + w - 0.02, y + d + 0.006, z0), P(x + 0.02, y + d + 0.006, z0)], 'rgba(166,126,90,.55)');
+      let bx = x + 0.08, i = 0;
+      while (bx < x + w - 0.12) {
+        const bw = 0.07 + ((i * 7 + s * 3) % 5) * 0.011;
+        const bh = shH * (0.52 + ((i * 11 + s * 5) % 4) * 0.1);
+        fillPoly(g, [P(bx, y + d + 0.008, z0), P(bx + bw, y + d + 0.008, z0),
+          P(bx + bw, y + d + 0.008, z0 + bh), P(bx, y + d + 0.008, z0 + bh)], cols[(i + s) % cols.length]);
+        bx += bw + 0.014; i++;
+      }
     }
-    const cols = ['#f7a58e', '#8fc6ea', '#f6cf7a', '#8fd6ac', '#b9a6ea', '#f7a8c4'];
-    for (let i = 0; i < 9; i++) {
-      const z = 0.05 + Math.floor(i / 3) * (h / shelves);
-      const bx = x + 0.06 + (i % 3) * (w - 0.14) / 3;
-      fillPoly(g, [P(bx, y + d, z), P(bx + 0.08, y + d, z), P(bx + 0.08, y + d, z + 0.26), P(bx, y + d, z + 0.26)], cols[i % cols.length]);
-    }
+    const top = P(x + w - 0.34, y + d * 0.5, h);
+    g.fillStyle = '#f0a48c';
+    g.beginPath(); g.roundRect(top.x - 5, top.y - 7, 10, 8, 3); g.fill();
+    g.fillStyle = '#6fc79a';
+    [[-2, -11], [3, -12], [0, -15]].forEach(function (l) {
+      g.beginPath(); g.ellipse(top.x + l[0], top.y + l[1], 3.4, 4.6, 0, 0, Math.PI * 2); g.fill();
+    });
   });
   sh(x, y, w, d, 0.18);
 }
@@ -1186,17 +1199,29 @@ function addStool(x, y, c) {
   sh(x - 0.3, y - 0.3, 0.6, 0.6, 0.12);
 }
 
-/* 왼쪽 벽 자료 선반 */
+/* 왼쪽 벽 자료 선반 (책등이 보이는 면) */
 function addWallShelf(x, y1, y2, h) {
-  addBox(x, y1, 0.5, y2 - y1, h, '#e8cba6', { edge: 'rgba(180,140,100,.3)' });
-  add(x + 0.25 + y2 - 0.01, function (g) {
-    const cols = ['#f7a58e', '#8fc6ea', '#f6cf7a', '#8fd6ac', '#b9a6ea', '#f7a8c4'];
-    for (let i = 0; i < 7; i++) {
-      const yy = y1 + 0.14 + i * ((y2 - y1) - 0.3) / 7;
-      const z = i % 3 === 2 ? h * 0.62 : 0.06;
-      fillPoly(g, [P(x + 0.5, yy, z), P(x + 0.5, yy + 0.2, z), P(x + 0.5, yy + 0.2, z + 0.3), P(x + 0.5, yy, z + 0.3)], cols[i % cols.length]);
+  const w = 0.54;
+  addBox(x, y1, w, y2 - y1, h, '#e8cba6', { edge: 'rgba(170,130,95,.3)', top: shade('#e8cba6', 0.22) });
+  add(x + w + (y1 + y2) * 0.5 + 0.02, function (g) {
+    const cols = ['#f2836b', '#5ea9de', '#e8b62e', '#41b98d', '#9b7fe0', '#ef6b8d', '#f7dd94'];
+    const shelves = 3;
+    const shH = (h - 0.14) / shelves;
+    for (let s = 0; s < shelves; s++) {
+      const z0 = 0.09 + s * shH;
+      fillPoly(g, [P(x + w + 0.006, y1 + 0.02, z0 - 0.035), P(x + w + 0.006, y2 - 0.02, z0 - 0.035),
+        P(x + w + 0.006, y2 - 0.02, z0), P(x + w + 0.006, y1 + 0.02, z0)], 'rgba(166,126,90,.55)');
+      let by = y1 + 0.06, i = 0;
+      while (by < y2 - 0.1) {
+        const bw = 0.07 + ((i * 5 + s * 3) % 4) * 0.012;
+        const bh = shH * (0.5 + ((i * 9 + s * 7) % 4) * 0.1);
+        fillPoly(g, [P(x + w + 0.008, by, z0), P(x + w + 0.008, by + bw, z0),
+          P(x + w + 0.008, by + bw, z0 + bh), P(x + w + 0.008, by, z0 + bh)], cols[(i + s * 2) % cols.length]);
+        by += bw + 0.014; i++;
+      }
     }
   });
+  sh(x, y1, w, y2 - y1, 0.16);
 }
 
 /* 이젤형 화이트보드 (글자 없이 그래프만) */
@@ -1785,9 +1810,9 @@ function drawClay(g, a) {
 
   // 몸통 (아이클레이 젤리빈)
   const bodyGrad = g.createLinearGradient(cx - r * 0.3, cy - H, cx + r * 0.2, cy + r * 0.1);
-  bodyGrad.addColorStop(0, shade(crew.color, 0.3));
-  bodyGrad.addColorStop(0.52, shade(crew.color, 0.04));
-  bodyGrad.addColorStop(1, shade(crew.color, -0.16));
+  bodyGrad.addColorStop(0, shade(crew.color, 0.26));
+  bodyGrad.addColorStop(0.5, shade(crew.color, 0.03));
+  bodyGrad.addColorStop(1, shade(crew.color, -0.13));
   clayPath(g, cx, cy, r, H);
   g.fillStyle = bodyGrad;
   g.fill();
