@@ -435,12 +435,12 @@ body{
 
   /* 목재 바닥 · 러그 · 그림자 (프리렌더) */
   const RUGS = [
-    [1.45, 2.25, 5.75, 3.55, '#ffc9b0', '#ffe2d4', 0.55],   // mkt
-    [14.95, 2.25, 5.85, 3.55, '#b9dcf6', '#d9edfc', 0.55],  // dev
-    [1.45, 12.25, 5.75, 3.55, '#b2e9d2', '#d8f6e9', 0.55],  // ship
-    [8.85, 12.45, 5.2, 3.4, '#f8dd94', '#fdf0c6', 0.55],    // sns
-    [14.95, 12.25, 5.85, 3.55, '#d2c2f4', '#e9e1fc', 0.55], // craft
-    [8.95, 1.05, 5.0, 3.4, '#ffcbbd', '#ffe6dd', 0.62],     // lounge
+    [1.45, 2.25, 5.75, 3.55, '#ffb79c', '#ffd6c4', 0.55],   // mkt
+    [14.95, 2.25, 5.85, 3.55, '#a5d2f3', '#cde8fb', 0.55],  // dev
+    [1.45, 12.25, 5.75, 3.55, '#98e3c4', '#cdf5e5', 0.55],  // ship
+    [8.85, 12.45, 5.2, 3.4, '#f6d47c', '#fdeab5', 0.55],    // sns
+    [14.95, 12.25, 5.85, 3.55, '#c3aff0', '#e2d8fb', 0.55], // craft
+    [8.95, 1.05, 5.0, 3.4, '#ffbcaa', '#ffdcd0', 0.62],     // lounge
     [12.95, 1.02, 1.28, 0.6, '#e9d5ba', '#dcc4a4', 0.4],    // doormat
     [2.05, 7.75, 3.15, 1.85, '#efe6d8', '#f8f2e8', 0.5],    // corridor lounge
     [18.7, 7.85, 2.2, 1.5, '#f6e0d2', '#fdf0e6', 0.5]       // coffee bar
@@ -758,13 +758,13 @@ body{
     // 나무 바닥 판재
     const rowH = 0.7;
     const rows = Math.ceil(MAP.d / rowH);
-    const tones = ['#f1d2a7', '#ecc999', '#f6dcb6', '#e8c191', '#f3d5ab'];
+    const tones = ['#eac294', '#e3b787', '#efcca2', '#dfb181', '#ecc79b'];
     for (let i = 0; i < rows; i++) {
       const y0 = i * rowH, y1 = Math.min(y0 + rowH, MAP.d);
       const tone = tones[(i * 3 + 1) % tones.length];
       fillPoly(g, [P(0, y0, 0), P(MAP.w, y0, 0), P(MAP.w, y1, 0), P(0, y1, 0)], tone);
       // 판재 사이 이음선
-      g.strokeStyle = 'rgba(178,132,88,.5)';
+      g.strokeStyle = 'rgba(160,112,68,.55)';
       g.lineWidth = 0.9;
       g.beginPath();
       const a = P(0, y1, 0), b = P(MAP.w, y1, 0);
@@ -796,15 +796,6 @@ body{
     fillPoly(g, [P(0.42, 0.42, 0.01), P(1.25, 0.42, 0.01), P(1.25, MAP.d, 0.01), P(0.42, MAP.d, 0.01)], 'rgba(140,104,74,.14)');
     g.restore();
 
-    // 따뜻한 빛 풀
-    (function () {
-      const c = P(10.6, 7.4, 0);
-      const rg = g.createRadialGradient(c.x, c.y, 20, c.x, c.y, 430);
-      rg.addColorStop(0, 'rgba(255,246,226,.2)');
-      rg.addColorStop(1, 'rgba(255,244,222,0)');
-      g.fillStyle = rg;
-      g.fillRect(minX, minY, maxX - minX, maxY - minY);
-    })();
 
     // 부서 러그
     RUGS.forEach(function (r) {
@@ -850,21 +841,21 @@ body{
     add(-900, function (g) {
       // 벽 A (y = 최소) : 화면 오른쪽으로
       drawBox(g, 0.42, 0.42, MAP.w - 0.2, 0.24, WALL_H, '#fff3e6', {
-        front: '#fff0e0', right: '#efd8c0', top: '#fffcf6', edge: 'rgba(206,174,140,.35)'
+        front: '#ffe9d6', right: '#eccfb2', top: '#fff9f1', edge: 'rgba(206,174,140,.35)'
       });
       // 벽 B (x = 최소) : 화면 왼쪽으로
       drawBox(g, 0.42, 0.42, 0.24, MAP.d - 0.2, WALL_H, '#fff3e6', {
-        right: '#fff6ea', front: '#ecd6bf', top: '#fffcf6', edge: 'rgba(206,174,140,.35)'
+        right: '#fff1e2', front: '#e9cbb0', top: '#fff9f1', edge: 'rgba(206,174,140,.35)'
       });
     });
 
     // 걸레받이 + 몰딩
     add(-890, function (g) {
-      planeY(g, 0.42, MAP.w, 0.662, 0, 0.34, '#fad9c6');
-      planeY(g, 0.42, MAP.w, 0.664, 0.34, 0.39, '#f6cbb6');
+      planeY(g, 0.42, MAP.w, 0.662, 0, 0.34, '#f8c9b0');
+      planeY(g, 0.42, MAP.w, 0.664, 0.34, 0.39, '#f4b99c');
       planeY(g, 0.42, MAP.w, 0.664, WALL_H - 0.16, WALL_H - 0.02, '#fffbf4', 'rgba(226,196,166,.55)');
-      planeX(g, 0.662, 0.42, MAP.d, 0, 0.34, '#fbdccb');
-      planeX(g, 0.664, 0.42, MAP.d, 0.34, 0.39, '#f7cfbb');
+      planeX(g, 0.662, 0.42, MAP.d, 0, 0.34, '#f9cdb6');
+      planeX(g, 0.664, 0.42, MAP.d, 0.34, 0.39, '#f5bda1');
       planeX(g, 0.664, 0.42, MAP.d, WALL_H - 0.16, WALL_H - 0.02, '#fffbf4', 'rgba(226,196,166,.55)');
     });
 
