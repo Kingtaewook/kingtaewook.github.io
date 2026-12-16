@@ -193,6 +193,24 @@ select{height:34px;font-size:11.5px;font-weight:700;padding:0 9px;appearance:non
 .md-prev{font-family:var(--mono);font-size:10.5px;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere;background:#f5f8fd;border:1px solid var(--line2);border-radius:9px;padding:11px;max-height:300px;overflow:auto;margin:8px 0 0}
 .foot{margin:18px 0 0;font-size:10px;font-weight:600;color:var(--faint);text-align:center;line-height:1.7}
 
+/* ---------- 영상 보관함 ---------- */
+.v-card{display:flex;flex-direction:column}
+.v-card .prompt{margin:2px 0 4px 2px}
+.v-chs{display:flex;gap:12px;flex-wrap:wrap;margin-top:8px}
+.v-ch{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:700;color:var(--ink2);cursor:pointer}
+.v-ch input{width:14px;height:14px;accent-color:#2f6fed;margin:0}
+input.v-memo{margin-top:6px;height:30px;font-size:11px;font-weight:600;padding:4px 9px}
+.v-tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:10px 0 0}
+.v-tools input[type=text]{flex:1 1 220px;height:36px;font-size:12px}
+.v-add{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.v-add input[type=text]{height:38px;font-size:12.5px}
+.v-add textarea{min-height:70px;grid-column:1/-1}
+.v-add .btn{grid-column:1/-1;justify-self:start}
+@media (max-width:600px){
+  .v-add{grid-template-columns:1fr}
+  .v-chs{gap:9px}
+}
+
 /* 토스트 */
 #toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,14px);z-index:90;background:rgba(28,38,52,.94);color:#fff;font-size:11.5px;font-weight:800;padding:9px 15px;border-radius:999px;box-shadow:0 18px 34px -18px rgba(0,0,0,.7);opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;max-width:90vw;text-align:center}
 #toast.on{opacity:1;transform:translate(-50%,0)}
@@ -304,6 +322,7 @@ select{height:34px;font-size:11.5px;font-weight:700;padding:0 9px;appearance:non
       <button class="tab" role="tab" id="tab-benefit" data-tab="benefit" aria-selected="false" aria-controls="p-benefit">🎁 체험단·지원금 <span class="n" id="nBenefit"></span></button>
       <button class="tab" role="tab" id="tab-market" data-tab="market" aria-selected="false" aria-controls="p-market">📈 시황·공모주</button>
       <button class="tab" role="tab" id="tab-trend" data-tab="trend" aria-selected="false" aria-controls="p-trend">💡 앱·트렌드 <span class="n" id="nTrend"></span></button>
+      <button class="tab" role="tab" id="tab-videos" data-tab="videos" aria-selected="false" aria-controls="p-videos">🎬 영상 보관함 <span class="n" id="nVideos"></span></button>
       <button class="tab" role="tab" id="tab-board" data-tab="board" aria-selected="false" aria-controls="p-board">🤝 3자 합동 기획</button>
     </div>
   </nav>
@@ -364,6 +383,35 @@ select{height:34px;font-size:11.5px;font-weight:700;padding:0 9px;appearance:non
         <div class="chips" id="trendChips"></div>
         <div class="sep"></div>
         <div id="trendBody"><div class="empty">불러오는 중…</div></div>
+      </div>
+    </section>
+
+    <!-- 영상 보관함 -->
+    <section id="p-videos" role="tabpanel" aria-labelledby="tab-videos" hidden>
+      <div class="card">
+        <div class="card-h">
+          <div><h2>🎬 영상 보관함</h2><p>제작 완료 쇼츠의 OneDrive 링크·대본·채널 업로드 진행을 한 곳에서.</p></div>
+          <div class="card-tools">
+            <span class="tag n" id="videoStamp">—</span>
+            <a class="mini" href="https://onedrive.live.com?cid=0EF534B63787D2C4&amp;id=EF534B63787D2C4!sd0caca5a69604866af0a8d5a58bac542" target="_blank" rel="noopener">📁 OneDrive 쇼츠_완성본 전체 ↗</a>
+          </div>
+        </div>
+        <div class="v-tools">
+          <div class="chips" id="videoChips" style="margin:0"></div>
+          <input id="videoSearch" type="text" placeholder="🔎 제목·시리즈·대본 검색" aria-label="영상 검색" />
+        </div>
+        <div class="sep"></div>
+        <div id="videosBody"><div class="empty">불러오는 중…</div></div>
+
+        <div class="sec-t">➕ 새 영상 직접 추가</div>
+        <div class="v-add">
+          <input id="nvTitle" type="text" placeholder="제목 (예: 5편 — 로마 수도교가 무너지지 않은 이유)" />
+          <input id="nvSeries" type="text" placeholder="시리즈 (예: 과학·기술 시리즈)" />
+          <input id="nvLink" type="text" placeholder="OneDrive 링크 (https://onedrive.live.com?…) — 없으면 업로드 대기로 표시" />
+          <textarea id="nvScript" placeholder="대본 원문 (선택 — 나중에 대본 보기·복사로 그대로 씁니다)"></textarea>
+          <button class="btn acc" id="nvAdd">보관함에 추가</button>
+        </div>
+        <p class="out" id="nvOut">추가한 영상은 이 브라우저에 저장됩니다(localStorage). OneDrive 업로드까지 끝난 영상은 <code style="font-size:10px">hub/data/videos.json</code>에도 항목을 남기면 모든 기기에서 보입니다.</p>
       </div>
     </section>
 
@@ -508,7 +556,8 @@ select{height:34px;font-size:11.5px;font-weight:700;padding:0 9px;appearance:non
   var FEEDS = {
     radar: { url: '../benefit-radar/data/radar.json', data: null, err: null },
     market: { url: '../morning-radar/data/market.json', data: null, err: null },
-    trends: { url: '../morning-radar/data/trends.json', data: null, err: null }
+    trends: { url: '../morning-radar/data/trends.json', data: null, err: null },
+    videos: { url: 'data/videos.json', data: null, err: null }
   };
 
   /* ---------------- 유틸 ---------------- */
@@ -544,7 +593,7 @@ select{height:34px;font-size:11.5px;font-weight:700;padding:0 9px;appearance:non
   function arrow(v) { return v > 0 ? '▲' : (v < 0 ? '▼' : '·'); }
 
   /* ---------------- 탭 ---------------- */
-  var TAB_IDS = ['home', 'benefit', 'market', 'trend', 'board'];
+  var TAB_IDS = ['home', 'benefit', 'market', 'trend', 'videos', 'board'];
   function setTab(name, opts) {
     if (TAB_IDS.indexOf(name) < 0) name = 'home';
     HUB.tab = name;
@@ -588,16 +637,18 @@ select{height:34px;font-size:11.5px;font-weight:700;padding:0 9px;appearance:non
   }
   function loadAll() {
     setLive('wait', '데이터 불러오는 중');
-    return Promise.all([loadFeed('radar'), loadFeed('market'), loadFeed('trends')]).then(function () {
+    return Promise.all([loadFeed('radar'), loadFeed('market'), loadFeed('trends'), loadFeed('videos')]).then(function () {
       renderKpis();
       renderHome();
       renderBenefit();
       renderMarket();
       renderTrend();
-      var okCount = ['radar', 'market', 'trends'].filter(function (k) { return FEEDS[k].data; }).length;
-      if (okCount === 3) setLive('ok', '데이터 3종 연결됨');
+      renderVideos();
+      var keys = ['radar', 'market', 'trends', 'videos'];
+      var okCount = keys.filter(function (k) { return FEEDS[k].data; }).length;
+      if (okCount === 4) setLive('ok', '데이터 4종 연결됨');
       else if (okCount === 0) setLive('bad', '데이터 연결 실패');
-      else setLive('warn', '데이터 ' + okCount + '/3 연결(' + ['radar', 'market', 'trends'].filter(function (k) { return !FEEDS[k].data; }).join(', ') + ' 실패)');
+      else setLive('warn', '데이터 ' + okCount + '/4 연결(' + keys.filter(function (k) { return !FEEDS[k].data; }).join(', ') + ' 실패)');
     });
   }
   function failBox(what, url, err) {
@@ -928,6 +979,150 @@ select{height:34px;font-size:11.5px;font-weight:700;padding:0 9px;appearance:non
       });
     });
   }
+
+  /* ---------------- 영상 보관함 ---------------- */
+  var VLS = 'ondalHub.videos.v1';
+  var V = { filter: '전체', q: '', added: [], checks: {}, memos: {} };
+  try {
+    var vraw = localStorage.getItem(VLS);
+    if (vraw) {
+      var vp = JSON.parse(vraw);
+      if (vp && typeof vp === 'object') {
+        V.added = Array.isArray(vp.added) ? vp.added : [];
+        V.checks = vp.checks || {};
+        V.memos = vp.memos || {};
+      }
+    }
+  } catch (e) { HUB.errs.push('videos restore: ' + e.message); }
+  function saveVideos(silent) {
+    try { localStorage.setItem(VLS, JSON.stringify({ added: V.added, checks: V.checks, memos: V.memos })); }
+    catch (e) { if (!silent) toast('저장 공간을 쓸 수 없습니다'); }
+  }
+  var VIDEO_CHIPS = ['전체', '업로드 대기', '업로드 완료'];
+  var VIDEO_CHANNELS = ['YouTube', 'Instagram', 'Threads'];
+  function allVideos() {
+    var d = FEEDS.videos.data;
+    return (d && Array.isArray(d.items) ? d.items : []).concat(V.added);
+  }
+  function renderVideos() {
+    var d = FEEDS.videos.data, body = $('#videosBody');
+    if (!body) return;
+    var n = allVideos().length;
+    $('#nVideos').textContent = n ? '·' + n : '';
+    if (d && d.updated_at_kr) $('#videoStamp').textContent = d.updated_at_kr + ' 기준';
+    if (!d && !V.added.length) {
+      body.innerHTML = FEEDS.videos.err ? failBox('영상 보관함', 'https://onedrive.live.com?cid=0EF534B63787D2C4&id=EF534B63787D2C4!sd0caca5a69604866af0a8d5a58bac542', FEEDS.videos.err)
+        : '<div class="empty">불러오는 중…</div>';
+      return;
+    }
+    paintVideos();
+  }
+  function paintVideos() {
+    var body = $('#videosBody'); if (!body) return;
+    var all = allVideos();
+    var list = all;
+    if (V.filter !== '전체') list = list.filter(function (v) { return (v.status || '업로드 대기') === V.filter; });
+    var q = V.q.trim().toLowerCase();
+    if (q) list = list.filter(function (v) {
+      return ((v.title || '') + ' ' + (v.series || '') + ' ' + (v.file || '') + ' ' + (v.script || '')).toLowerCase().indexOf(q) >= 0;
+    });
+    $('#videoChips').innerHTML = VIDEO_CHIPS.map(function (c) {
+      var n = c === '전체' ? all.length : all.filter(function (v) { return (v.status || '업로드 대기') === c; }).length;
+      return '<button class="chip" data-vcat="' + esc(c) + '" aria-pressed="' + (V.filter === c) + '">' + esc(c) + (n ? ' ' + n : '') + '</button>';
+    }).join('');
+    body.innerHTML = list.length ? '<div class="rows">' + list.map(videoCard).join('') + '</div>'
+      : '<div class="empty">해당 조건의 영상이 없습니다.</div>';
+    $$('#videoChips .chip').forEach(function (b) {
+      b.addEventListener('click', function () {
+        V.filter = b.getAttribute('data-vcat');
+        paintVideos();
+      });
+    });
+    $$('#videosBody [data-vch]').forEach(function (el) {
+      el.addEventListener('change', function () {
+        var id = el.getAttribute('data-vch'), ch = el.getAttribute('data-ch');
+        V.checks[id] = V.checks[id] || {};
+        V.checks[id][ch] = el.checked;
+        saveVideos(true);
+      });
+    });
+    $$('#videosBody [data-vmemo]').forEach(function (el) {
+      el.addEventListener('input', function () {
+        V.memos[el.getAttribute('data-vmemo')] = el.value;
+        saveVideos(true);
+      });
+    });
+  }
+  function videoCard(v) {
+    var id = v.id, ck = V.checks[id] || {};
+    var chs = VIDEO_CHANNELS.map(function (ch) {
+      return '<label class="v-ch"><input type="checkbox" data-vch="' + esc(id) + '" data-ch="' + esc(ch) + '"' + (ck[ch] ? ' checked' : '') + ' />' + esc(ch) + '</label>';
+    }).join('');
+    return '<div class="v-card"><div class="row"><div>' +
+      '<div class="row-t">' + esc(v.title || '(제목 없음)') + '</div>' +
+      '<div class="row-s">' +
+      '<span class="tag n">' + esc(v.series || '—') + '</span>' +
+      '<span class="tag o">' + esc(v.version || '—') + '</span>' +
+      '<span>' + esc(v.duration_text || '—') + '</span>' +
+      '<span>' + esc(v.date || '—') + '</span>' +
+      '<span class="tag ' + ((v.status || '업로드 대기') === '업로드 완료' ? 'g' : 'r') + '">' + esc(v.status || '업로드 대기') + '</span>' +
+      '</div>' +
+      '<div class="v-chs">' + chs + '</div>' +
+      '<input class="v-memo" type="text" data-vmemo="' + esc(id) + '" placeholder="메모 (이 브라우저에 자동 저장)" value="' + esc(V.memos[id] || '') + '" />' +
+      '</div><div class="row-r">' +
+      (v.onedrive ? '<a class="row-go" href="' + esc(v.onedrive) + '" target="_blank" rel="noopener">OneDrive 열기 ↗</a>' : '<span class="tag r">링크 없음</span>') +
+      '<button class="row-go" data-vview="' + esc(id) + '">대본 보기</button>' +
+      '<button class="row-go" data-vcopy="' + esc(id) + '">대본 복사</button>' +
+      '</div></div>' +
+      '<pre class="prompt" id="vscript-' + esc(id) + '" hidden>' + esc(v.script || '(대본 없음)') + '</pre>' +
+      '</div>';
+  }
+
+  document.addEventListener('click', function (e) {
+    var el = e.target.closest ? e.target.closest('[data-vview],[data-vcopy]') : null;
+    if (!el) return;
+    var id = el.getAttribute('data-vview') || el.getAttribute('data-vcopy');
+    var v = allVideos().filter(function (x) { return x.id === id; })[0];
+    if (!v) return;
+    if (el.hasAttribute('data-vview')) {
+      var pre = $('#vscript-' + id);
+      if (pre) {
+        pre.hidden = !pre.hidden;
+        el.textContent = pre.hidden ? '대본 보기' : '대본 접기';
+      }
+    } else {
+      copyText(v.script || '(대본 없음)', el);
+    }
+  });
+
+  $('#videoSearch').addEventListener('input', function () {
+    V.q = this.value;
+    paintVideos();
+  });
+
+  $('#nvAdd').addEventListener('click', function () {
+    var title = $('#nvTitle').value.trim();
+    var link = $('#nvLink').value.trim();
+    if (!title) { toast('제목을 먼저 입력하세요'); $('#nvTitle').focus(); return; }
+    if (link && !/^https?:\/\//i.test(link)) { toast('링크는 http:// 또는 https:// 로 시작해야 합니다'); return; }
+    V.added.unshift({
+      id: 'user-' + Date.now(),
+      file: '',
+      title: title,
+      series: $('#nvSeries').value.trim() || '직접 추가',
+      version: '—',
+      duration_text: '—',
+      date: new Date().toISOString().slice(0, 10),
+      status: link ? '업로드 완료' : '업로드 대기',
+      onedrive: link,
+      script: $('#nvScript').value.trim()
+    });
+    $('#nvTitle').value = ''; $('#nvSeries').value = ''; $('#nvLink').value = ''; $('#nvScript').value = '';
+    saveVideos(true);
+    V.filter = '전체';
+    paintVideos();
+    toast('영상을 보관함에 추가했습니다');
+  });
 
   /* ---------------- 보드 상태 ---------------- */
   function blank() {
