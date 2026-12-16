@@ -286,7 +286,7 @@ select{height:34px;font-size:11.5px;font-weight:700;padding:0 9px;appearance:non
       <div class="kpi-sub">시황 요약</div>
     </div>
     <div class="kpi loading" id="kpiUs">
-      <div class="kpi-label">🇺🇸 미국 3대 지수</div>
+      <div class="kpi-label">📊 미국 3대 지수</div>
       <div class="kpi-main">불러오는 중…</div>
       <div class="kpi-sub">전일 종가</div>
     </div>
@@ -636,7 +636,7 @@ select{height:34px;font-size:11.5px;font-weight:700;padding:0 9px;appearance:non
       var us = m.indices_us || [];
       var ups = us.filter(function (i) { return (i.change_pct || 0) > 0; }).length;
       usEl.classList.remove('loading', 'err');
-      usEl.innerHTML = '<div class="kpi-label">🇺🇸 미국 3대 지수</div>' +
+      usEl.innerHTML = '<div class="kpi-label">📊 미국 3대 지수</div>' +
         '<div class="kpi-main">' + ups + '/' + us.length + ' 상승</div>' +
         '<div class="kpi-sub">' + us.map(function (i) { return esc(i.short) + ' ' + fx(i.change_pct) + '%'; }).join(' · ') + '</div>';
       HUB.render.market = us.length;
