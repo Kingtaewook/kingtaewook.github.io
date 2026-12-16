@@ -300,6 +300,114 @@ body{
   .fchip{font-size:9.5px;padding:4px 8px}
 }
 
+/* ---------- 클로드 결과 intake (붙여넣기 통로) ---------- */
+.intake-btn{
+  display:flex;align-items:center;gap:6px;cursor:pointer;font-family:inherit;
+  padding:7px 12px 7px 8px;border-radius:10px;font-size:10.5px;font-weight:800;letter-spacing:-.3px;
+  color:#1f2f47;background:rgba(255,255,255,.95);border:1px solid rgba(47,111,237,.34);
+  box-shadow:var(--shadow-sm);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  transition:transform .14s,border-color .2s,background .2s,color .2s;white-space:nowrap;
+}
+.intake-btn:hover{transform:translateY(-1px);border-color:rgba(47,111,237,.6);color:#1b4fc0;background:#fff}
+.intake-btn:active{transform:scale(.98)}
+.intake-btn-mark{
+  width:20px;height:20px;border-radius:6px;display:grid;place-items:center;
+  font-size:12px;font-weight:800;color:#fff;background:linear-gradient(155deg,#3f7bf0,#2f5fd0);
+  box-shadow:0 6px 12px -8px rgba(47,111,237,.9);
+}
+.intake-panel-btn{
+  flex:0 0 auto;margin:0 11px 8px;padding:8px 10px;border-radius:9px;cursor:pointer;
+  font-family:inherit;font-size:10.5px;font-weight:800;color:#1b4fc0;
+  background:#f4f8ff;border:1px dashed rgba(47,111,237,.42);
+  transition:background .18s,border-color .18s,color .18s;
+}
+.intake-panel-btn:hover{background:#ecf3ff;border-color:rgba(47,111,237,.7)}
+
+.intake-wrap{
+  position:fixed;inset:0;z-index:60;display:none;
+  align-items:center;justify-content:center;gap:0;
+  padding:18px;padding-bottom:calc(18px + var(--kb,0px));
+  background:rgba(16,26,40,.42);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);
+}
+.intake-wrap.open{display:flex}
+.intake-card{
+  width:min(720px,100%);max-height:calc(100vh - var(--kb,0px) - 36px);
+  display:flex;flex-direction:column;gap:8px;
+  padding:16px 16px 14px;border-radius:16px;background:#fff;
+  border:1px solid rgba(255,255,255,.9);
+  box-shadow:0 40px 80px -44px rgba(16,26,40,.7),0 2px 12px rgba(16,26,40,.06);
+  animation:intakeIn .26s cubic-bezier(.22,1,.36,1);
+}
+@keyframes intakeIn{from{opacity:0;transform:translateY(10px) scale(.99)}to{opacity:1;transform:none}}
+.intake-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.intake-head h2{margin:0;font-size:14px;font-weight:800;letter-spacing:-.5px;color:#17202d}
+.intake-head p{margin:3px 0 0;font-size:10.5px;font-weight:600;color:#7d8b9e;line-height:1.45}
+.intake-x{
+  flex:0 0 auto;width:28px;height:28px;border-radius:50%;cursor:pointer;
+  border:1px solid rgba(150,164,184,.4);background:#fff;color:#4b5b70;
+  font-size:12px;font-weight:800;line-height:1;
+}
+.intake-label{font-size:10px;font-weight:800;color:#7d8b9e;letter-spacing:.1px}
+#intakeText{
+  flex:1 1 auto;min-height:150px;max-height:46vh;resize:vertical;
+  padding:11px 12px;border-radius:11px;font-family:var(--mono);font-size:11.5px;line-height:1.65;
+  color:#22303f;background:#f8fbff;border:1px solid rgba(150,164,184,.36);outline:none;
+  transition:border-color .2s,box-shadow .2s,background .2s;
+}
+#intakeText::placeholder{color:#a9b5c4;font-size:11px}
+#intakeText:focus{background:#fff;border-color:rgba(47,111,237,.55);box-shadow:0 0 0 3px rgba(47,111,237,.12)}
+.intake-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.intake-row select{
+  flex:1 1 200px;min-width:0;height:34px;padding:0 10px;border-radius:9px;font-family:inherit;
+  font-size:11px;font-weight:700;color:#28364a;background:#f7fafd;
+  border:1px solid rgba(150,164,184,.36);outline:none;
+}
+.intake-row select:focus{border-color:rgba(47,111,237,.55);background:#fff}
+.intake-ghost{
+  cursor:pointer;font-family:inherit;font-size:10.5px;font-weight:800;color:#4b5b70;
+  padding:8px 12px;border-radius:9px;background:#f7fafd;
+  border:1px solid rgba(150,164,184,.36);transition:background .18s,color .18s,border-color .18s;
+}
+.intake-ghost:hover{background:#fff;color:#1f2f47;border-color:rgba(47,111,237,.45)}
+.intake-out{
+  margin:0;font-size:10.5px;font-weight:700;color:#7d8b9e;line-height:1.5;
+  padding:7px 10px;border-radius:9px;background:#f6f9fd;border:1px solid rgba(150,164,184,.22);
+}
+.intake-out.ok{color:#1f7a5c;background:rgba(243,252,248,.95);border-color:rgba(47,138,107,.3)}
+.intake-out.warn{color:#8a6a1e;background:rgba(255,251,242,.95);border-color:rgba(184,134,47,.32)}
+.intake-actions{display:flex;align-items:center;justify-content:flex-end;gap:8px;margin-top:2px}
+.intake-go{
+  cursor:pointer;font-family:inherit;font-size:11.5px;font-weight:800;color:#fff;letter-spacing:-.2px;
+  padding:10px 18px;border:0;border-radius:10px;
+  background:linear-gradient(160deg,#3a527a,#1f2f47);
+  box-shadow:0 14px 24px -16px rgba(31,47,71,.95);
+  transition:transform .14s,filter .2s;
+}
+.intake-go:hover{transform:translateY(-1px);filter:brightness(1.08)}
+.intake-go:active{transform:scale(.98)}
+
+@media (max-width:1080px){
+  .intake-btn{padding:6px 10px 6px 7px;font-size:9.5px;border-radius:8px}
+  .intake-btn-mark{width:17px;height:17px;border-radius:5px;font-size:11px}
+}
+@media (max-width:760px){
+  .intake-wrap{align-items:flex-end;padding:0;padding-bottom:var(--kb,0px)}
+  .intake-card{
+    width:100%;border-radius:16px 16px 0 0;
+    max-height:calc(100vh - var(--kb,0px) - 26px);
+    padding:14px 13px calc(12px + env(safe-area-inset-bottom));
+  }
+  .intake-head h2{font-size:13px}
+  #intakeText{min-height:120px;max-height:38vh;font-size:12px}
+  .intake-go{flex:1 1 auto;padding:11px 14px}
+}
+@media (max-width:520px){
+  .intake-btn-text{display:none}
+  .intake-btn{padding:0;width:30px;height:30px;justify-content:center;border-radius:8px;background:linear-gradient(155deg,#3f7bf0,#2f5fd0);border-color:rgba(47,111,237,.5)}
+  .intake-btn-mark{width:20px;height:20px;font-size:13px;background:none;box-shadow:none;color:#fff}
+  .intake-btn:hover{filter:brightness(1.06)}
+}
+
 </style>
 </head>
 <body>
@@ -315,6 +423,9 @@ body{
     </div>
   </div>
   <div class="topbar-right">
+    <button type="button" class="intake-btn" id="intakeOpen" title="클로드 응답을 붙여넣어 부서 업무로 넣습니다">
+      <span class="intake-btn-mark">＋</span><span class="intake-btn-text">클로드 결과</span>
+    </button>
     <div class="db-badge wait" id="dbBadge" title="Supabase 실시간 DB"><span class="db-dot"></span><span id="dbBadgeText">DB 연결 중…</span></div>
     <div class="live-badge"><span class="live-dot"></span>LIVE</div>
     <div class="clock" id="clock">00:00:00</div>
@@ -342,6 +453,7 @@ body{
   <div class="chat-filter" id="chatFilter"></div>
   <ul class="chat-list" id="chatList"></ul>
   <div class="chat-presets" id="presets"></div>
+  <button type="button" class="intake-panel-btn" id="intakeOpenPanel">＋ 클로드 결과 붙여넣기</button>
   <form class="chat-form" id="missionForm" autocomplete="off">
     <input id="missionInput" type="text" maxlength="90" placeholder="업무를 지시하세요 (예: 이번 주 콘텐츠 캘린더 짜줘)" />
     <button type="submit" id="sendBtn" aria-label="지시 보내기">지시</button>
@@ -349,6 +461,32 @@ body{
 </aside>
 
 <button type="button" class="chat-toggle" id="tabChat"><i></i>업무 보고</button>
+
+<div class="intake-wrap" id="intakeWrap" aria-hidden="true">
+  <div class="intake-card" role="dialog" aria-modal="true" aria-labelledby="intakeTitle">
+    <div class="intake-head">
+      <div>
+        <h2 id="intakeTitle">클로드 결과 넣기</h2>
+        <p>클로드 응답을 그대로 붙여넣으면 부서별 업무로 나눠 접수합니다.</p>
+      </div>
+      <button type="button" class="intake-x" id="intakeClose" aria-label="닫기">✕</button>
+    </div>
+    <label class="intake-label" for="intakeText">클로드 결과 원문</label>
+    <textarea id="intakeText" spellcheck="false" placeholder="예)&#10;## 1. 시장조사&#10;- 이번 주 키워드 …&#10;## 2. 콘텐츠 제작&#10;- 릴스 대본 30초 …"></textarea>
+    <div class="intake-row">
+      <label class="intake-label" for="intakeDept">부서</label>
+      <select id="intakeDept">
+        <option value="auto">자동 인식 (머리말로 나누기)</option>
+      </select>
+      <button type="button" class="intake-ghost" id="intakeSample">예시 채우기</button>
+    </div>
+    <p class="intake-out" id="intakeResult">클로드 응답을 그대로 붙여넣으세요.</p>
+    <div class="intake-actions">
+      <button type="button" class="intake-ghost" id="intakeCancel">닫기</button>
+      <button type="button" class="intake-go" id="intakeSubmit">오피스에 등록</button>
+    </div>
+  </div>
+</div>
 
 <script>window.__ondalErr='';window.addEventListener('error',function(e){window.__ondalErr=(e.message||'')+' @'+(e.lineno||'')});</script>
 <script>
@@ -2036,6 +2174,7 @@ function startMission(text) {
   if (!raw) return;
   const title = shortTitle(raw);
 
+  if (typeof intakeCancel === 'function') intakeCancel();
   if (mission.active) { mission.active = null; mission.queue = []; }
 
   mission.active = { text: raw, title: title, startedAt: clock };
@@ -2127,6 +2266,561 @@ function endMission() {
   setTimeout(function () {
     if (!mission.active) pushSys('보고 종료 · 다음 업무를 기다립니다');
   }, 1400);
+}
+
+/* ---- 45-intake.js ---- */
+/* =====================================================================
+   온달ai앱공 오피스 · 45 클로드 결과 intake
+   - 붙여넣기 통로: 클로드 응답 → 부서별 미션 → 부서 보고(로그·캐릭터)
+   - webhook 통로: 외부에서 ondal_missions 에 들어온 행도 같은 방식으로 부서가 처리
+   ===================================================================== */
+
+/* ---------------- 부서 별칭 (머리말 → 부서 코드) ---------------- */
+const INTAKE_ALIAS = [
+  { id: 'research',  words: ['시장조사', '시장 조사', '리서치', '트렌드', '조사팀', '시장리서치', 'keyword research'] },
+  { id: 'content',   words: ['콘텐츠', '원고', '대본', '영상', '이미지', '카드뉴스', '나레이션', '제작팀', '썸네일'] },
+  { id: 'publish',   words: ['발행', '업로드', '올리기', '게시', '검수', '발행팀'] },
+  { id: 'email',     words: ['이메일', '뉴스레터', '메일', '구독자', '팔로업'] },
+  { id: 'analytics', words: ['성과', '분석', '지표', '매출', '데이터'] },
+  { id: 'reply',     words: ['댓글', '답변', '문의', 'dm', '리플'] },
+  { id: 'ops',       words: ['클로드코드', '클로드 코드', '오피스', '운영', '일정', '캘린더', '브리핑', '총괄'] }
+];
+
+const INTAKE_SAMPLE = [
+  '## 1. 시장조사',
+  '- 이번 주 키워드: 겨울 실내 러닝, 12월 기록',
+  '- 경쟁 계정 3곳 중 2곳이 챌린지 형식 사용',
+  '- 시청자 언어: "3주는 해봐야 안다"',
+  '',
+  '## 2. 콘텐츠 제작',
+  '- 릴스 대본 30초: 훅 "12월엔 러닝화 말고 기록을 바꿉니다"',
+  '- 카드뉴스 4장: 목표 → 방법 → 인증 → 초대',
+  '- 썸네일 문구 2안',
+  '',
+  '## 3. 발행',
+  '- 올리기 카드: 인스타 릴스 / 스레드 / 블로그',
+  '- 발행 시각: 화·목 저녁 7시 30분',
+  '- 검수: 자막 3곳, 해시태그 5개',
+  '',
+  '## 4. 이메일',
+  '- 뉴스레터 제목 3안 작성',
+  '- 구독자 분류: 3주 참여 / 신규 / 휴면',
+  '- 3일 뒤 팔로업 문구 준비',
+  '',
+  '## 5. 성과 분석',
+  '- 지난주 저장률 4.2% (전주 3.1%)',
+  '- 댓글 문의 6건 → 상담 2건',
+  '- 다음 주 반영: 챌린지 형식 1회 더',
+  '',
+  '## 6. 댓글 답변',
+  '- 칭찬 7건 / 문의 4건 / 스팸 1건',
+  '- 답변 초안 11건 작성',
+  '- 외주 문의 1건은 상담 연결',
+  '',
+  '## 7. 클로드코드',
+  '- 오피스 캘린더에 3건 등록',
+  '- 아침 브리핑 초안 저장',
+  '- 다음 주 첫 명령: "이번 주 온달ai앱공 돌려줘"'
+].join('\n');
+
+/* ---------------- 파싱 ---------------- */
+function intakeGuessDept(text) {
+  const t = String(text || '').toLowerCase().replace(/\s+/g, ' ');
+  if (!t) return null;
+  for (let i = 0; i < INTAKE_ALIAS.length; i++) {
+    const a = INTAKE_ALIAS[i];
+    for (let j = 0; j < a.words.length; j++) {
+      if (t.indexOf(a.words[j]) !== -1) return a.id;
+    }
+  }
+  return null;
+}
+
+/* 머리말 한 줄이면 { dept, label } 을 돌려준다. 부서를 못 알아보면 null */
+function intakeHeading(line) {
+  const t = String(line || '').trim();
+  if (!t || t.length > 90) return null;
+  let core = null;
+  let m;
+  if ((m = t.match(/^#{1,6}\s*(.+)$/))) core = m[1];
+  else if ((m = t.match(/^\*{1,2}\s*([^*]{2,44})\s*\*{1,2}\s*[:：]?$/))) core = m[1];
+  else if ((m = t.match(/^\[([^\]]{1,34})\]/))) core = m[1];
+  else if ((m = t.match(/^[■▶●◆▷►◼◾•·]\s*(.+)$/))) core = m[1];
+  else if ((m = t.match(/^\d{1,2}\s*[.)]\s*(.{1,44})$/))) core = m[1];
+  else if ((m = t.match(/^([^\s:：]{2,12})\s*[:：]\s*(.{0,44})$/))) core = m[1] + ' ' + m[2];
+  else if ((m = t.match(/^([가-힣A-Za-z ]{2,14})\s*(팀|부서)$/))) core = m[0];
+  if (!core) return null;
+  const dept = intakeGuessDept(core);
+  if (!dept) return null;
+  return { dept: dept, label: core.replace(/[#*\[\]]/g, '').trim().slice(0, 40) };
+}
+
+/* 결과 텍스트 → [{ dept, label, body }] (최소 1건 보장) */
+function parseIntake(raw, forcedDept) {
+  const text = String(raw || '').replace(/\r\n?/g, '\n').trim();
+  if (!text) return [];
+
+  if (forcedDept && forcedDept !== 'auto' && DEPT_BY_ID[forcedDept]) {
+    return [{ dept: forcedDept, label: DEPT_BY_ID[forcedDept].name, body: text }];
+  }
+
+  const lines = text.split('\n');
+  const sections = [];
+  const preamble = [];
+  let cur = null;
+
+  lines.forEach(function (line) {
+    const h = intakeHeading(line);
+    if (h) {
+      cur = { dept: h.dept, label: h.label, lines: [] };
+      sections.push(cur);
+      return;
+    }
+    if (cur) cur.lines.push(line);
+    else preamble.push(line);
+  });
+
+  const head = preamble.join('\n').trim();
+  if (head) {
+    if (sections.length) sections[0].lines = preamble.concat(sections[0].lines);
+    else sections.push({ dept: null, label: '전체 공유', lines: preamble });
+  }
+
+  const merged = {};
+  const order = [];
+  sections.forEach(function (s) {
+    const body = s.lines.join('\n').replace(/\n{3,}/g, '\n\n').trim();
+    if (!body) return;
+    const key = s.dept || 'shared';
+    if (!merged[key]) {
+      merged[key] = { dept: s.dept || 'ops', label: s.label || '전체 공유', body: body, shared: !s.dept };
+      order.push(key);
+    } else {
+      merged[key].body += '\n\n' + body;
+    }
+  });
+
+  const out = order.map(function (k) { return merged[k]; });
+  if (!out.length) {
+    return [{ dept: 'ops', label: '전체 공유', body: text, shared: true }];
+  }
+  return out;
+}
+
+/* ---------------- 제목 · 보고 줄 ---------------- */
+function intakeTitleBase(raw) {
+  const lines = String(raw || '').split('\n');
+  for (let i = 0; i < lines.length; i++) {
+    const t = lines[i]
+      .replace(/^#{1,6}\s*/, '')
+      .replace(/^\s*[-*•·]\s*/, '')
+      .replace(/\*\*/g, '')
+      .trim();
+    if (t.length < 2) continue;
+    if (intakeHeading(lines[i]) && t.length < 24) continue;
+    return t.length > 26 ? t.slice(0, 26) + '…' : t;
+  }
+  return '클로드 결과';
+}
+
+function intakeMissionTitle(base, dept, idx, total) {
+  const short = DEPT_BY_ID[dept] ? DEPT_BY_ID[dept].short : '공유';
+  const t = '[' + short + '] ' + base;
+  return t.length > 70 ? t.slice(0, 70) + '…' : t;
+}
+
+function intakeBullets(body) {
+  const out = [];
+  String(body || '').split('\n').forEach(function (line) {
+    let t = line
+      .replace(/^\s*>\s*/, '')
+      .replace(/^\s*[-*•·]\s*/, '')
+      .replace(/^\s*\d{1,2}\s*[.)]\s*/, '')
+      .replace(/\*\*/g, '')
+      .replace(/^#{1,6}\s*/, '')
+      .trim();
+    if (t.length < 2) return;
+    if (t.length > 96) t = t.slice(0, 96) + '…';
+    out.push(t);
+  });
+  return out;
+}
+
+/* ---------------- DB 쓰기 도우미 ---------------- */
+function intakeInsertMission(row) {
+  return dbFetch('/ondal_missions', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', Prefer: 'return=representation' },
+    body: JSON.stringify(row)
+  }).then(function (rows) {
+    dbOk();
+    const r = rows && rows[0];
+    return r && r.id ? r.id : null;
+  }).catch(function (e) {
+    dbFail(e);
+    return null;
+  });
+}
+
+function intakePatchMission(id, patch) {
+  if (!id) return Promise.resolve(null);
+  const body = Object.assign({}, patch);
+  body.updated_at = new Date().toISOString();
+  return dbFetch('/ondal_missions?id=eq.' + id, {
+    method: 'PATCH',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(body)
+  }).then(function () { dbOk(); return true; }).catch(function (e) { dbFail(e); return false; });
+}
+
+function intakeUuid() {
+  if (window.crypto && crypto.randomUUID) return crypto.randomUUID();
+  return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, function (c) {
+    const r = Math.random() * 16 | 0;
+    return (c === 'x' ? r : ((r & 3) | 8)).toString(16);
+  });
+}
+
+/* ---------------- 접수 → 애니메이션 ---------------- */
+const intake = {
+  active: null,
+  queue: [],
+  t: 0,
+  pending: [],
+  localIds: {},
+  seen: {},
+  booted: false,
+  prevMissionId: null,
+  lastSection: null
+};
+
+function intakeSubmit(rawText, opt) {
+  opt = opt || {};
+  const raw = String(rawText || '').trim();
+  if (!raw) return false;
+
+  const sections = parseIntake(raw, opt.dept);
+  if (!sections.length) return false;
+
+  if (mission.active) { mission.active = null; mission.queue = []; }
+  db.applyRemote = true;
+
+  const base = intakeTitleBase(raw);
+  const batch = intakeUuid();
+
+  pushChat('user', '클로드 결과 · ' + base, false, true);
+  pushSys('클로드 결과 접수 · ' + sections.length + '개 부서로 나눴습니다' +
+    (sections.length === 1 && sections[0].shared ? ' (전체 공유 업무)' : ''));
+
+  const jobs = sections.map(function (s, i) {
+    const row = {
+      title: intakeMissionTitle(base, s.dept, i + 1, sections.length),
+      status: 'running',
+      current_dept: DEPT_ORDER.indexOf(s.dept) + 1,
+      progress: 0,
+      dept: s.dept,
+      owner: (DEPT_CREW[s.dept] || [])[0] || 'ops_1',
+      body: s.body.slice(0, 20000),
+      source: opt.source || 'paste',
+      payload: {
+        raw: raw.slice(0, 20000),
+        label: s.label,
+        index: i + 1,
+        total: sections.length,
+        shared: !!s.shared,
+        via: opt.source || 'paste'
+      },
+      batch_id: batch
+    };
+    return intakeInsertMission(row).then(function (id) {
+      s.missionId = id;
+      if (id) { intake.localIds[id] = 1; intake.seen[id] = 1; }
+      return id;
+    });
+  });
+
+  return Promise.all(jobs).then(function () {
+    intakePlay(sections, { title: base, batch: batch });
+    return sections;
+  });
+}
+
+function intakePlay(sections, meta) {
+  const q = [];
+  const push = function (at, fn) { q.push({ at: at, fn: fn }); };
+  const names = sections.map(function (s) { return DEPT_BY_ID[s.dept].short; }).join(' · ');
+
+  push(0.05, function () {
+    pushSys('클로드 결과 → ' + names + ' 배정');
+  });
+
+  sections.forEach(function (s, i) {
+    const d = DEPT_BY_ID[s.dept];
+    const ids = DEPT_CREW[s.dept] || [];
+    const leadId = ids[0];
+    const mateId = ids[1];
+    const at = 0.7 + i * 1.9;
+    const bullets = intakeBullets(s.body);
+    const first = bullets[0] || (s.label + ' 결과 받았습니다');
+    const second = bullets[1] || '확인해서 정리하겠습니다';
+    const last = bullets.length > 1 ? bullets[bullets.length - 1] : first;
+
+    push(at, function () {
+      const a = findAgent(leadId);
+      if (a) {
+        a.seated = false; a.working = false;
+        setPath(a, meetRoute(s.dept));
+        bubble(a, '클로드 결과 받았습니다', 3.4);
+      }
+      const b = findAgent(mateId);
+      if (b) { b.seated = true; b.working = true; bubble(b, '자료로 정리하겠습니다', 3.0); }
+      intakePatchMission(s.missionId, { status: 'running', progress: 12, current_dept: DEPT_ORDER.indexOf(s.dept) + 1 });
+    });
+
+    push(at + 1.5, function () {
+      const a = findAgent(leadId);
+      if (a && a.visible) { a.working = true; bubble(a, first, 4.4); }
+      intakeSay(leadId, '클로드 결과 받았습니다. ' + first, false, s.missionId);
+      intakePatchMission(s.missionId, { status: 'running', progress: 45 });
+    });
+
+    push(at + 2.9, function () {
+      const a = findAgent(leadId);
+      if (a && a.visible) bubble(a, second, 4.2);
+      intakeSay(leadId, second, false, s.missionId);
+      intakePatchMission(s.missionId, { status: 'running', progress: 75 });
+    });
+
+    push(at + 4.2, function () {
+      const a = findAgent(leadId);
+      if (a && a.visible) {
+        a.working = false;
+        bubble(a, last, 4.2);
+        setPath(a, homeRoute(s.dept));
+      }
+      intakeSay(leadId, '보고 완료 · ' + last, true, s.missionId);
+      intakePatchMission(s.missionId, { status: 'done', progress: 100, current_dept: DEPT_ORDER.indexOf(s.dept) + 1 });
+    });
+  });
+
+  const endAt = 1.6 + sections.length * 1.9;
+  push(endAt, function () {
+    pushSys(sections.length + '개 부서 보고 완료 · 클로드 결과 처리 끝');
+    if (typeof db.missionId === 'string') db.missionId = null;
+  });
+
+  q.sort(function (a, b) { return a.at - b.at; });
+  intake.t = 0;
+  intake.queue = q;
+  intake.active = { sections: sections, meta: meta || {}, t0: clock };
+
+  if (isMobile() && uiChat.panel && !uiChat.panel.classList.contains('open')) {
+    uiChat.panel.classList.add('open');
+    if (uiChat.toggle) uiChat.toggle.classList.add('on');
+    scrollChat(true);
+  }
+}
+
+/* 한 사람의 보고를 채팅·DB에 남긴다 (미션 id를 그 결과 건으로 묶어서) */
+function intakeSay(who, text, isDone, missionId) {
+  const prev = db.missionId;
+  db.missionId = missionId || null;
+  try {
+    pushChat(who, text, !!isDone);
+  } finally {
+    db.missionId = prev || null;
+  }
+}
+
+function updateIntake(dt) {
+  if (!intake.active) return false;
+  intake.t += dt;
+  while (intake.queue.length && intake.queue[0].at <= intake.t) {
+    const ev = intake.queue.shift();
+    try { ev.fn(); } catch (e) { /* 한 줄 실패가 흐름을 멈추지 않게 */ }
+  }
+  if (!intake.queue.length && intake.t > 1) {
+    intake.active = null;
+    db.applyRemote = true;
+    if (intake.pending.length) {
+      const next = intake.pending.shift();
+      intakePlay(next.sections, next.meta);
+    }
+  }
+  return true;
+}
+
+function intakeCancel() {
+  if (!intake.active && !intake.queue.length) return;
+  intake.active = null;
+  intake.queue = [];
+  db.applyRemote = true;
+}
+
+/* ---------------- 외부(webhook·다른 창)에서 들어온 미션 감시 ---------------- */
+function intakePollMissions() {
+  return dbFetch('/ondal_missions?select=id,title,status,current_dept,progress,dept,owner,body,source,batch_id,created_at&order=created_at.desc&limit=12')
+    .then(function (rows) {
+      dbOk();
+      const list = rows || [];
+      if (!intake.booted) {
+        list.forEach(function (r) { intake.seen[r.id] = 1; });
+        intake.booted = true;
+        return;
+      }
+      const fresh = [];
+      list.forEach(function (r) {
+        if (!r || intake.seen[r.id]) return;
+        intake.seen[r.id] = 1;
+        if (intake.localIds[r.id]) return;
+        if (r.status !== 'running') return;
+        if (r.source && r.source === 'office') return;
+        fresh.push(r);
+      });
+      fresh.reverse().forEach(intakeAcceptRemote);
+    }).catch(dbFail);
+}
+
+function intakeAcceptRemote(row) {
+  const dept = DEPT_BY_ID[row.dept] ? row.dept : (DEPT_BY_ID[row.owner] ? CREW_BY_ID[row.owner].dept : null);
+  if (!dept) return;
+  const body = row.body || row.title || '';
+  const section = { dept: dept, label: DEPT_BY_ID[dept].name, body: body, missionId: row.id };
+  const meta = { title: row.title || '외부 접수', batch: row.batch_id || null, remote: true };
+  pushSys('외부 접수 · ' + DEPT_BY_ID[dept].name + ' ' + (row.title || ''));
+  if (intake.active) intake.pending.push({ sections: [section], meta: meta });
+  else intakePlay([section], meta);
+}
+
+/* ---------------- 화면(붙여넣기 창) ---------------- */
+const intakeUI = {};
+
+function intakeEl(id) { return document.getElementById(id); }
+
+function intakePreview() {
+  if (!intakeUI.text || !intakeUI.out) return;
+  const raw = intakeUI.text.value.trim();
+  const dept = intakeUI.dept ? intakeUI.dept.value : 'auto';
+  if (!raw) {
+    intakeUI.out.textContent = '클로드 응답을 그대로 붙여넣으세요.';
+    intakeUI.out.className = 'intake-out';
+    return;
+  }
+  const sections = parseIntake(raw, dept);
+  if (dept !== 'auto' && DEPT_BY_ID[dept]) {
+    intakeUI.out.textContent = DEPT_BY_ID[dept].name + ' 1건으로 넣습니다 · ' + raw.length.toLocaleString() + '자';
+    intakeUI.out.className = 'intake-out ok';
+    return;
+  }
+  if (sections.length > 1) {
+    const names = sections.map(function (s) { return DEPT_BY_ID[s.dept].short; }).join(' · ');
+    intakeUI.out.textContent = sections.length + '개 부서로 나눕니다 · ' + names;
+    intakeUI.out.className = 'intake-out ok';
+  } else if (sections.length === 1 && sections[0].shared) {
+    intakeUI.out.textContent = '부서 머리말을 못 찾았습니다 → 전체 공유 업무 1건으로 넣습니다';
+    intakeUI.out.className = 'intake-out warn';
+  } else {
+    intakeUI.out.textContent = '1건 · ' + DEPT_BY_ID[sections[0].dept].name + ' (' + sections[0].body.length.toLocaleString() + '자)';
+    intakeUI.out.className = 'intake-out ok';
+  }
+}
+
+function intakeOpen() {
+  if (!intakeUI.wrap) return;
+  intakeUI.wrap.classList.add('open');
+  intakeUI.wrap.setAttribute('aria-hidden', 'false');
+  intakePreview();
+  setTimeout(function () {
+    if (intakeUI.text) intakeUI.text.focus();
+  }, 60);
+}
+
+function intakeClose() {
+  if (!intakeUI.wrap) return;
+  intakeUI.wrap.classList.remove('open');
+  intakeUI.wrap.setAttribute('aria-hidden', 'true');
+  if (intakeUI.text) intakeUI.text.blur();
+}
+
+function intakeSubmitFromUI() {
+  if (!intakeUI.text) return;
+  const raw = intakeUI.text.value.trim();
+  const dept = intakeUI.dept ? intakeUI.dept.value : 'auto';
+  if (!raw) {
+    intakeUI.text.focus();
+    if (intakeUI.out) {
+      intakeUI.out.textContent = '결과를 붙여넣은 뒤 등록해 주세요.';
+      intakeUI.out.className = 'intake-out warn';
+    }
+    return;
+  }
+  intakeSubmit(raw, { dept: dept });
+  intakeUI.text.value = '';
+  intakePreview();
+  intakeClose();
+}
+
+/* 모바일 키보드가 올라와도 입력창이 가려지지 않게 */
+function intakeKeyboardFix() {
+  const vv = window.visualViewport;
+  if (!vv) return;
+  const apply = function () {
+    const kb = Math.max(0, window.innerHeight - vv.height - (vv.offsetTop || 0));
+    document.documentElement.style.setProperty('--kb', Math.round(kb) + 'px');
+  };
+  vv.addEventListener('resize', apply);
+  vv.addEventListener('scroll', apply);
+  apply();
+}
+
+function buildIntakeUI() {
+  intakeUI.wrap = intakeEl('intakeWrap');
+  intakeUI.text = intakeEl('intakeText');
+  intakeUI.dept = intakeEl('intakeDept');
+  intakeUI.out = intakeEl('intakeResult');
+  if (!intakeUI.wrap) return;
+
+  if (intakeUI.dept) {
+    DEPTS.forEach(function (d) {
+      const o = document.createElement('option');
+      o.value = d.id;
+      o.textContent = d.name;
+      intakeUI.dept.appendChild(o);
+    });
+  }
+
+  const bind = function (id, fn) {
+    const el = intakeEl(id);
+    if (el) el.addEventListener('click', fn);
+  };
+  bind('intakeOpen', intakeOpen);
+  bind('intakeOpenPanel', intakeOpen);
+  bind('intakeClose', intakeClose);
+  bind('intakeCancel', intakeClose);
+  bind('intakeSubmit', intakeSubmitFromUI);
+  bind('intakeSample', function () {
+    if (!intakeUI.text) return;
+    intakeUI.text.value = INTAKE_SAMPLE;
+    intakePreview();
+    intakeUI.text.focus();
+  });
+
+  if (intakeUI.text) {
+    intakeUI.text.addEventListener('input', intakePreview);
+    intakeUI.text.addEventListener('paste', function () { setTimeout(intakePreview, 30); });
+  }
+  if (intakeUI.dept) intakeUI.dept.addEventListener('change', intakePreview);
+
+  if (intakeUI.wrap) {
+    intakeUI.wrap.addEventListener('click', function (e) {
+      if (e.target === intakeUI.wrap) intakeClose();
+    });
+  }
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && intakeUI.wrap && intakeUI.wrap.classList.contains('open')) intakeClose();
+  });
+
+  intakeKeyboardFix();
 }
 
 /* ---- 50-db.js ---- */
@@ -2295,6 +2989,7 @@ function dbPoll() {
       dbOk();
       dbShowLogs(rows);
       dbLoadMission();
+      if (typeof intakePollMissions === 'function') intakePollMissions();
     }).catch(dbFail);
 }
 
@@ -2310,6 +3005,7 @@ function dbInit() {
   dbLoadRecent().then(function (n) {
     if (!n) seedChat();
     dbLoadMission();
+    if (typeof intakePollMissions === 'function') intakePollMissions();
   }).catch(function (e) {
     dbFail(e);
     seedChat();
@@ -2994,7 +3690,7 @@ function loop(ts) {
   stepCam(dt);
 
   if (mission.active) updateMission(dt);
-  else updateIdle(dt);
+  else if (!updateIntake(dt)) updateIdle(dt);
 
   agents.forEach(function (a) {
     if (!a.visible) return;
@@ -3014,6 +3710,7 @@ function boot() {
   buildChatHeadDots();
   buildFilter();
   buildPresets();
+  buildIntakeUI();
   bindUI();
   fitView();
   tickClock();
@@ -3031,6 +3728,8 @@ function boot() {
 
   window.__ondal = { agents: agents, mission: mission, cam: cam, home: HOME, desks: DESKS };
   window.__ondalDB = db;
+  window.__ondalIntake = intake;
+  window.__ondalParse = parseIntake;
   requestAnimationFrame(loop);
 }
 
