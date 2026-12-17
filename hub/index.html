@@ -1133,6 +1133,16 @@ input.v-memo{margin-top:6px;height:30px;font-size:11px;font-weight:600;padding:4
   }
   var VIDEO_CHIPS = ['전체', '업로드 대기', '업로드 완료'];
   var VIDEO_CHANNELS = ['YouTube', 'Instagram', 'Threads'];
+  // 데이터에 category 값이 있으면 칩으로 자동 추가된다 (예: '동물AI')
+  function videoCats(all) {
+    var out = [];
+    (all || []).forEach(function (v) { if (v.category && out.indexOf(v.category) < 0) out.push(v.category); });
+    return out;
+  }
+  function videoMatch(v, f) {
+    if (f === '전체') return true;
+    return (v.status || '업로드 대기') === f || v.category === f;
+  }
   function allVideos() {
     var d = FEEDS.videos.data;
     return (d && Array.isArray(d.items) ? d.items : []).concat(V.added);
@@ -1154,13 +1164,13 @@ input.v-memo{margin-top:6px;height:30px;font-size:11px;font-weight:600;padding:4
     var body = $('#videosBody'); if (!body) return;
     var all = allVideos();
     var list = all;
-    if (V.filter !== '전체') list = list.filter(function (v) { return (v.status || '업로드 대기') === V.filter; });
+    if (V.filter !== '전체') list = list.filter(function (v) { return videoMatch(v, V.filter); });
     var q = V.q.trim().toLowerCase();
     if (q) list = list.filter(function (v) {
-      return ((v.title || '') + ' ' + (v.series || '') + ' ' + (v.file || '') + ' ' + (v.script || '')).toLowerCase().indexOf(q) >= 0;
+      return ((v.title || '') + ' ' + (v.series || '') + ' ' + (v.category || '') + ' ' + (v.character || '') + ' ' + (v.file || '') + ' ' + (v.script || '')).toLowerCase().indexOf(q) >= 0;
     });
-    $('#videoChips').innerHTML = VIDEO_CHIPS.map(function (c) {
-      var n = c === '전체' ? all.length : all.filter(function (v) { return (v.status || '업로드 대기') === c; }).length;
+    $('#videoChips').innerHTML = VIDEO_CHIPS.concat(videoCats(all)).map(function (c) {
+      var n = c === '전체' ? all.length : all.filter(function (v) { return videoMatch(v, c); }).length;
       return '<button class="chip" data-vcat="' + esc(c) + '" aria-pressed="' + (V.filter === c) + '">' + esc(c) + (n ? ' ' + n : '') + '</button>';
     }).join('');
     body.innerHTML = list.length ? '<div class="rows">' + list.map(videoCard).join('') + '</div>'
@@ -1194,6 +1204,8 @@ input.v-memo{margin-top:6px;height:30px;font-size:11px;font-weight:600;padding:4
     return '<div class="v-card"><div class="row"><div>' +
       '<div class="row-t">' + esc(v.title || '(제목 없음)') + '</div>' +
       '<div class="row-s">' +
+      (v.category ? '<span class="tag g">' + esc(v.category) + '</span>' : '') +
+      (v.character ? '<span class="tag n">' + esc(v.character) + '</span>' : '') +
       '<span class="tag n">' + esc(v.series || '—') + '</span>' +
       '<span class="tag o">' + esc(v.version || '—') + '</span>' +
       '<span>' + esc(v.duration_text || '—') + '</span>' +
