@@ -450,7 +450,10 @@ async function connectRoom() {
         disableThirdPartyRequests: true,
         subject: state.title || '',
         hideConferenceSubject: true,
-        constraints: { video: { height: { ideal: 720, max: 1080 } } }
+        constraints: {
+          video: state.camId ? { deviceId: { exact: state.camId }, height: { ideal: 720, max: 1080 } } : { height: { ideal: 720, max: 1080 } },
+          audio: state.micId ? { deviceId: { exact: state.micId } } : true
+        }
       },
       interfaceConfigOverwrite: {
         DEFAULT_BACKGROUND: '#0f0d0b',
@@ -489,6 +492,10 @@ async function connectRoom() {
         bumpConnecting('연결이 평소보다 늦어지고 있습니다. 카메라·마이크 허용을 눌렀는지 확인해 주세요.');
       }
     }, 18000);
+
+    // 안전장치: Jitsi 화면이 이미 떠 있는데 'joined' 이벤트가 늦게 오는 경우에도
+    // 덮개가 회의실을 가리지 않도록 9초 뒤에는 걷는다.
+    setTimeout(() => { if (!state.joined) { connecting(false); } }, 9000);
   } catch (e) {
     // 2) 실패하면 순수 iframe 으로 붙인다
     fallbackIframe(server.id);
