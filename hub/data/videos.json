@@ -1,8 +1,24 @@
 {
-  "updated_at": "2026-12-17T11:05:00+09:00",
-  "updated_at_kr": "2026-12-17 11:05",
+  "updated_at": "2026-12-17T11:42:00+09:00",
+  "updated_at_kr": "2026-12-17 11:42",
   "folder_url": "https://onedrive.live.com?cid=0EF534B63787D2C4&id=EF534B63787D2C4!sd0caca5a69604866af0a8d5a58bac542",
   "items": [
+    {
+      "id": "animal-ep01-dari-vlog",
+      "file": "animal-ep01-dari-vlog.mp4",
+      "title": "1편 실사 브이로그 — 월요일 아침, 커피 두 잔째",
+      "series": "동물AI 시리즈",
+      "category": "동물AI",
+      "character": "🦦 달이 (아기 수달)",
+      "style": "실사 브이로그",
+      "version": "1편 vlog",
+      "duration_sec": 19.0,
+      "duration_text": "19초",
+      "date": "2026-12-17",
+      "status": "업로드 완료",
+      "onedrive": "https://onedrive.live.com?cid=0EF534B63787D2C4&id=EF534B63787D2C4!s998abaaae0c841eb85cc628af7e6c399",
+      "script": "아 진짜 월요일 아침부터 이게 맞나, 커피 한 잔 마시고 나왔는데 또 샀어, 두 잔째. 어 잠깐만, 내 조개 사원증 어디 갔지? 주머니? 없고. 가방? 없고. 설마 또 떨어뜨렸나? 아 진짜… 일단 뛰자, 지각하면 끝이니까!"
+    },
     {
       "id": "animal-ep01-dari-monday",
       "file": "animal-ep01-dari.mp4",
