@@ -1,0 +1,20 @@
+{
+  "id": "/meet/",
+  "name": "함께하장 · 실사 회의장",
+  "short_name": "함께하장",
+  "description": "링크 하나로 바로 만나는 실사 회의장. 관리자·강연자·참여자 세 역할로 누구나 이름만 적고 1초 입장.",
+  "lang": "ko",
+  "dir": "ltr",
+  "start_url": "/meet/",
+  "scope": "/meet/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0c0907",
+  "theme_color": "#100c09",
+  "categories": ["social", "productivity"],
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
