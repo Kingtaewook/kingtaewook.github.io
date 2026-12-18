@@ -4,7 +4,7 @@
  *   최신값을 받는다 (네트워크 우선 — 낡은 캐시에 묶이지 않게).
  * - 셸을 바꿔 배포할 때는 아래 VERSION을 올려 옛 캐시를 정리한다.
  */
-const VERSION = 'v1';
+const VERSION = 'v2';
 const SHELL_CACHE = 'ondal-hub-shell-' + VERSION;
 const SHELL_FILES = [
   './',

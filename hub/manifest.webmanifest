@@ -2,14 +2,14 @@
   "id": "/hub/",
   "name": "온달 통합 허브",
   "short_name": "온달 허브",
-  "description": "체험단·지원금, 시황·공모주, 앱 트렌드를 한 화면에서 보고, 피클·클로드·ChatGPT·뮤즈 3자 합동 기획·검수를 거쳐 온달ai앱공 오피스로 바로 보고하는 통합 허브.",
+  "description": "체험단·지원금, 시황·공모주, 앱 트렌드, 영상 보관함, 당근·번개장터 중고 매물 레이더를 한 화면에서 보고, 피클·클로드·ChatGPT·뮤즈 3자 합동 기획·검수를 거쳐 온달ai앱공 오피스로 바로 보고하는 통합 허브.",
   "lang": "ko",
   "start_url": "/hub/",
   "scope": "/hub/",
   "display": "standalone",
   "orientation": "any",
-  "background_color": "#f5f7fb",
-  "theme_color": "#1e1b4b",
+  "background_color": "#f2f5fb",
+  "theme_color": "#0f1e3d",
   "icons": [
     {
       "src": "icon-192.png",
