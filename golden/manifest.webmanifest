@@ -1,0 +1,21 @@
+{
+  "id": "/golden/",
+  "name": "황금봉 — K-Market 시그널",
+  "short_name": "황금봉",
+  "description": "장중 5분봉·60분봉·일봉 황금봉 신호와 500억↑·5%당 150억↑ 수급 필터를 한 화면에서 확인하는 K-Market 황금봉 전용 앱.",
+  "lang": "ko",
+  "dir": "ltr",
+  "start_url": "/golden/",
+  "scope": "/golden/",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "any",
+  "background_color": "#08090b",
+  "theme_color": "#08090b",
+  "categories": ["finance", "business", "productivity"],
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
