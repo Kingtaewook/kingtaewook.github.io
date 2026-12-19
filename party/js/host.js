@@ -135,7 +135,7 @@ export class HostApp {
         }, 400);
       }
     } else {
-      el.textContent = '🟠 폰 원격 연결 불가 · 같은 기기에서만 연결돼요';
+      el.textContent = '🟠 원격 연결 서버에 닿지 못했어요 · 인터넷 확인 후 새로고침';
       el.classList.add('pill-err');
     }
   }

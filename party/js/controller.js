@@ -55,14 +55,22 @@ export class ControllerApp {
 
   _onStatus(s) {
     if (s === 'failed') {
-      $('ctrlErrText').innerHTML = `방 <b>${esc(this.code)}</b>에 연결하지 못했어요.<br>큰 화면의 방 코드와 인터넷 연결을 확인해 주세요.`;
+      const reason = this.transport && this.transport.lastError;
+      const title = $('ctrlError').querySelector('h2');
+      if (reason === 'relay') {
+        if (title) title.textContent = '인터넷 연결을 확인해 주세요';
+        $('ctrlErrText').innerHTML = '연결 서버에 닿지 못했어요. Wi-Fi·모바일 데이터가 켜져 있는지 확인한 뒤 <b>다시 연결</b>을 눌러 주세요.';
+      } else {
+        if (title) title.textContent = '방을 찾지 못했어요';
+        $('ctrlErrText').innerHTML = `큰 화면의 방 코드가 <b>${esc(this.code)}</b>인지 다시 확인해 주세요.<br>큰 화면에서 방이 열려 있는지 보고, 그래도 안 되면 <b>다시 연결</b>을 눌러 주세요.`;
+      }
       this._showCtrl('ctrlError');
     } else if (s === 'disconnected') {
       toast('연결이 끊겼어요. 다시 연결해 주세요.');
     } else if (s === 'connecting-bc' || s === 'connecting-peer') {
       $('ctrlConnText').innerHTML = s === 'connecting-bc'
         ? `같은 기기 연결 확인 중…`
-        : `인터넷으로 방을 찾는 중… 잠시만요`;
+        : `인터넷으로 방을 찾는 중… 최대 15초 걸려요`;
     }
   }
 

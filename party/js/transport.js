@@ -1,23 +1,64 @@
 // ============================================================
-// 실시간 통신 계층
-//  1) BroadcastChannel — 같은 브라우저/기기 안의 여러 탭 (테스트·같은 PC용, 즉시 연결)
-//  2) PeerJS(WebRTC P2P) — 폰 ↔ 큰 화면 (인터넷 시그널링, 데이터는 P2P)
+// 실시간 통신 계층 v2
+//  1) BroadcastChannel — 같은 브라우저/기기 안의 여러 탭 (즉시 연결, 우선 경로)
+//  2) Trystero(nostr 공개 릴레이) — 폰 ↔ 큰 화면
+//     · 시그널링: 공개 Nostr 릴레이 여러 곳에 동시 접속(계정·키·서버 불필요)
+//     · 데이터: WebRTC P2P (STUN 은 Trystero 기본값 = Google/Cloudflare)
 // 컨트롤러는 먼저 BroadcastChannel 핸드셰이크를 시도하고,
-// 응답이 없으면 자동으로 PeerJS 로 넘어간다.
+// 응답이 없으면 자동으로 공개 릴레이(Trystero) 로 넘어간다.
 // ============================================================
+import { joinRoom, getRelaySockets } from '../vendor/trystero/nostr.js';
+
 const CH_PREFIX = 'ondal-party-v1-';
-const PEER_PREFIX = 'ondalparty-v1-';
+const ROOM_PREFIX = 'ondalparty-v1-';
+const APP_ID = 'ondal-party-arena';
+// 공개 Nostr 릴레이(WSS 443). 여러 곳에 동시에 붙어, 한 곳만 살아 있어도 서로를 찾는다.
+// (2026-12-19 실측: 아래 6곳 모두 메시지 송수신 확인. damus·nostr.band 등은 속도 제한/응답 없음)
+const RELAY_URLS = [
+  'wss://nos.lol',
+  'wss://relay.primal.net',
+  'wss://relay.snort.social',
+  'wss://relay.mostro.network',
+  'wss://relay.nostr.com',
+  'wss://nostr.mom',
+];
+const RELAY_TIMEOUT_MS = 15000;      // 컨트롤러: 방을 찾는 최대 대기 시간
+const RELAY_READY_TIMEOUT_MS = 12000; // 호스트: 릴레이 연결 실패로 표시하기까지
+const HELLO_EVERY_MS = 900;
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
+// 테스트용 ICE 설정 덮어쓰기(예: 헤드리스 브라우저에서 루프백 후보만 쓰도록 {iceServers: []})
+// 일반 사용자에게는 Trystero 기본 STUN(Google·Cloudflare)이 그대로 쓰인다.
+function relayConfig() {
+  const cfg = { appId: APP_ID, relayUrls: RELAY_URLS };
+  if (typeof window !== 'undefined' && window.__PARTY_RTC_CONFIG__) cfg.rtcConfig = window.__PARTY_RTC_CONFIG__;
+  return cfg;
+}
+
+function openRelayCount() {
+  let n = 0;
+  try {
+    const socks = getRelaySockets();
+    for (const k in socks) {
+      const s = socks[k];
+      if (s && s.readyState === 1) n++;
+    }
+  } catch (e) { /* ignore */ }
+  return n;
+}
 
 export class HostTransport {
   constructor(code, handlers = {}) {
     this.code = code;
     this.handlers = handlers; // { onLink, onMessage, onLinkClose, onStatus }
     this.bc = null;
-    this.peer = null;
+    this.room = null;
+    this.sendData = null;
     this.links = new Map();
     this.status = { bc: false, peer: 'connecting' };
     this._closed = false;
+    this._readyTimer = null;
+    this._errorTimer = null;
   }
 
   start() {
@@ -29,70 +70,64 @@ export class HostTransport {
       this.status.bc = false;
     }
     this._emitStatus();
-    this._startPeer();
+    this._startRelay();
   }
 
   _emitStatus() {
     this.handlers.onStatus && this.handlers.onStatus({ ...this.status });
   }
 
-  _startPeer() {
-    if (!window.Peer) {
-      this.status.peer = 'offline';
+  _startRelay() {
+    try {
+      const room = joinRoom(relayConfig(), ROOM_PREFIX + this.code.toLowerCase());
+      this.room = room;
+      const [send, get] = room.makeAction('m');
+      this.sendData = send;
+      get((data, peerId) => this._onRelayData(peerId, data));
+      room.onPeerJoin((peerId) => this._onRelayJoin(peerId));
+      room.onPeerLeave((peerId) => this._removeLink('rt:' + peerId));
+    } catch (e) {
+      console.warn('[party] relay start failed:', e && e.message);
+      this.status.peer = 'error';
       this._emitStatus();
       return;
     }
-    try {
-      const peer = new Peer(PEER_PREFIX + this.code.toLowerCase(), { debug: 0 });
-      this.peer = peer;
-      peer.on('open', () => {
-        if (this._closed) return;
+    // 공개 릴레이 중 하나라도 연결되면 원격 연결 준비 완료
+    const check = () => {
+      if (this._closed || this.status.peer === 'ready') return;
+      if (openRelayCount() > 0) {
         this.status.peer = 'ready';
         this._emitStatus();
-      });
-      peer.on('error', (err) => {
-        const type = err && err.type;
-        console.warn('[party] host peer error:', type);
-        if (this._closed) return;
-        if (type === 'unavailable-id') {
-          this.status.peer = 'unavailable';
-        } else if (this.status.peer !== 'ready') {
-          this.status.peer = 'error';
-        }
-        this._emitStatus();
-      });
-      peer.on('disconnected', () => {
-        if (this._closed) return;
-        // 시그널링 서버와 끊겨도 이미 맺어진 P2P 연결은 유지된다.
-        try { peer.reconnect(); } catch (e) { /* ignore */ }
-      });
-      peer.on('connection', (conn) => this._onPeerConn(conn));
-    } catch (e) {
+      }
+    };
+    check();
+    this._readyTimer = setInterval(check, 700);
+    this._errorTimer = setTimeout(() => {
+      if (this._closed || this.status.peer === 'ready') return;
       this.status.peer = 'error';
       this._emitStatus();
-    }
+    }, RELAY_READY_TIMEOUT_MS);
   }
 
-  _onPeerConn(conn) {
+  _onRelayJoin(peerId) {
     if (this._closed) return;
-    const id = 'peer:' + conn.peer;
-    const old = this.links.get(id);
-    if (old) this._removeLink(id);
+    const id = 'rt:' + peerId;
+    if (this.links.has(id)) return;
     const link = {
       id,
-      kind: 'peer',
-      send: (msg) => { try { if (conn.open) conn.send(msg); } catch (e) { /* ignore */ } },
-      close: () => { try { conn.close(); } catch (e) { /* ignore */ } },
+      kind: 'relay',
+      send: (msg) => { try { if (this.sendData) this.sendData(msg, peerId); } catch (e) { /* ignore */ } },
+      close: () => { this._removeLink(id); },
     };
     this.links.set(id, link);
     this.handlers.onLink && this.handlers.onLink(link);
-    conn.on('data', (data) => {
-      if (this._closed) return;
-      this.handlers.onMessage && this.handlers.onMessage(link, data);
-    });
-    const drop = () => this._removeLink(id);
-    conn.on('close', drop);
-    conn.on('error', drop);
+  }
+
+  _onRelayData(peerId, data) {
+    if (this._closed || !data) return;
+    const link = this.links.get('rt:' + peerId);
+    if (!link) return;
+    this.handlers.onMessage && this.handlers.onMessage(link, data);
   }
 
   _onBc(data) {
@@ -105,7 +140,7 @@ export class HostTransport {
         id,
         kind: 'bc',
         send: (msg) => { try { this.bc.postMessage({ __p: 1, to: cid, msg }); } catch (e) { /* ignore */ } },
-        close: () => this._removeLink(id),
+        close: () => { this._removeLink(id); },
       };
       this.links.set(id, link);
       this.handlers.onLink && this.handlers.onLink(link);
@@ -131,11 +166,13 @@ export class HostTransport {
 
   close() {
     this._closed = true;
-    for (const link of this.links.values()) { try { link.close(); } catch (e) { /* ignore */ } }
+    clearInterval(this._readyTimer);
+    clearTimeout(this._errorTimer);
     this.links.clear();
     try { this.bc && this.bc.close(); } catch (e) { /* ignore */ }
-    try { this.peer && this.peer.destroy(); } catch (e) { /* ignore */ }
-    this.peer = null;
+    try { this.room && this.room.leave(); } catch (e) { /* ignore */ }
+    this.room = null;
+    this.sendData = null;
     this.bc = null;
   }
 }
@@ -143,15 +180,19 @@ export class HostTransport {
 export class ControllerTransport {
   constructor(code, handlers = {}) {
     this.code = code;
-    this.peerId = PEER_PREFIX + code.toLowerCase();
     this.handlers = handlers; // { onMessage, onStatus }
     this.clientId = 'c' + Math.random().toString(36).slice(2, 10);
     this.bc = null;
-    this.peer = null;
-    this.conn = null;
-    this.mode = null; // 'bc' | 'peer'
+    this.room = null;
+    this.sendData = null;
+    this.mode = null;        // 'bc' | 'relay'
+    this.lastError = null;   // 'relay'(릴레이 연결 실패) | 'not-found'(방을 못 찾음)
+    this._hostPeer = null;
+    this._welcomed = false;
     this._closed = false;
-    this._onUnload = () => { if (this.mode) { try { this.send({ t: 'leave' }); } catch (e) { /* ignore */ } } };
+    this._onUnload = () => {
+      if (this.mode && this._welcomed) { try { this.send({ t: 'leave' }); } catch (e) { /* ignore */ } }
+    };
     window.addEventListener('beforeunload', this._onUnload);
   }
 
@@ -169,14 +210,15 @@ export class ControllerTransport {
     const okBc = await this._tryBc();
     if (okBc) {
       this.mode = 'bc';
+      this._welcomed = true;
       this._status('connected-bc');
       return true;
     }
     if (this._closed) return false;
     this._status('connecting-peer');
-    const okPeer = await this._connectPeer();
-    if (okPeer) {
-      this.mode = 'peer';
+    const okRelay = await this._connectRelay();
+    if (okRelay) {
+      this.mode = 'relay';
       this._status('connected-peer');
       return true;
     }
@@ -220,78 +262,90 @@ export class ControllerTransport {
     });
   }
 
-  async _connectPeer() {
-    if (!window.Peer) return false;
-    let peer;
-    try { peer = new Peer(undefined, { debug: 0 }); } catch (e) { return false; }
-    this.peer = peer;
-    peer.on('error', (err) => {
-      const t = err && err.type;
-      // peer-unavailable 은 아래 연결 재시도에서 처리
-      if (t && t !== 'peer-unavailable') console.warn('[party] controller peer error:', t);
-    });
-    const opened = await new Promise((resolve) => {
-      let done = false;
-      const fin = (v) => { if (!done) { done = true; clearTimeout(t); resolve(v); } };
-      const t = setTimeout(() => fin(false), 8000);
-      peer.on('open', () => fin(true));
-      peer.on('error', () => fin(false));
-    });
-    if (!opened || this._closed) {
-      try { peer.destroy(); } catch (e) { /* ignore */ }
-      this.peer = null;
-      return false;
-    }
-    for (let attempt = 0; attempt < 3; attempt++) {
-      if (this._closed) return false;
-      const ok = await this._peerAttempt(peer, 6500);
-      if (ok) return true;
-      if (this._closed) return false;
-      await sleep(1300);
-    }
-    try { peer.destroy(); } catch (e) { /* ignore */ }
-    this.peer = null;
-    return false;
-  }
-
-  _peerAttempt(peer, timeoutMs) {
+  _connectRelay() {
     return new Promise((resolve) => {
-      let conn = null;
       let done = false;
+      let relayOpened = false;
       let helloTimer = null;
+      let pollTimer = null;
+      let deadline = null;
+      let room = null;
+
       const finish = (ok) => {
         if (done) return;
         done = true;
-        clearTimeout(to);
         clearInterval(helloTimer);
-        if (ok) this.conn = conn;
-        else { try { conn && conn.close(); } catch (e) { /* ignore */ } }
-        resolve(ok);
+        clearInterval(pollTimer);
+        clearTimeout(deadline);
+        if (ok) {
+          this._welcomed = true;
+          resolve(true);
+          return;
+        }
+        // 실패 이유: 릴레이 소켓조차 못 열었으면 'relay', 열렸는데 응답이 없으면 'not-found'
+        this.lastError = relayOpened ? 'not-found' : 'relay';
+        try { room && room.leave(); } catch (e) { /* ignore */ }
+        if (this.room === room) this.room = null;
+        this.sendData = null;
+        this._hostPeer = null;
+        resolve(false);
       };
-      const to = setTimeout(() => finish(false), timeoutMs);
+
       try {
-        conn = peer.connect(this.peerId, { reliable: true, serialization: 'json' });
-        this._lastConn = conn;
+        room = joinRoom(relayConfig(), ROOM_PREFIX + this.code.toLowerCase());
       } catch (e) {
-        return finish(false);
+        console.warn('[party] relay join failed:', e && e.message);
+        finish(false);
+        return;
       }
-      const hello = () => { try { if (conn.open) conn.send({ t: 'hello' }); } catch (e) { /* ignore */ } };
-      conn.on('open', () => { hello(); helloTimer = setInterval(hello, 1000); });
-      conn.on('data', (data) => {
-        if (done) return;
-        if (data && data.t === 'welcome') {
-          this.mode = 'peer';
-          finish(true);
-          this._handleHostData(data);
-        } else {
-          this._handleHostData(data);
+      this.room = room;
+      const [send, get] = room.makeAction('m');
+      this.sendData = send;
+
+      const hello = () => {
+        if (done || this._closed) return;
+        try { send({ t: 'hello' }); } catch (e) { /* ignore */ }
+      };
+
+      get((data, peerId) => {
+        if (this._closed || !data) return;
+        if (!done) {
+          // 호스트의 welcome 이 오면 연결 완료. 그 전에 오는 다른 참가자의 인사 등은 무시.
+          if (data.t === 'welcome') {
+            this._hostPeer = peerId;
+            finish(true);
+            this._handleHostData(data);
+          }
+          return;
+        }
+        this._handleHostData(data);
+      });
+
+      room.onPeerJoin((peerId) => {
+        if (this._closed || done) return;
+        // 새로 붙은 상대에게 바로 인사(호스트면 welcome 으로 답해 준다)
+        try { send({ t: 'hello' }, peerId); } catch (e) { /* ignore */ }
+      });
+
+      room.onPeerLeave((peerId) => {
+        if (this._closed) return;
+        // 호스트가 나갔을 때만 끊김 안내
+        if (done && this.mode === 'relay' && this._hostPeer && peerId === this._hostPeer) {
+          this.handlers.onStatus && this.handlers.onStatus('disconnected');
         }
       });
-      conn.on('error', () => finish(false));
-      conn.on('close', () => {
-        if (!done) finish(false);
-        else if (!this._closed && this.mode === 'peer' && this.handlers.onStatus) this.handlers.onStatus('disconnected');
-      });
+
+      const poll = () => {
+        if (!relayOpened && openRelayCount() > 0) relayOpened = true;
+      };
+      poll();
+      pollTimer = setInterval(poll, 500);
+      helloTimer = setInterval(hello, HELLO_EVERY_MS);
+      deadline = setTimeout(() => {
+        if (done) return;
+        poll();
+        finish(false);
+      }, RELAY_TIMEOUT_MS);
     });
   }
 
@@ -299,8 +353,9 @@ export class ControllerTransport {
     if (this._closed) return;
     if (this.mode === 'bc' && this.bc) {
       try { this.bc.postMessage({ __p: 1, from: this.clientId, msg }); } catch (e) { /* ignore */ }
-    } else if (this.mode === 'peer' && this.conn) {
-      try { if (this.conn.open) this.conn.send(msg); } catch (e) { /* ignore */ }
+    } else if (this.mode === 'relay' && this.sendData) {
+      // 다른 참가자 기기로 새지 않도록 호스트에게만 보낸다
+      try { this.sendData(msg, this._hostPeer || undefined); } catch (e) { /* ignore */ }
     }
   }
 
@@ -308,8 +363,9 @@ export class ControllerTransport {
     this._closed = true;
     window.removeEventListener('beforeunload', this._onUnload);
     try { this.bc && this.bc.close(); } catch (e) { /* ignore */ }
-    try { this.conn && this.conn.close(); } catch (e) { /* ignore */ }
-    try { this.peer && this.peer.destroy(); } catch (e) { /* ignore */ }
-    this.bc = null; this.conn = null; this.peer = null;
+    try { this.room && this.room.leave(); } catch (e) { /* ignore */ }
+    this.bc = null;
+    this.room = null;
+    this.sendData = null;
   }
 }
