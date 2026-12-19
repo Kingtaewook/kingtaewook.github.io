@@ -1,14 +1,17 @@
-/* 🧭 온달 통합 허브 — 서비스 워커 (PWA)
+/* 온달 통합 허브 — 서비스 워커 (PWA)
  * - 앱 셸(index.html, manifest.webmanifest, 아이콘)만 가볍게 캐시한다.
  * - data/*.json 및 외부 API(supabase.co 등)는 캐시하지 않고 항상 네트워크에서
  *   최신값을 받는다 (네트워크 우선 — 낡은 캐시에 묶이지 않게).
  * - 셸을 바꿔 배포할 때는 아래 VERSION을 올려 옛 캐시를 정리한다.
  */
-const VERSION = 'v2';
+const VERSION = 'v3';
 const SHELL_CACHE = 'ondal-hub-shell-' + VERSION;
 const SHELL_FILES = [
   './',
   './index.html',
+  './benefits/',
+  './benefits/index.html',
+  './fonts/PretendardVariable.woff2',
   './manifest.webmanifest',
   './icon-192.png',
   './icon-512.png'
@@ -60,14 +63,18 @@ self.addEventListener('fetch', function (event) {
       fetch(req).then(function (res) {
         if (res && res.ok) {
           const copy = res.clone();
+          const key = req.url;
           caches.open(SHELL_CACHE).then(function (cache) {
-            cache.put('./index.html', copy);
+            cache.put(key, copy);
+            if (url.pathname.indexOf('/benefits') === -1) cache.put('./index.html', res.clone());
           });
         }
         return res;
       }).catch(function () {
-        return caches.match('./index.html').then(function (hit) {
-          return hit || caches.match('./');
+        return caches.match(req, { ignoreSearch: true }).then(function (hit) {
+          return hit || caches.match('./index.html').then(function (h2) {
+            return h2 || caches.match('./');
+          });
         });
       })
     );

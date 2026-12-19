@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light" />
+<meta name="theme-color" content="#0f1e3d" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<title>군인 혜택 — 온달 허브</title>
+<meta name="description" content="현역 군인이 받을 수 있는 자기개발·저축·주거·건강·생활·보훈 혜택 15가지를 한 장씩 넘겨 보며 확인합니다. 공식 출처 확인 · 기준일 2026-12-19." />
+<link rel="icon" type="image/png" sizes="192x192" href="../icon-192.png" />
+<style>
+@font-face{font-family:"Pretendard";src:url("../fonts/PretendardVariable.woff2") format("woff2");font-weight:45 920;font-style:normal;font-display:swap}
+:root{
+  color-scheme:light;
+  --ink:#0b1526; --ink-2:#334155; --ink-3:#5b6779; --ink-4:#7b8798;
+  --bg:#f2f4f8; --surface:#ffffff; --surface-2:#f7f8fb; --surface-3:#eef1f6;
+  --line:#e2e6ee; --line-2:#edf0f5; --line-strong:#c9d2df;
+  --navy:#0f1e3d; --brand:#1d4ed8; --brand-2:#2563eb; --brand-soft:#eaf1ff; --brand-ink:#1e3a8a;
+  --ok:#0f6b4f; --ok-bg:#e7f5ee; --warn:#8a5a00; --warn-bg:#fbf2de; --bad:#b42318; --bad-bg:#fdecea;
+  --key-bg:#f2f6ff; --key-bd:rgba(29,78,216,.30);
+
+  --fs-1:24px; --fs-2:17px; --fs-3:14px; --fs-4:12px;
+  --lh-1:1.25; --lh-2:1.4; --lh-3:1.55; --lh-4:1.45;
+
+  --card-r:18px; --card-r-sm:12px; --card-r-xs:8px;
+  --card-pad:20px; --card-gap:14px;
+  --card-bg:var(--surface);
+  --card-bd:1px solid var(--line);
+  --card-shadow:0 1px 2px rgba(15,23,42,.04), 0 14px 28px -24px rgba(15,23,42,.30);
+  --card-shadow-sm:0 1px 2px rgba(15,23,42,.03), 0 6px 14px -12px rgba(15,23,42,.22);
+  --label-bg:var(--surface-3); --label-ink:var(--ink-2);
+  --label-pad:3px 8px; --label-r:6px;
+  --ctl-h:40px; --ctl-r:10px;
+  --top-h:60px; --max:820px;
+  --font:"Pretendard","Apple SD Gothic Neo","Malgun Gothic",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+html,body{margin:0;padding:0}
+body{font-family:var(--font);color:var(--ink);letter-spacing:-.01em;line-height:var(--lh-3);font-size:var(--fs-3);font-weight:400;font-variant-numeric:tabular-nums;background:var(--bg);min-height:100vh}
+a{color:var(--brand);text-decoration:none}
+a:hover{text-decoration:underline}
+button{font-family:inherit}
+:focus-visible{outline:3px solid rgba(29,78,216,.5);outline-offset:2px;border-radius:6px}
+.top{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.9);backdrop-filter:blur(16px) saturate(140%);-webkit-backdrop-filter:blur(16px) saturate(140%);border-bottom:1px solid var(--line)}
+.top-in{max-width:var(--max);margin:0 auto;height:var(--top-h);padding:0 20px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{display:flex;align-items:center;gap:10px;min-width:0;color:var(--ink);text-decoration:none}
+.brand:hover{text-decoration:none}
+.brand-mark{width:36px;height:36px;border-radius:var(--card-r-sm);display:grid;place-items:center;font-size:var(--fs-2);font-weight:800;color:#fff;background:linear-gradient(155deg,#1e3a8a,#0f1e3d);flex:0 0 auto}
+.brand-txt h1{margin:0;font-size:var(--fs-2);font-weight:700;letter-spacing:-.03em;white-space:nowrap}
+.brand-txt p{margin:1px 0 0;font-size:var(--fs-4);font-weight:400;color:var(--ink-3);white-space:nowrap}
+.top-state{display:flex;align-items:center;gap:6px}
+.pill{display:inline-flex;align-items:center;gap:6px;font-size:var(--fs-4);font-weight:600;color:var(--ink-2);background:var(--surface);border:var(--card-bd);border-radius:999px;padding:0 11px;height:36px;white-space:nowrap}
+.mini{cursor:pointer;border:1px solid var(--line-strong);background:var(--surface);color:var(--ink-2);font-size:var(--fs-4);font-weight:600;padding:0 12px;height:36px;border-radius:var(--ctl-r);display:inline-flex;align-items:center;justify-content:center;gap:5px;white-space:nowrap;text-decoration:none}
+.mini:hover{border-color:var(--key-bd);color:var(--brand-ink);text-decoration:none}
+.wrap{max-width:var(--max);margin:0 auto;padding:18px 16px 64px}
+.card{background:var(--card-bg);border:var(--card-bd);border-radius:var(--card-r);box-shadow:var(--card-shadow);padding:var(--card-pad);margin-top:var(--card-gap)}
+.card:first-child{margin-top:0}
+.hero{padding:22px 22px 18px}
+.eyebrow{margin:0 0 6px;font-size:var(--fs-4);font-weight:600;color:var(--brand-ink);letter-spacing:.01em}
+.hero h2{margin:0;font-size:var(--fs-1);font-weight:800;letter-spacing:-.03em;line-height:var(--lh-1)}
+.lead{margin:8px 0 0;font-size:var(--fs-3);font-weight:400;color:var(--ink-2);line-height:var(--lh-3);word-break:keep-all}
+.who{margin-top:14px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.who-l{font-size:var(--fs-4);font-weight:600;color:var(--ink-3);margin-right:2px}
+.who-b{font-family:inherit;cursor:pointer;font-size:var(--fs-4);font-weight:600;border:1px solid var(--line-strong);background:var(--surface);color:var(--ink-2);border-radius:999px;padding:0 12px;min-height:36px;display:inline-flex;align-items:center}
+.who-b:hover{border-color:var(--key-bd);color:var(--brand-ink)}
+.who-b[aria-pressed="true"]{background:var(--navy);color:#fff;border-color:transparent}
+.who-note{margin:8px 0 0;font-size:var(--fs-4);font-weight:400;color:var(--ink-3);line-height:var(--lh-4)}
+.catbar{display:flex;gap:6px;flex-wrap:wrap;margin:14px 0 0}
+.chip{font-family:inherit;cursor:pointer;font-size:var(--fs-4);font-weight:600;border:1px solid var(--line-strong);background:var(--surface);color:var(--ink-2);border-radius:999px;padding:0 12px;min-height:36px;display:inline-flex;align-items:center;gap:5px}
+.chip:hover{border-color:var(--key-bd);color:var(--brand-ink)}
+.chip[aria-pressed="true"]{background:var(--navy);color:#fff;border-color:transparent}
+.chip .tag{background:rgba(15,23,42,.07);color:inherit}
+.tag{display:inline-flex;align-items:center;gap:4px;font-size:var(--fs-4);font-weight:600;padding:var(--label-pad);border-radius:var(--label-r);background:var(--label-bg);color:var(--label-ink);white-space:nowrap;line-height:1.3}
+.tag.cat{background:var(--brand-soft);color:var(--brand-ink)}
+.deck{margin-top:14px}
+.bcard{background:var(--card-bg);border:1px solid var(--key-bd);border-radius:var(--card-r);box-shadow:inset 3px 0 0 var(--brand),var(--card-shadow);padding:20px 22px 18px;animation:cardIn .18s ease}
+@keyframes cardIn{from{opacity:0;transform:translateX(8px)}to{opacity:1;transform:none}}
+.bc-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.bc-idx{font-size:var(--fs-4);font-weight:600;color:var(--ink-4)}
+.bc-action{margin-top:12px;display:flex;align-items:flex-start;gap:8px;padding:10px 12px;border-radius:var(--card-r-sm);border:1px solid var(--line-2);background:var(--surface-2)}
+.bc-action.act-do{background:var(--key-bg);border-color:var(--key-bd)}
+.bc-action.act-check{background:var(--warn-bg);border-color:rgba(138,90,0,.24)}
+.bc-action.act-none{background:var(--surface-2);border-color:var(--line-2)}
+.act-badge{flex:0 0 auto;font-size:var(--fs-4);font-weight:700;padding:3px 9px;border-radius:999px;color:#fff;background:var(--ink-3);white-space:nowrap}
+.act-do .act-badge{background:var(--brand)}
+.act-check .act-badge{background:var(--warn)}
+.act-none .act-badge{background:var(--ink-4)}
+.act-text{font-size:var(--fs-3);font-weight:500;color:var(--ink);line-height:var(--lh-2);word-break:keep-all}
+.act-text b{font-weight:700;margin-right:4px}
+.bc-title{margin:14px 0 0;font-size:var(--fs-2);font-weight:700;letter-spacing:-.02em;line-height:var(--lh-2)}
+.bc-one{margin:6px 0 0;font-size:var(--fs-1);font-weight:800;letter-spacing:-.03em;line-height:var(--lh-1);color:var(--ink);word-break:keep-all}
+.bc-facts{margin:14px 0 0;border-top:1px solid var(--line-2)}
+.bc-facts > div{display:grid;grid-template-columns:84px minmax(0,1fr);gap:10px;padding:10px 0;border-bottom:1px solid var(--line-2)}
+.bc-facts dt{font-size:var(--fs-4);font-weight:600;color:var(--ink-3);line-height:var(--lh-3);padding-top:1px}
+.bc-facts dd{margin:0;font-size:var(--fs-3);font-weight:400;color:var(--ink-2);line-height:var(--lh-3);word-break:keep-all;overflow-wrap:anywhere}
+.bc-notes{margin-top:12px}
+.bc-notes-t{margin:0 0 4px;font-size:var(--fs-4);font-weight:700;color:var(--ink-3)}
+.bc-notes ul{margin:0;padding-left:17px;font-size:var(--fs-4);font-weight:400;color:var(--ink-2);line-height:var(--lh-3)}
+.bc-notes li{margin-bottom:3px;word-break:keep-all;overflow-wrap:anywhere}
+.bc-src{margin-top:14px;padding-top:12px;border-top:1px solid var(--line-2);display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}
+.bc-src-l{font-size:var(--fs-4);font-weight:600;color:var(--ink-4)}
+.bc-src a{font-size:var(--fs-4);font-weight:600;color:var(--brand-ink);border-bottom:1px solid rgba(29,78,216,.28)}
+.bc-checked{margin-left:auto;font-size:var(--fs-4);font-weight:400;color:var(--ink-4)}
+.deck-nav{margin-top:14px;display:flex;align-items:center;gap:8px}
+.btn{font-family:inherit;cursor:pointer;border:0;border-radius:var(--ctl-r);font-size:var(--fs-3);font-weight:700;min-height:48px;padding:0 16px;display:inline-flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap;text-decoration:none}
+.btn.ghost{background:var(--surface);color:var(--ink-2);border:1px solid var(--line-strong);box-shadow:var(--card-shadow-sm)}
+.btn.ghost:hover{border-color:var(--key-bd);color:var(--brand-ink)}
+.btn.acc{background:var(--brand);color:#fff;box-shadow:var(--card-shadow-sm)}
+.btn.acc:hover{background:var(--brand-2)}
+.btn:disabled{opacity:.4;cursor:default}
+.pos{margin:0 auto;font-size:var(--fs-4);font-weight:700;color:var(--ink-2);white-space:nowrap}
+.dots{margin:12px 0 0;display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+.dot{width:10px;height:10px;padding:0;border-radius:999px;border:0;background:var(--line-strong);cursor:pointer}
+.dot[aria-current="true"]{width:26px;background:var(--brand)}
+.footnote{margin:16px 0 0;font-size:var(--fs-4);font-weight:400;color:var(--ink-4);line-height:var(--lh-4);text-align:center}
+@media (max-width:640px){
+  :root{--top-h:54px;--fs-1:22px;--fs-2:16px}
+  .top-in{padding:0 12px}
+  .brand-txt p{display:none}
+  .brand-mark{width:32px;height:32px;border-radius:10px}
+  .pill{padding:0 9px;height:32px}
+  .pill.hide-m{display:none}
+  .top-btn{min-height:44px}
+  .wrap{padding:12px 12px 56px}
+  .hero{padding:18px 15px 15px}
+  .bcard{padding:16px 15px 14px}
+  .card{padding:16px 15px;border-radius:16px}
+  .bcard{border-radius:16px}
+  .bc-facts > div{grid-template-columns:72px minmax(0,1fr);gap:8px}
+  .deck-nav{gap:6px}
+  .btn{padding:0 12px}
+  .bc-checked{margin-left:0}
+}
+@media (pointer:coarse),(max-width:700px){
+  .who-b,.chip,.mini{min-height:44px}
+  .btn{min-height:52px}
+}
+@media (prefers-reduced-motion: reduce){*{animation-duration:.001ms !important;transition-duration:.001ms !important}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="../" aria-label="온달 허브로 돌아가기">
+      <span class="brand-mark" aria-hidden="true">온</span>
+      <span class="brand-txt"><h1>군인 혜택</h1><p>온달 허브 · 한 장씩 넘겨 보는 혜택</p></span>
+    </a>
+    <div class="top-state">
+      <span class="pill hide-m">기준일 2026.12.19</span>
+      <a class="mini top-btn" href="../">허브로 ↗</a>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="card hero" aria-labelledby="pageTitle">
+    <p class="eyebrow">온달 허브 · 군인 혜택</p>
+    <h2 id="pageTitle">군인 혜택, 한 장씩 넘겨보기</h2>
+    <p class="lead">자기개발·저축·주거·건강·생활·보훈 15가지를 혜택 1개 = 카드 1장으로 정리했습니다. 넘기면 다음 혜택이 나오고, 카드마다 <b>지금 내가 할 일</b>이 한 줄로 보입니다. 금액·시기·자격은 아래 공식 출처에서 확인했고 <b>기준일은 2026-12-19</b>입니다.</p>
+    <div class="who" role="group" aria-label="내 신분 선택">
+      <span class="who-l">내 신분</span>
+      <button type="button" class="who-b" data-status="officer" aria-pressed="true">현역 간부</button>
+      <button type="button" class="who-b" data-status="soldier" aria-pressed="false">현역 병</button>
+      <button type="button" class="who-b" data-status="veteran" aria-pressed="false">전역 예정·제대</button>
+    </div>
+    <p class="who-note">신분을 바꾸면 각 카드의 ‘지금 내가 할 일’이 바뀝니다. 선택과 현재 카드 위치는 이 브라우저에만 저장됩니다.</p>
+  </section>
+
+  <nav class="catbar" id="catBar" aria-label="혜택 분류"></nav>
+
+  <section class="deck" id="deck" aria-live="polite" aria-atomic="true"></section>
+
+  <div class="deck-nav">
+    <button type="button" class="btn ghost" id="prevBtn" aria-label="이전 혜택">← 이전</button>
+    <span class="pos" id="pos">1 / 15</span>
+    <button type="button" class="btn acc" id="nextBtn" aria-label="다음 혜택">다음 혜택 →</button>
+  </div>
+  <div class="dots" id="dots" aria-label="혜택 바로가기"></div>
+
+  <p class="footnote">금액·신청기간·자격은 바뀔 수 있습니다. 신청 전 각 카드의 공식 출처 원문을 확인하세요.<br />공식 출처 확인일 2026-12-19 · 온달 허브</p>
+</main>
+
+<script>
+(function () {
+  'use strict';
+  var LS_POS = 'ondalBenefits.pos.v1';
+  var LS_STATUS = 'ondalBenefits.status.v1';
+  var STATUS_LABEL = { officer: '현역 간부', soldier: '현역 병', veteran: '전역 예정·제대' };
+  var STATUSES = ['officer', 'soldier', 'veteran'];
+  var CATS = ['자기개발·교육', '저축·주거', '건강', '생활·복지', '보훈·전역'];
+
+  function act(doTxt, checkTxt, noneTxt) { return { officer: null, soldier: null, veteran: null }; }
+
+  var ITEMS = [
+    {
+      id: 'ebook', cat: '자기개발·교육',
+      title: '맞춤형 e북 지원 (병 자기개발비 개편)',
+      one: '연 최대 64,000원 · 80% 지원',
+      who: '복무 중인 현역병(육군·해군·공군·해병대, 국직·카투사·상근예비역 포함)',
+      benefit: '전자책 구매·정기구독, 학습용 종이책 구매 비용의 80%(본인부담 20%)를 연 1인당 최대 64,000원까지 지원. 장병e음 제휴매장(알라딘·교보문고·예스24·밀리의 서재)에서 살 때 바로 적용됩니다.',
+      how: '장병e음(mosp.mnd.go.kr 또는 앱) > 맞춤형 e북 > 제휴매장 선택 > 상품 구매. 2026년 지원기간은 1.19~11.30이었고 예산 소진 시 조기 마감됩니다.',
+      notes: [
+        '2026년부터 기존 병 자기개발비용 지원(연 최대 12만원, 자격증 응시료·강의료 등)은 폐지되고 맞춤형 e북 지원으로 개편됐습니다.',
+        '지원 대상 상품인지 확인한 뒤 장병e음에서 결제해야 지원됩니다. 일반 서점에서 산 뒤 영수증만 내면 지원되지 않습니다.'
+      ],
+      src: [
+        { n: '국방부 · 자기개발', u: 'https://mnd.go.kr/mnd/292/subview.do' },
+        { n: '장병e음', u: 'https://mosp.mnd.go.kr' }
+      ],
+      act: {
+        officer: { t: 'none', txt: '병 대상 — 간부는 장병e음 복지서비스만 이용' },
+        soldier: { t: 'check', txt: '2026년 접수 종료 — 2027년 공지·잔여 예산 확인' },
+        veteran: { t: 'none', txt: '복무 중인 병 대상 — 전역 후에는 해당 없음' }
+      }
+    },
+    {
+      id: 'remote', cat: '자기개발·교육',
+      title: '군 e-러닝 · 대학 원격강좌 학점취득',
+      one: '학기당 6학점 · 수강료 80% 지원',
+      who: '복무 중인 현역병 — 소속 대학에서 개설한 원격강좌를 수강하는 경우',
+      benefit: '소속 대학 원격강좌로 학기당 최대 6학점(연간 12학점)까지 학점 취득. 수강료의 80%를 국가가 지원하고 본인은 20%만 부담합니다. 어학·자격증·취업 분야 군 e-러닝 콘텐츠 1만여 개도 무료로 제공됩니다.',
+      how: '장병e음 > 군 e러닝 > 대학 학점취득 원격강좌에서 학기 시작 전 수강 신청. 군 복무 경험 학점인정 참여대학(2024년 82개)도 별도 운영됩니다.',
+      notes: [
+        '수강 신청 일정은 학사일정(1월·7월 안내, 2월·8월 신청)에 맞춰 진행됩니다.',
+        '입대 전 소속 대학이 원격강좌 참여대학인지 먼저 확인하세요.'
+      ],
+      src: [
+        { n: '국방부 · 자기개발', u: 'https://mnd.go.kr/mnd/292/subview.do' }
+      ],
+      act: {
+        officer: { t: 'none', txt: '병 대상 — 간부는 해당 없음' },
+        soldier: { t: 'do', txt: '다음 학기 개강 전 장병e음 > 군 e러닝에서 신청' },
+        veteran: { t: 'none', txt: '복무 중인 병 대상' }
+      }
+    },
+    {
+      id: 'entrust', cat: '자기개발·교육',
+      title: '군 위탁교육 (학위과정)',
+      one: '학위과정 등록금 등 국가 지원',
+      who: '장기복무 현역군인(사관생도 포함) 중 각 군 전형과 교육기관 시험에 합격해 군위탁생으로 임명된 사람. 준사관·부사관은 각 군 참모총장이 임명합니다.',
+      benefit: '입학금·등록금 등 수학에 필요한 경비를 국가가 지급합니다. 국내외 전문학사·학사·석사·박사 등 학위과정과 능력개발교육(국내 주·야간 대학, 국방대 야간대학원, 사이버대학 등)이 대상이며, 국외 위탁생은 왕복항공료·체재비 등이 추가로 지급될 수 있습니다.',
+      how: '각 군 본부의 연간 위탁교육 선발계획 확인 → 각 군 전형과 교육기관 입학시험 합격 → 국방부장관 임명. 선발 공고는 전형 실시 30일 전까지, 각 군은 매년 4월 30일까지 다음 연도 교육계획을 국방부에 제출합니다.',
+      notes: [
+        '수학 후 정해진 복무 의무(가산복무)가 붙고, 중도 해임·성적 미달·학위 미취득 시 지급 경비를 반납해야 할 수 있습니다.',
+        '동일 수준의 학위를 이미 가진 사람은 원칙적으로 선발 대상에서 빠집니다(국방부장관 승인 예외 있음).'
+      ],
+      src: [
+        { n: '군위탁생규정 (국가법령정보센터)', u: 'https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EA%B5%B0%EC%9C%84%ED%83%81%EC%83%9D%EA%B7%9C%EC%A0%95' },
+        { n: '군 위탁교육 관리 훈령', u: 'https://www.law.go.kr/%ED%96%89%EC%A0%95%EA%B7%9C%EC%B9%99/%EA%B5%B0%20%EC%9C%84%ED%83%81%EA%B5%90%EC%9C%A1%20%EA%B4%80%EB%A6%AC%20%ED%9B%88%EB%A0%B9' }
+      ],
+      act: {
+        officer: { t: 'check', txt: '각 군 본부 위탁교육 선발계획·지원 자격 확인' },
+        soldier: { t: 'none', txt: '장기복무 현역군인 대상 — 의무복무 병은 해당 없음' },
+        veteran: { t: 'none', txt: '현역 장기복무자 대상 — 전역 후엔 제대군인 위탁교육' }
+      }
+    },
+    {
+      id: 'cert', cat: '자기개발·교육',
+      title: '군내 국가기술자격 검정',
+      one: '군에서 연중 국가기술자격 검정',
+      who: '복무 중인 장병',
+      benefit: '국가기술자격법령에 따라 군이 검정권한을 위탁받아 연중 국가기술자격 검정을 실시합니다. 국가기술자격 필기시험 면제가 가능한 군 교육훈련과정을 추가하고, 직무분야별 군 경력 인정범위도 넓히고 있습니다.',
+      how: '소속 부대·각 군 본부의 국가기술자격 검정 일정과 응시 분야를 확인하세요. 응시료·집체교육 지원 여부와 범위는 각 군·부대 지침에 따라 다릅니다.',
+      notes: [
+        '군 우수 직무분야 자격 취득 지원과 사이버지식정보방 e-러닝 학습 콘텐츠가 함께 제공됩니다.',
+        '기존 병 자기개발비용 지원처럼 개인 응시료를 환급하는 제도는 2026년부터 폐지됐습니다 — 응시료 지원은 부대·각 군 지침으로 확인하세요.'
+      ],
+      src: [
+        { n: '국방부 · 자기개발', u: 'https://mnd.go.kr/mnd/292/subview.do' }
+      ],
+      act: {
+        officer: { t: 'check', txt: '각 군 국가기술자격 검정 일정·응시 분야 확인' },
+        soldier: { t: 'check', txt: '각 군 국가기술자격 검정 일정·응시 분야 확인' },
+        veteran: { t: 'none', txt: '복무 중 장병 대상' }
+      }
+    },
+    {
+      id: 'savings', cat: '저축·주거',
+      title: '장병내일준비적금',
+      one: '연 5% 이자 + 원금 100% 매칭',
+      who: '국방부(현역병·상근예비역), 법무부(대체복무요원), 병무청(사회복무요원) — 병 급여·복무관리 체계를 적용받는 사람. 잔여 복무기간 1개월 이상이면 가입할 수 있습니다.',
+      benefit: '1인 2계좌(같은 은행 불가), 계좌별 월 30만원·개인별 월 55만원까지 납입(2025년 1월부터, 5만원 단위·중도 변경 불가). 은행이자 연 5% 수준에 이자소득 비과세, 전역 시 만기 해지하면 납입 원금의 100%에 해당하는 매칭지원금을 정부가 추가로 줍니다.',
+      how: '나라사랑포털 앱에서 가입자격확인서 발급 → 비대면 가입 또는 은행 방문(신분증·나라사랑카드 지참). 전역(소집해제) 시 만기 해지하고, 지원금은 해지 다음 달 25일 지급됩니다.',
+      notes: [
+        '만기 전 중도해지하면 비과세 혜택과 정부지원금을 받을 수 없습니다.',
+        '복무 중 간부·사회복무요원으로 신분이 바뀌면 적금 만기일과 소집해제일까지 유지한 뒤 해지해야 혜택이 유지됩니다.'
+      ],
+      src: [
+        { n: '국방부 · 장병내일준비적금', u: 'https://mnd.go.kr/mnd/288/subview.do' },
+        { n: '병무청 · 장병내일준비적금 안내', u: 'https://www.mma.go.kr/board/boardView.do?gesipan_id=2&gsgeul_no=1518779&jbc_gonggibodo=0' }
+      ],
+      act: {
+        officer: { t: 'none', txt: '현역병·상근예비역·대체·사회복무요원 전용 — 간부 제외' },
+        soldier: { t: 'do', txt: '잔여 복무 1개월 이상이면 나라사랑포털 앱에서 가입' },
+        veteran: { t: 'none', txt: '복무 중 가입·전역 시 만기 해지' }
+      }
+    },
+    {
+      id: 'housing', cat: '저축·주거',
+      title: '군 간부 전세자금대출 (민간주택임대자금 지원)',
+      one: '최대 5억원 · 국방부 이자지원',
+      who: '부동산 중개업소를 통해 주택임대차계약을 체결하고 관리부대로부터 대출추천을 받은 군 간부(서울보증보험 개인금융신용보험증권 발급 가능자).',
+      benefit: '국방부 군 주거지원 사업(민간주택임대자금 지원)에 따른 협약은행(KB국민·하나) 전세자금대출. KB 군 간부 전세자금대출은 기본+추가 합계 최대 5억원 이내(임차보증금의 100% 이내 등), 기간 3년 이내(연장 가능)이며 국방부가 정한 지원기간 동안 국방부가 이자를 부담합니다.',
+      how: '국방인사정보체계 > 주거관리 > 전·월세대부 신청 → 관리부대 심의·추천서 발급 → 은행 제출·대출 실행.',
+      notes: [
+        '전역·전출·자가보유 등 이자지원 중단사유가 생기면 이후 이자는 본인이 부담합니다.',
+        '관사 입주 가능자, 다른 관리부대로부터 관사·민간주택임대자금을 지원받은 사람 등은 제한될 수 있습니다.'
+      ],
+      src: [
+        { n: 'KB국민은행 · KB 군 간부 전세자금대출', u: 'https://obank.kbstar.com/quics?QSL=F&cc=b104363:b104516&isNew=N&page=C103507&prcode=LN20000140' },
+        { n: '국방부 · 군 주거지원 사업 운영 훈령', u: 'https://www.law.go.kr/LSW/admRulLsInfoP.do?admRulSeq=2100000279850' }
+      ],
+      act: {
+        officer: { t: 'check', txt: '무주택·부대 추천 요건 확인 — 국방인사정보체계 주거관리' },
+        soldier: { t: 'none', txt: '군 간부 대상 — 병은 해당 없음' },
+        veteran: { t: 'none', txt: '현역 간부 대상 — 전역 시 이자지원 중단' }
+      }
+    },
+    {
+      id: 'credit', cat: '저축·주거',
+      title: '군 복무 크레딧 (국민연금 가입기간 추가 산입)',
+      one: '가입기간 최대 12개월 추가',
+      who: '2008년 1월 1일 이후 입대해 6개월 이상 복무한 현역병·전환복무자·상근예비역·사회복무요원. 복무기간이 군인연금·공무원연금 등에 이미 산입되면 제외됩니다(간부 해당 없음).',
+      benefit: '실제 복무기간을 국민연금 가입기간에 최대 12개월까지 추가로 산입합니다(2026년 1월 1일 이후 복무를 마친 경우, 이전에는 6개월). 본인 부담금은 없고 재원은 국가가 전부 부담합니다.',
+      how: '별도 신청은 없습니다. 노령연금을 청구할 때 국민연금공단이 병적 기록을 확인해 반영합니다. 기록이 확인되지 않으면 병적증명서를 국민연금공단 지사에 제출하세요.',
+      notes: [
+        '노령연금 기본연금액 산정에만 반영되고, 장애연금·유족연금·반환일시금 산정에는 쓰이지 않습니다.',
+        '2026년 10월 20일 개정 국민연금법(2027년 1월 1일 시행)에 따라 2027년 이후 복무를 마치면 복무기간 전체가 인정됩니다.'
+      ],
+      src: [
+        { n: '국민연금법 제18조 (국가법령정보센터)', u: 'https://www.law.go.kr/LSW/lsLinkCommonInfo.do?chrClsCd=010202&lsJoLnkSeq=1031160883' }
+      ],
+      act: {
+        officer: { t: 'none', txt: '군인연금 가입기간에 산입되는 간부는 제외' },
+        soldier: { t: 'check', txt: '별도 신청 없음 — 노령연금 청구 시 최대 12개월 산입' },
+        veteran: { t: 'check', txt: '노령연금 청구 시 국민연금공단이 확인·산입' }
+      }
+    },
+    {
+      id: 'checkup', cat: '건강',
+      title: '건강검진 (군 건강검진 · 국가 일반건강검진)',
+      one: '현역병 상병검진 · 간부 매년 검진',
+      who: '현역병: 상병 진급 예정일 3개월 전~상병 진급일 후 3개월 사이에 상병건강검진. 대령 이하 간부: 국민건강보험법에 따라 매년 건강검진. 장군·항공조종사는 별도 검진.',
+      benefit: '군보건의료법에 따라 전역·퇴직 전까지 1회 이상 건강검진을 시행합니다. 국가 일반건강검진은 2년마다 출생연도 짝·홀수 해에 실시 — 1996년생은 2026년(짝수년)이 대상 해이고 검진기간은 1.1~12.31입니다.',
+      how: '간부·일반검진: 국민건강보험공단 ‘건강검진 대상 조회’(건강보험25시 앱, 1577-1000) → 검진기관 예약 → 신분증 지참 후 수검. 현역병: 부대 의무대·군병원 일정에 따라 상병건강검진.',
+      notes: [
+        '현역병 상병건강검진은 사단급 부대 의무대 또는 군병원에서 실시하고, 정밀검사가 필요하면 군병원에서 다시 검사합니다.',
+        '간부가 민간 검진기관에서 시행하면 그 비용은 본인이 부담합니다(군 건강증진업무 훈령).'
+      ],
+      src: [
+        { n: '국방부 · 군 건강증진업무 훈령', u: 'https://www.law.go.kr/%ED%96%89%EC%A0%95%EA%B7%9C%EC%B9%99/%EA%B5%B0%20%EA%B1%B4%EA%B0%95%EC%A6%9D%EC%A7%84%20%EC%97%85%EB%AC%B4%20%ED%9B%88%EB%A0%B9' },
+        { n: '국민건강보험공단 · 일반건강검진', u: 'https://www.nhis.or.kr/nhis/healthin/wbhaca04500m01.do' }
+      ],
+      act: {
+        officer: { t: 'do', txt: '2026년(짝수년) 검진 대상 — 12.31 전 검진기관 예약·수검' },
+        soldier: { t: 'check', txt: '상병 진급 전후 3개월 내 상병건강검진 — 부대 의무대 안내 확인' },
+        veteran: { t: 'check', txt: '국가 일반건강검진 대상 조회 — 공단 1577-1000' }
+      }
+    },
+    {
+      id: 'civil', cat: '건강',
+      title: '민간병원 진료비 지원 (자율진료비)',
+      one: '본인부담 최대 80% · 100만원 한도',
+      who: '현역병·상근예비역·군간부후보생 — 군보건의료법 시행령 제13조의 ‘현역병등’',
+      benefit: '위탁치료 승인 없이 본인이 선택해 민간의료기관 외래진료를 받으면, 의료기관별 공제금액을 뺀 본인부담금의 최대 80%를 지원합니다. 개인별 복무기간 중 한도는 100만원입니다.',
+      how: '진료 후 장병e음 앱에서 진료비를 청구합니다(진료비 계산서·영수증 등 제출). 진료 사실·내용·비용을 확인할 수 있는 서류는 진료일부터 3년 이내에 제출해야 합니다.',
+      notes: [
+        '치과·한방과 진료, 상급종합병원 진료, 위탁치료 대상은 자율진료비에서 제외됩니다.',
+        '의원·병원급 2만원, 종합병원급 3만원 미만 본인부담금은 지원되지 않습니다.'
+      ],
+      src: [
+        { n: '군보건의료에 관한 법률 시행령 제13조', u: 'https://www.law.go.kr/LSW/lsLinkCommonInfo.do?chrClsCd=010202&lsJoLnkSeq=1031375859' }
+      ],
+      act: {
+        officer: { t: 'none', txt: '현역병·상근예비역·군간부후보생 대상' },
+        soldier: { t: 'check', txt: '민간병원 진료 후 장병e음 앱에서 청구 — 최대 100만원' },
+        veteran: { t: 'none', txt: '복무 중인 현역병등 대상' }
+      }
+    },
+    {
+      id: 'telecom', cat: '생활·복지',
+      title: '통신 요금 20% 할인 (현역병)',
+      one: '월정액 20% 할인',
+      who: '복무 중인 현역병(입대 예정자 포함)·대체복무요원. 직업군인(장교·부사관·후보생 등)은 가입할 수 없습니다(SKT·KT 안내).',
+      benefit: '대상 요금제의 월정액 20% 할인. SKT는 입대 30일 전부터 전역월 말일까지, 월정액 39,000원 이상이면 일과 시간 외 매일 5GB 데이터를 추가로 줍니다. LG U+는 서류로 현역 병사임을 확인한 날부터 전역일 다음 달까지 할인합니다. KT는 Y군인 등 일부 요금제의 신규 가입이 제한돼 있습니다.',
+      how: '각 통신사 공식 안내에서 복무 확인 서류(입영통지서·복무확인서·병적증명서·주민등록초본 등)를 제출해 신청합니다. 본인 명의 1회선만 가능합니다.',
+      notes: [
+        '대상 요금제가 정해져 있고 통신사마다 다릅니다 — 신청 전 본인 요금제가 대상인지 확인하세요.',
+        '선택약정·결합할인 등 다른 할인과의 중복 적용 여부는 통신사마다 다릅니다.'
+      ],
+      src: [
+        { n: 'SKT · 군인 할인제도', u: 'https://www.tworld.co.kr/poc/html/product/ATS3.3.1T.14.html' },
+        { n: 'LG U+ · 현역병사혜택', u: 'https://www.lguplus.com/benefit-uplus/price-discount/B400000017' },
+        { n: 'KT · 군인·복지 혜택', u: 'https://product.kt.com/benefit/membership/web/benefit.html' }
+      ],
+      act: {
+        officer: { t: 'none', txt: '현역병·대체복무요원 대상 — 직업군인(장교·부사관) 제외' },
+        soldier: { t: 'do', txt: '복무 확인 서류를 통신사 공식 안내에서 제출해 신청' },
+        veteran: { t: 'none', txt: '복무 중인 현역병 대상' }
+      }
+    },
+    {
+      id: 'air', cat: '생활·복지',
+      title: '항공 국내선 할인',
+      one: '국내선 10% 안팎 (항공사별)',
+      who: '항공사마다 다릅니다. 대한항공·아시아나·에어부산·제주항공은 단기하사 이하 의무복무사병(휴가 여행 등), 진에어는 국방부 소속 군장병·공무원·군무원, 티웨이는 현역 군인(사관생도·후보생 포함)·군무원 등이 대상입니다.',
+      benefit: '대한항공·아시아나·에어부산·제주항공 국내선 10%(일반석 정상운임 기준), 진에어 국내선 10%, 티웨이 국내선 주말·성수기 10%·비수기 25%, 국제선 비수기 7%.',
+      how: '예매 때 군인 할인 적용을 요청하고, 탑승 당일 휴가증·외출증 등 증빙 원본을 제시합니다. 정상운임 기준 할인이라 일반 특가 항공권보다 비쌀 수 있으니 두 가격을 비교하세요.',
+      notes: [
+        '항공사별 대상·운임·적용 기간이 다르고 수시로 바뀝니다 — 예약 전 항공사 공식 홈페이지에서 확인하세요.',
+        '대한항공·아시아나 등 일부 항공사는 온라인 예약에서 할인 선택이 안 될 수 있어 전화·카운터 확인이 필요합니다.'
+      ],
+      src: [
+        { n: '국방부 · 병사 할인 혜택 정보 (공공데이터포털)', u: 'https://www.data.go.kr/data/15083053/fileData.do' },
+        { n: '군인공제회 · 2026년 군인 할인 혜택', u: 'https://m.blog.naver.com/withmmaa/224339196565' }
+      ],
+      act: {
+        officer: { t: 'check', txt: '티웨이 등 현역 군인 대상 노선·운임 조건 확인' },
+        soldier: { t: 'check', txt: '휴가증 원본 지참 — 항공사별 대상·운임 조건 확인' },
+        veteran: { t: 'check', txt: '항공사별 전역증·대상 조건 확인(전역 당일 한정 등)' }
+      }
+    },
+    {
+      id: 'stay', cat: '생활·복지',
+      title: '군 휴양시설 (호텔·콘도)',
+      one: '객실 20% 우선 배정 · 평일 30% 할인',
+      who: '국군복지포털 회원(현역 군인·군무원·전역군인 등, 시설별 상이). 현역병 전용 객실은 현역병 본인과 배우자·직계 존·비속이 이용합니다.',
+      benefit: '국군복지단 직영(서귀포호텔, 화진포·청간정·송정·대천 콘도)과 민영 제휴(한화·금호·소노·켄싱턴 등) 휴양시설을 이용할 수 있습니다. 현역 이용 객실의 20%를 병사와 가족에게 우선 배정하고, 현역병 본인이 투숙하면 성수기(7.1~8.31)를 뺀 직영시설 평일 객실을 30% 할인합니다.',
+      how: '국군복지포털(welfare.mil.kr) 홈페이지·앱에서 ‘현역병 회원가입’ 후 현역병 전용 객실을 예약합니다. 직영 시설은 이용일 30일 전~8일 전, 민영 시설은 30일 전~22일 전에 신청합니다.',
+      notes: [
+        '1회 숙박 기간(주말 2박 3일·비수기 평일 4박 5일 등)과 기간별 이용 횟수 제한이 있습니다.',
+        '요금·잔여 객실은 예약 화면에서 확인하세요. 가족은 가족관계 증빙서류·신분증 또는 국방가족 모바일증명을 제시합니다.'
+      ],
+      src: [
+        { n: '국방부 · 휴양시설 이용', u: 'https://www.mnd.go.kr/mnd/294/subview.do' },
+        { n: '국군복지포털', u: 'https://www.welfare.mil.kr/' }
+      ],
+      act: {
+        officer: { t: 'do', txt: '국군복지포털 회원가입 후 호텔·콘도 예약' },
+        soldier: { t: 'do', txt: '국군복지포털 현역병 가입 → 현역병 전용 객실 예약' },
+        veteran: { t: 'check', txt: '제대군인 회원 자격·이용 가능 시설 확인' }
+      }
+    },
+    {
+      id: 'narasarang', cat: '생활·복지',
+      title: '나라사랑카드',
+      one: '발급 무료 · 급여계좌 + 체크카드',
+      who: '병역판정검사를 받은 남성(1988년 이후 출생). 입대 전·복무 중·전역 후 모두 발급받을 수 있습니다.',
+      benefit: '병역증·전역증 전자 탑재, 군 급여 입금 계좌, 체크카드(PX·편의점·통신비·대중교통·배달 등 할인 — 은행별 상이), 병 상해보험 등 은행 특화 서비스(하나·IBK·신한)를 제공합니다. 발급 비용과 연회비는 없습니다.',
+      how: '지방병무청·훈련소·은행 지점·카드사 인터넷에서 신규 발급합니다. 군 급여를 받을 은행은 국방급여포털(dpis.mnd.go.kr)에서 신청합니다.',
+      notes: [
+        '카드 할인 혜택은 IBK·신한·하나 등 발급 은행마다 다르고 조건·기간이 바뀔 수 있습니다.',
+        '은행별 혜택은 나라사랑포털 또는 각 은행 나라사랑카드 안내에서 확인하세요.'
+      ],
+      src: [
+        { n: '군인공제회C&C · 나라사랑카드', u: 'https://www.mmaacnc.or.kr/user/content/view.do?sn=17' },
+        { n: 'IBK나라사랑카드', u: 'https://narasarang.ibk.co.kr/' }
+      ],
+      act: {
+        officer: { t: 'check', txt: '미발급이면 지방병무청·은행에서 무료 발급, 은행별 혜택 확인' },
+        soldier: { t: 'check', txt: '발급 무료 — PX·편의점 할인 등 은행별 혜택 확인' },
+        veteran: { t: 'check', txt: '전역 후에도 소지·재발급 가능 — 은행별 혜택 확인' }
+      }
+    },
+    {
+      id: 'veteran', cat: '보훈·전역',
+      title: '제대군인 지원 (취업·교육)',
+      one: '교육비 150만원 · 전직지원금',
+      who: '5년 이상 복무하고 장교·준사관·부사관으로 전역한 사람(중기 5~10년 미만, 장기 10년 이상). 의무복무 제대군인은 경상이자·취업맞춤특기병·저소득·모범장병 등 우선지원 대상입니다.',
+      benefit: '직업능력개발 교육비 1인당 150만원 한도(전역 후 3년 이내, 자부담 20%) / 전문교육기관 위탁교육 평생 3과정(일반 120만원·4차산업 180만원 한도, 자부담 10%) / 사이버교육 월 3과목·연 12과목 / 전직지원금(중기 월 58만원·장기 월 81만원, 최장 6개월 — 군인연금 비대상·전역 후 6개월 이내 실업자) / 취업 상담·알선·창업 지원.',
+      how: '제대군인지원센터(vnet.go.kr) 회원가입과 주소지 관할 보훈(지)청 제대군인 등록(방문·우편·정부24) 후 상담(1666-9279)을 받고 신청합니다.',
+      notes: [
+        '교육비·전직지원금 모두 사전 상담과 제대군인 등록이 필요합니다.',
+        '전직지원금은 전역 후 6개월이 지나 신청하면 받을 수 없습니다.'
+      ],
+      src: [
+        { n: '국가보훈부 · 교육훈련 지원', u: 'https://www.mpva.go.kr/mpva/contents.do?key=138' },
+        { n: '제대군인지원센터 · 위탁교육', u: 'https://www.vnet.go.kr/edc/EdcCnsg001.do' }
+      ],
+      act: {
+        officer: { t: 'check', txt: '5년 이상 복무면 전역 전 vnet 가입·전직기본교육 확인' },
+        soldier: { t: 'check', txt: '우선지원 대상(경상이자·취업맞춤특기병·저소득·모범장병) 여부 확인' },
+        veteran: { t: 'do', txt: 'vnet·보훈청 제대군인 등록 후 상담(1666-9279)' }
+      }
+    },
+    {
+      id: 'honor', cat: '보훈·전역',
+      title: '국가유공·보훈 등록',
+      one: '등록 후 보상금·의료·교육 지원',
+      who: '전투·직무수행·교육훈련 중 상이를 입고 전역한 전상·공상군경(상이등급 1~7급), 전몰·순직군경 유족, 무공·보국수훈자, 4·19혁명 유공자 등. 직무수행·교육훈련 중 단순사고·질병은 보훈보상대상자로 등록합니다.',
+      benefit: '보훈대상자로 등록되면 보상금(보훈급여), 의료·교육·취업 지원 등을 받습니다. 지원 내용과 금액은 대상·상이등급에 따라 다릅니다.',
+      how: '주소지 관할 보훈(지)청 보상과에 등록신청(방문·우편). 등록신청서, 병적증명서·전역증, 가족관계 증명서, 사진 등이 필요합니다. 처리기간은 전몰·전상·순직·공상군경 등 20일, 무공·보국수훈자 등 14일이며 요건 확인·보훈심사·신체검사 기간은 별도입니다.',
+      notes: [
+        '등록은 본인 또는 유족이 직접 신청해야 시작됩니다. 요건을 입증할 책임은 신청인에게 있습니다.',
+        '병상일지·진단서·복무기록 등 상이·공로를 입증할 자료를 미리 모아 두세요.'
+      ],
+      src: [
+        { n: '국가보훈부 · 국가유공자 및 가족 등록신청', u: 'https://www.mpva.go.kr/mpva/contents.do?key=106' },
+        { n: '국가보훈부 · 대상요건', u: 'https://www.mpva.go.kr/mpva/contents.do?key=105' }
+      ],
+      act: {
+        officer: { t: 'check', txt: '본인·가족 중 전몰·전상·공상·무공·보국 해당 여부 확인' },
+        soldier: { t: 'check', txt: '본인·가족 중 전몰·전상·공상·무공·보국 해당 여부 확인' },
+        veteran: { t: 'check', txt: '본인·가족 중 전몰·전상·공상·무공·보국 해당 여부 확인' }
+      }
+    }
+  ];
+
+  var status = 'officer';
+  var pos = 0;
+  var filter = '전체';
+  try { var st = localStorage.getItem(LS_STATUS); if (STATUSES.indexOf(st) >= 0) status = st; } catch (e) {}
+  try { var ps = parseInt(localStorage.getItem(LS_POS), 10); if (!isNaN(ps) && ps >= 0) pos = ps; } catch (e) {}
+
+  function esc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+  function list() { return filter === '전체' ? ITEMS : ITEMS.filter(function (i) { return i.cat === filter; }); }
+  function clampPos() { var l = list(); if (pos < 0) pos = 0; if (pos > l.length - 1) pos = l.length - 1; }
+  function save() { try { localStorage.setItem(LS_POS, String(pos)); localStorage.setItem(LS_STATUS, status); } catch (e) {} }
+
+  var ACT_LABEL = { do: '신청', check: '확인', none: '해당 없음' };
+  var ACT_CLS = { do: 'act-do', check: 'act-check', none: 'act-none' };
+
+  function renderCatBar() {
+    var box = document.getElementById('catBar');
+    var cats = ['전체'].concat(CATS);
+    box.innerHTML = cats.map(function (c) {
+      var n = c === '전체' ? ITEMS.length : ITEMS.filter(function (i) { return i.cat === c; }).length;
+      return '<button type="button" class="chip" data-cat="' + esc(c) + '" aria-pressed="' + (filter === c) + '">' + esc(c) + ' <span class="tag">' + n + '</span></button>';
+    }).join('');
+    Array.prototype.forEach.call(box.querySelectorAll('.chip'), function (b) {
+      b.addEventListener('click', function () {
+        filter = b.getAttribute('data-cat'); pos = 0; save(); render();
+      });
+    });
+  }
+  function renderDots() {
+    var box = document.getElementById('dots');
+    var l = list();
+    box.innerHTML = l.map(function (it, i) {
+      return '<button type="button" class="dot" data-jump="' + i + '" aria-label="' + (i + 1) + '번째 혜택: ' + esc(it.title) + '"' + (i === pos ? ' aria-current="true"' : '') + '></button>';
+    }).join('');
+    Array.prototype.forEach.call(box.querySelectorAll('.dot'), function (b) {
+      b.addEventListener('click', function () { pos = parseInt(b.getAttribute('data-jump'), 10) || 0; save(); render(); });
+    });
+  }
+  function render() {
+    clampPos();
+    var l = list();
+    var it = l[pos];
+    var globalIdx = 0;
+    for (var i = 0; i < ITEMS.length; i++) if (ITEMS[i].id === it.id) { globalIdx = i; break; }
+    var a = it.act[status];
+    var actCls = ACT_CLS[a.t] || 'act-none';
+    var deck = document.getElementById('deck');
+    deck.innerHTML =
+      '<article class="bcard" data-id="' + esc(it.id) + '">' +
+        '<div class="bc-top"><span class="tag cat">' + esc(it.cat) + '</span><span class="bc-idx">' + (globalIdx + 1) + ' / ' + ITEMS.length + (filter === '전체' ? '' : ' · ' + esc(filter)) + '</span></div>' +
+        '<div class="bc-action ' + actCls + '"><span class="act-badge">' + ACT_LABEL[a.t] + '</span><span class="act-text"><b>지금 내가 할 일</b>' + esc(a.txt) + '</span></div>' +
+        '<h3 class="bc-title">' + esc(it.title) + '</h3>' +
+        '<p class="bc-one">' + esc(it.one) + '</p>' +
+        '<dl class="bc-facts">' +
+          '<div><dt>대상</dt><dd>' + esc(it.who) + '</dd></div>' +
+          '<div><dt>혜택</dt><dd>' + esc(it.benefit) + '</dd></div>' +
+          '<div><dt>방법·시기</dt><dd>' + esc(it.how) + '</dd></div>' +
+        '</dl>' +
+        '<div class="bc-notes"><p class="bc-notes-t">확인할 조건</p><ul>' + it.notes.map(function (n) { return '<li>' + esc(n) + '</li>'; }).join('') + '</ul></div>' +
+        '<div class="bc-src"><span class="bc-src-l">공식 출처</span>' +
+          it.src.map(function (s) { return '<a href="' + esc(s.u) + '" target="_blank" rel="noopener">' + esc(s.n) + ' ↗</a>'; }).join('') +
+          '<span class="bc-checked">확인일 2026-12-19</span>' +
+        '</div>' +
+      '</article>';
+    document.getElementById('pos').textContent = (pos + 1) + ' / ' + l.length;
+    document.getElementById('prevBtn').disabled = false;
+    document.getElementById('nextBtn').disabled = false;
+    document.getElementById('nextBtn').textContent = pos === l.length - 1 ? '처음으로 ↺' : '다음 혜택 →';
+    renderDots();
+    renderStatus();
+  }
+  function renderStatus() {
+    Array.prototype.forEach.call(document.querySelectorAll('.who-b'), function (b) {
+      b.setAttribute('aria-pressed', b.getAttribute('data-status') === status ? 'true' : 'false');
+    });
+  }
+  function step(d) {
+    var l = list();
+    pos = (pos + d + l.length) % l.length;
+    save(); render();
+  }
+
+  document.getElementById('prevBtn').addEventListener('click', function () { step(-1); });
+  document.getElementById('nextBtn').addEventListener('click', function () { step(1); });
+  Array.prototype.forEach.call(document.querySelectorAll('.who-b'), function (b) {
+    b.addEventListener('click', function () { status = b.getAttribute('data-status'); save(); render(); });
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowRight') { step(1); }
+    else if (e.key === 'ArrowLeft') { step(-1); }
+  });
+  var tx = 0, ty = 0;
+  var deckEl = document.getElementById('deck');
+  deckEl.addEventListener('touchstart', function (e) { if (e.touches.length === 1) { tx = e.touches[0].clientX; ty = e.touches[0].clientY; } }, { passive: true });
+  deckEl.addEventListener('touchend', function (e) {
+    if (!e.changedTouches || !e.changedTouches.length) return;
+    var dx = e.changedTouches[0].clientX - tx, dy = e.changedTouches[0].clientY - ty;
+    if (Math.abs(dx) > 56 && Math.abs(dx) > Math.abs(dy) * 1.5) step(dx < 0 ? 1 : -1);
+  }, { passive: true });
+
+  renderCatBar();
+  render();
+})();
+</script>
+</body>
+</html>
